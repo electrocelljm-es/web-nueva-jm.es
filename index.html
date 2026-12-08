@@ -1,11 +1,20 @@
+<!-- ======================================================= -->
+<!-- DOCUMENTO: CONDICIONES Y POLÍTICAS - ELECTROCELL JM ES  -->
+<!-- ======================================================= -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Condiciones y Políticas - ElectroCell JM ES</title>
+    
+    <!-- ======================================================= -->
+    <!-- INICIO DE ESTILOS CSS                                   -->
+    <!-- ======================================================= -->
     <style>
-        /* ===== CONFIGURACIÓN GLOBAL ===== */
+        /* ======================================================= */
+        /* 1. VARIABLES Y CONFIGURACIÓN GLOBAL                     */
+        /* ======================================================= */
         :root {
             --azul-fondo: #4fc3f7;
             --azul-oscuro: #1a73e8;
@@ -31,7 +40,9 @@
             overflow-x: hidden;
         }
 
-        /* ===== SECCIONES ===== */
+        /* ======================================================= */
+        /* 2. ESTILOS DE LAS SECCIONES (CONTENEDORES BLANCOS)      */
+        /* ======================================================= */
         .seccion {
             background-color: var(--blanco);
             width: 100%;
@@ -40,6 +51,7 @@
             border-bottom: 2px solid #eee;
         }
 
+        /* Borde superior decorativo (Azul y Amarillo) */
         .seccion::before {
             content: '';
             position: absolute;
@@ -50,7 +62,9 @@
             background: linear-gradient(90deg, var(--azul-oscuro) 60%, var(--amarillo) 40%);
         }
 
-        /* ===== TÍTULOS ===== */
+        /* ======================================================= */
+        /* 3. TÍTULOS Y SUBTÍTULOS                                 */
+        /* ======================================================= */
         h1.titulo-principal {
             text-align: center;
             font-size: clamp(13px, 2.2vw, 22px);
@@ -68,11 +82,13 @@
             margin-bottom: 10px;
         }
 
-        /* ===== CABECERA REDIMENSIONADA ===== */
+        /* ======================================================= */
+        /* 4. CABECERA (LOGO Y DATOS DE LA EMPRESA)                */
+        /* ======================================================= */
         .cabecera {
             display: flex;
-            flex-wrap: wrap; /* Permite que se ajuste si no cabe */
-            justify-content: space-between; /* Los separa a los extremos */
+            flex-wrap: wrap;
+            justify-content: space-between; /* Esto empuja los elementos a los extremos */
             align-items: center;
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
@@ -81,20 +97,15 @@
         }
 
         .empresa-datos {
-            font-size: clamp(8px, 1vw, 12px); /* Se encoge proporcionalmente */
+            font-size: clamp(8px, 1vw, 12px);
             font-weight: bold;
             color: var(--texto-oscuro);
             line-height: 1.2;
-            text-align: left; 
-        }
-
-        /* Ajuste para cuando los datos van a la derecha */
-        .empresa-datos.derecha {
-            text-align: right;
+            text-align: left; /* Alineado a la izquierda */
         }
 
         .logo-simulado {
-            width: clamp(30px, 5vw, 60px); /* Logo más pequeño en móvil */
+            width: clamp(30px, 5vw, 60px);
             height: clamp(30px, 5vw, 60px);
             border: 1px dashed var(--azul-oscuro);
             border-radius: 50%;
@@ -107,13 +118,14 @@
             font-weight: bold;
         }
 
-        /* ===== TEXTOS Y LISTAS ===== */
+        /* ======================================================= */
+        /* 5. TEXTOS, PÁRRAFOS Y LISTAS                            */
+        /* ======================================================= */
         .texto-cuerpo, li, p, ol, ul {
-            font-size: clamp(8px, 0.9vw, 12px); /* Letra pequeña */
-            text-align: justify; /* Justificado para emparejar a los lados */
+            font-size: clamp(8px, 0.9vw, 12px);
+            text-align: justify;
             margin-bottom: 6px;
             color: var(--texto-oscuro);
-            /* ELIMINADO hyphens: auto para que NO se corten las palabras */
             word-wrap: break-word; 
         }
 
@@ -126,11 +138,15 @@
             margin-bottom: 5px;
         }
 
-        /* ===== COLORES ESPECÍFICOS ===== */
+        /* ======================================================= */
+        /* 6. COLORES ESPECÍFICOS DE TEXTO                         */
+        /* ======================================================= */
         .texto-verde { color: var(--verde-exito); font-weight: bold; }
         .texto-rojo { color: var(--rojo-alerta); font-weight: bold; }
 
-        /* ===== ETIQUETA DE FECHA ===== */
+        /* ======================================================= */
+        /* 7. ETIQUETA DE FECHA (BADGE AZUL)                       */
+        /* ======================================================= */
         .fecha-badge {
             display: block;
             text-align: center;
@@ -147,271 +163,307 @@
             margin-right: auto;
         }
 
-        /* Ajustes específicos para celulares */
+        /* ======================================================= */
+        /* 8. MEDIA QUERIES (AJUSTES PARA CELULARES)               */
+        /* ======================================================= */
         @media (max-width: 768px) {
-            /* En celular mantenemos el logo y datos separados a los lados si caben, si no, se ajustan */
             .cabecera {
                 flex-direction: row; 
             }
-            /* Solo si la pantalla es EXTREMADAMENTE pequeña (ej. 300px), se apilarán */
             @media (max-width: 350px) {
                 .cabecera {
                     flex-direction: column-reverse;
                     text-align: center;
                 }
-                .empresa-datos, .empresa-datos.derecha {
+                .empresa-datos {
                     text-align: center;
                 }
             }
         }
     </style>
+    <!-- ======================================================= -->
+    <!-- FIN DE ESTILOS CSS                                      -->
+    <!-- ======================================================= -->
 </head>
 <body>
 
-<!-- ================= 1. REGISTRO DE EQUIPOS ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">REGISTRO DE EQUIPOS</h1>
-    
-    <div class="cabecera">
-        <div class="logo-simulado">LOGO</div>
-        <!-- Aplicamos la clase "derecha" para que el texto se alinee al lado opuesto del logo -->
-        <div class="empresa-datos derecha">
-            <p>ELECTROCELL JM ES</p>
-            <p>+503 70555683</p>
-            <p>electrocelljm.es@gmail.com</p>
-        </div>
-    </div>
-
-    <div class="texto-cuerpo">
-        <p><strong>ESTIMADOS CLIENTES:</strong></p>
-        <p>Para equipos entrantes a partir del 06 de enero 2025</p>
-        <p><strong>Tomar en consideración lo siguiente</strong></p>
-        <br>
-        <ol>
-            <li>El cliente al momento de ingresar un equipo, <strong>ACEPTA SER EL DUEÑO Y UNICO RESPONSABLE DEL EQUIPO EN CUESTION. NO SOMOS RESPONSABLES DE EQUIPOS ROBADOS U OBTENIDOS DE ALGUNA OTRA FORMA ILEGAL</strong> que sean reparados sin ser informado al momento del ingreso.</li>
-            <li><strong>REGISTRO DE DATOS POR REPORTES DE EQUIPOS:</strong> Si al taller ingresa un teléfono para un posible desbloqueo y en nuestros registros existe un reporte previo de pérdida o robo que coincida en IMEI, Número de Serie, Modelo, Color, Código o Patrón de Desbloqueo, se procederá a informar a ambas partes (tanto a quien lo lleva como al dueño original que dejó el reporte). Ambas personas deberán llegar a un acuerdo directo, deslindando al taller de cualquier responsabilidad civil o penal. Queda claro que <strong>EL TALLER no será cómplice de acciones en contra de la ley y los valores</strong>, sin importar si el equipo fue robado o si fue encontrado tirado sin forma de contactar al dueño original (teniendo en este último caso la oportunidad de devolverlo en el mismo instante). Asimismo, si el equipo es rastreado por las autoridades en ese momento dentro del <strong>TALLER</strong>, se colaborará plenamente a la espera de una resolución entre el dueño, el poseedor y la policía, sin poder negar los datos registrados.</li>
-            <li>Para equipos que ingresen apagados o en otra condición que impida determinar de inmediato la reparación a realizar no será posible brindar un costo exacto.</li>
-            <li>El costo de la reparación se brindara después de la revisión previa.</li>
-            <li>Si al momento de entregar el diagnostico y el costo de la reparación, esta no es aceptada por parte del cliente, se cobrara el costo de la revisión que se le indicara al momento del ingreso.</li>
-            <li>Si es aceptada la reparación por parte del cliente, el costo de la revisión se omitirá, cobrando así únicamente el costo de la reparación.</li>
-            <li>Si el equipo no tiene solución o no se tiene acceso al repuesto necesario, no se cobrara la revisión.</li>
-            <li>El tiempo de revisión dependerá de la falla en cuestión ( 1 a 8 días ).</li>
-            <li>El cliente se compromete a cancelar en su totalidad, de lo contrario no se le entregara su dispositivo.</li>
-            <li>Al momento de dejar tu equipo para revision estarás aceptando todas las condiciones antes mencionadas.</li>
-        </ol>
-        <p><strong>ELECTROCELL JM ES</strong><br>POWERED BY José Martínez</p>
-    </div>
-    <div class="fecha-badge">06 de Enero 2025</div>
-</div>
-
-<!-- ================= 2. GARANTÍA ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">GARANTIA</h1>
-    
-    <div class="cabecera">
-        <div class="empresa-datos">
-            <p>ElectroCell JM ES</p>
-            <p>+503 70555683</p>
-            <p>Barrio El Calvario<br>Santa Isabel Ishuatan</p>
-        </div>
-        <div class="logo-simulado">LOGO</div>
-    </div>
-
-    <h2 class="subtitulo-azul">GARANTIA DE 6 MESES</h2>
-    
-    <div class="texto-cuerpo">
-        <p><strong>VIGENTE DESDE</strong></p>
-        <p>EL TALLER, garantizará todos los servicios realizados con un máximo de 180 días, (6 meses) desde la notificación al cliente para su retiro, unicamente por fallas presentadas en el mismo servicio realizado y que no fueron ocacionadas por el cliente. La garantía en cuestión se aplicará solo para equipos que sean aperturados por primera vez en el taller, y que no hayan sido manipulados por terceros. Para equipos ya manipulados previamente tendrán un tiempo de 90 dias (3 meses). Para el resto de equipos se indicará el tiempo de garantía al momento de la reparación.</p>
-        <br>
-        <p>Si en el tiempo estipulado de garantía, el equipo es adquirido por otra persona y este falla, deberá reclamar la garantía su dueño anterior, de quien sí existirá un registro en el sistema para analizar su posible validación.</p>
-        <br>
-        <p><em>¡Tu Dispositivo En Buenas Manos!</em></p>
-    </div>
-    <div class="fecha-badge">Lunes, 01 Septiembre, 2025</div>
-</div>
-
-<!-- ================= 3. DUI OBLIGATORIO ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">DUI OBLIGATORIO</h1>
-    
-    <div class="cabecera">
-        <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos derecha">
-            <p>ELECTROCELL JM ES</p>
-            <p>+503 70555683</p>
-            <p>Barrio El Calvario,<br>Santa Isabel Ishuatan,<br>Sonsonate, El Salvador</p>
-        </div>
-    </div>
-
-    <h2 class="subtitulo-azul">Verificación y Respaldo Legal para Reparación de Dispositivos.</h2>
-    
-    <div class="texto-cuerpo">
-        <p><strong>Vigente Desde</strong></p>
-        <p>Para cumplimiento de las disposiciones de respaldo legal, se solicitará el Documento de Identidad de la persona responsable del equipo, para verificar la procedencia de los dispositivos en reparación.</p>
-        <br>
-        <p>Esta información será integrada en nuestro Sistema de Registro con altos estándares en seguridad (AWS) y se utilizará únicamente si los equipos en proceso de reparación son intervenidos formalmente por una investigación judicial o policial.</p>
-        <br>
-        <p style="text-align:center;"><strong>DUI OBLIGATORIO PARA REGISTRAR TU EQUIPO</strong><br><strong>¡Construyamos un Mejor El Salvador!</strong></p>
-    </div>
-    <div class="fecha-badge">01 de Diciembre 2025</div>
-</div>
-
-<!-- ================= 4. COMPRA-VENTA ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">COMPRA-VENTA DE TELÉFONOS</h1>
-    
-    <div class="cabecera">
-        <div class="empresa-datos">
-            <p>ElectroCell JM ES</p>
-            <p>+503 70555683</p>
-            <p>www.electrocelljm.es</p>
-        </div>
-        <div class="logo-simulado">LOGO</div>
-    </div>
-
-    <h2 class="subtitulo-azul">COMPRA-VENTA DE DISPOSITIVOS</h2>
-    
-    <div class="texto-cuerpo">
-        <p><strong>VIGENTE DESDE;</strong></p>
-        <ol>
-            <li><strong>OBLIGATORIEDAD DEL DOCUMENTO DE IDENTIDAD (DUI):</strong> Para realizar cualquier transacción de compra o venta en este establecimiento, es requisito indispensable presentar el DUI original y vigente. El taller no realizará operaciones con personas anónimas y mantendrá un registro estricto de cada documento por razones de seguridad.</li>
-            <li><strong>DECLARACIÓN DE PROPIEDAD LÍCITA:</strong> Al momento de vendernos un dispositivo, el cliente declara bajo juramento que el equipo es de su total propiedad y de origen legal. El vendedor asume toda la responsabilidad legal sobre el teléfono desde el momento en que acepta el pago en efectivo.</li>
-            <li><strong>REPORTE POSTERIOR DE EQUIPOS:</strong> Si un teléfono comprado por el taller resulta tener un reporte de robo, hurto o bloqueo de señal posterior a la transacción, ElectroCell JM cancelará el trato de inmediato. Los datos y la copia del DUI del vendedor serán entregados directamente a las autoridades correspondientes.</li>
-            <li><strong>COMPRA DE TELÉFONOS DAÑADOS (HUESERA):</strong> Los equipos que se compran apagados, inoperables o con pantallas rotas se adquieren estrictamente para extraer repuestos (con precios base desde $10.00). El cliente acepta este valor considerando que el equipo no sirve para uso común, por lo que no se aceptarán reclamos ni devoluciones de dinero después de la venta.</li>
-            <li><strong>RESPONSABILIDAD POR INFORMACIÓN PERSONAL:</strong> Es obligación única del cliente borrar sus cuentas y fotos antes de entregar el teléfono. El taller no se hace responsable por información o datos personales que queden guardados en los dispositivos que se compran para desarmar.</li>
-            <li><strong>VENTA DE TELÉFONOS USADOS:</strong> La venta de teléfonos usados o reacondicionados se registrará obligatoriamente a nombre del cliente mediante su número de DUI. El comprador acepta que está adquiriendo un equipo usado que ya fue revisado y probado técnicamente para garantizar que funcione bien.</li>
-            <li><strong>POLÍTICA Y RESTRICCIONES DE GARANTÍA:</strong> La garantía en teléfonos usados cubre únicamente fallas internas de la tarjeta madre (placa) y se respetará el tiempo exacto que se deje por escrito. Bajo ninguna circunstancia la garantía cubrirá pantallas quebradas, manchas en el display, equipos mojados, apagados por golpes o por sobrecargas eléctricas.</li>
-            <li><strong>PÉRDIDA DE GARANTÍA Y BLOQUEOS DE CUENTA:</strong> La garantía quedará anulada automáticamente si el teléfono presenta los sellos de seguridad del taller rotos o alterados. Asimismo, el olvido de contraseñas, bloqueos de cuenta Google, cuenta Samsung o iCloud posteriores a la compra son responsabilidad total del cliente.</li>
-        </ol>
-        <p style="font-size: clamp(7px, 0.7vw, 10px); color: var(--texto-gris); margin-top: 10px;">Actualización: 01 de Diciembre de 2026<br>Este documento esta sujeto a modificacion entrando en vigencia desde su publicación en este sitio</p>
-    </div>
-    <div class="fecha-badge">Lunes 01 de Junio de 2026</div>
-</div>
-
-<!-- ================= 5. PROTOCOLO DE INICIO ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">PROTOCOLO DE INICIO</h1>
-    
-    <div class="cabecera">
-        <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos derecha">
-            <p>ElectroCell JM ES</p>
-            <p>+503 70555683</p>
-            <p>Barrio El Calvario,<br>Santa Isabel Ishuatan</p>
-        </div>
-    </div>
-
-    <h2 class="subtitulo-azul">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
-    
-    <div class="texto-cuerpo">
-        <p><strong>Con el objetivo de garantizar un servicio ordenado, responsable y transparente, se establecen las siguientes condiciones:</strong></p>
-        <ol>
-            <li><strong>ANTICIPO OBLIGATORIO:</strong> Todo equipo ingresado requiere un anticipo mínimo del 50% del valor del servicio antes de iniciar cualquier proceso técnico. Sin este depósito, no se dará inicio a ningún trabajo.</li>
-            <li><strong>RESTRICCIÓN DE CRÉDITO:</strong> El taller no realiza trabajos fiados ni a crédito. El saldo restante deberá ser cancelado en su totalidad, sin excepción, al momento de la entrega del equipo.</li>
-            <li><strong>AJUSTES DE PRESUPUESTO:</strong> Si tras la revisión técnica el costo aumenta debido a fallas no informadas y el cliente decide no continuar, se cobrará únicamente el diagnóstico y se devolverá el resto del anticipo. No obstante, si la reparación ya fue autorizada y está en curso, el anticipo no será reembolsable.</li>
-            <li><strong>ANTICIPO OBLIGATORIO (REFACCIONES):</strong> No se procesará ningún pedido de repuestos sin el pago previo del 100% del valor total de la pieza e instalcion. Este depósito es requisito indispensable para iniciar la gestión de compra con nuestros proveedores.</li>
-            <li><strong>IRREVOCABILIDAD DEL PEDIDO:</strong> Una vez que el repuesto ha sido despachado por la tienda proveedora, el pedido no podrá ser cancelado. El cliente asume el compromiso total de la adquisición desde el momento en que se confirma el despacho.</li>
-            <li><strong>POLÍTICA DE NO REEMBOLSO:</strong> Bajo ninguna circunstancia se realizarán reembolsos si el cliente decide desistir de la reparación una vez que el repuesto solicitado ya se encuentre en EL TALLER o en tránsito. El capital queda invertido en la pieza solicitada para su equipo específico.</li>
-            <li><strong>PLAZOS Y LOGÍSTICA DE ENTREGA:</strong> El tiempo estimado de llegada es de 1 a 4 días hábiles. En caso de retrasos de la empresa de paquetería por condiciones climáticas o gestiones logísticas externas, el cliente acepta esperar el tiempo necesario para la entrega, reconociendo que dichos retrasos son ajenos al control de este taller y del proveedor. Asimismo, al tratarse de piezas electrónicas de alta precisión, el cliente reconoce que existe la posibilidad de fallas de fábrica o inconsistencias en el modelo despachado. Si la pieza presenta fallas en su prueba inicial o corresponde a una variante incorrecta, el cliente se compromete a esperar el tiempo requerido para tramitar el cambio y el arribo del nuevo repuesto. El cliente es consciente de que este proceso de validación tampoco es un retraso intencionado por parte del taller, sino un riesgo logístico (que puede extender la entrega hasta por 8 días adicionales), garantizando así la instalación de una pieza en óptimas condiciones.</li>
-            <li><strong>PERIODO DE RESGUARDO Y ABANDONO:</strong> El taller se compromete a resguardar el repuesto y esperar al cliente para su instalación por un periodo máximo de 20 días calendario. Este plazo podrá extenderse únicamente por motivos de salud delicados, siempre que el cliente se contacte vía WhatsApp y presente la documentación médica válida y fechada que justifique la demora. De no existir comunicación alguna tras vencer el plazo original, se entenderá la pieza como abandonada, perdiendo el cliente el derecho a reclamos futuros si el taller decide utilizar dicho componente para otro servicio.</li>
-        </ol>
-        <p style="text-align:center; margin-top:15px;"><strong>control - responsabilidad - transparencia</strong><br><strong>¡Dios Mi Mejor Instructor!</strong></p>
-    </div>
-    <div class="fecha-badge">Vigente desde: 01, Junio de 2026</div>
-</div>
-
-<!-- ================= 6. POLÍTICA DE PRIVACIDAD ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">POLÍTICA DE PRIVACIDAD</h1>
-    
-    <div class="cabecera">
-        <div class="empresa-datos">
-            <p>PUBLICADO</p>
-            <p>LUNES, 01/06/2026</p>
-        </div>
-        <div class="logo-simulado">LOGO</div>
-    </div>
-
-    <h2 class="subtitulo-azul">POLÍTICAS DE PRIVACIDAD, PROTECCIÓN DE DATOS Y SEGURIDAD TÉCNICA — Visión de Confianza desde 2019</h2>
-    
-    <div class="texto-cuerpo">
-        <p><strong>I. PROTECCIÓN, ALMACENAMIENTO Y RESERVA DE DATOS PERSONALES</strong></p>
-        <ol>
-            <li><strong>SEGURIDAD DE LA INFORMACIÓN DE REGISTRO:</strong> Los datos confidenciales del cliente (nombre completo, número de DUI, número de teléfono) y los identificadores únicos del dispositivo (IMEI o número de serie) son almacenados de forma estrictamente privada. Nuestros sistemas cuentan con la más alta seguridad tecnológica para mitigar y evitar a toda costa cualquier tipo de filtración a terceros.</li>
-            <li><strong>RESERVA ABSOLUTA Y CLÁUSULA POR FALTA DE PAGO:</strong> Por ningún motivo, ya sea comercial, personal o publicitario, se compartirán o venderán los datos recolectados en EL TALLER, siendo de uso exclusivo para el control interno de las reparaciones. Sin embargo, si el cliente no cancela el saldo total pendiente de un servicio técnico, EL TALLER se reserva el derecho de extraer su nombre completo y datos de referencia desde el sistema de registro de reparaciones para anotarlos en un registro interno y estrictamente confidencial de saldos pendientes (ya sea en físico o en formato digital), con el único fin de llevar el control administrativo y prevenir riesgos en futuras atenciones. Este registro será de uso exclusivamente interno y no se divulgará a terceros. Por ello, el cliente acepta que, si en el futuro vuelve a solicitar un servicio en EL TALLER y es identificado en dicho registro, EL TALLER podrá recordarle de manera privada y verbal que tiene un saldo pendiente —sin importar el monto— y decidir si acepta, condiciona o rechaza la nueva solicitud por esa falta de pago anterior, sin que ello dé lugar a reclamos en contra de EL TALLER.</li>
-            <li><strong>EXCEPCIÓN ÚNICA POR REQUERIMIENTO LEGAL:</strong> EL TALLER mantendrá la confidencialidad de los datos en un 100%, exceptuando única y exclusivamente los casos en los que una autoridad competente (Fiscalía General de la República [FGR], Policía Nacional Civil u Órgano Judicial) presente una orden judicial válida o requerimiento formal conforme a la ley para inspección, incautación o entrega del dispositivo. Ante una orden legal vigente, EL TALLER está obligado, no pudiendo negarse a colaborar con las autoridades correspondientes, y quedará exento de responsabilidad por dicha intervención.</li>
-        </ol>
-
-        <p style="margin-top:15px;"><strong>II. PRIVACIDAD DE ARCHIVOS, ACCESO TÉCNICO Y DESCARGO DE RESPONSABILIDAD</strong></p>
-        <ol start="4">
-            <li><strong>ACCESO EXCLUSIVO PARA PRUEBAS TÉCNICAS:</strong> Dependiendo de la falla del dispositivo, para realizar las pruebas de control de calidad (cámaras, sensores, micrófono, etc.) es indispensable que el equipo se reciba desbloqueado o se facilite la clave/patrón de desbloqueo. El acceso es estrictamente operativo y funcional.</li>
-            <li><strong>LIBERTAD DE ADMISIÓN Y DERECHO DEL CLIENTE:</strong> El cliente tiene todo el derecho de no ingresar su equipo a reparación si no se siente cómodo o no confía en otorgar el acceso técnico. Al autorizar y dejar el dispositivo, el cliente acepta bajo su total voluntad que confía plenamente en los protocolos de seguridad de EL TALLER.</li>
-            <li><strong>INTEGRIDAD EN LA INFORMACIÓN PRIVADA Y BANCARIA:</strong> Bajo ninguna circunstancia, y sin la autorización explícita del cliente, se accederá a carpetas o datos privados. Se prohíbe terminantemente ingresar a la galería de fotos, videos, listas de contactos, redes sociales y, de forma absoluta, a aplicaciones bancarias, billeteras digitales o credenciales financieras. En EL TALLER queda estrictamente prohibido ver, almacenar, copiar o compartir cualquier archivo o acceso del cliente, reconociendo de antemano que dichas acciones constituyen un delito penal grave bajo las leyes de la República de El Salvador.</li>
-            <li><strong>PROTOCOLO DE SEGURIDAD Y RESPONSABILIDAD EN TRASLADOS Y ENTREGAS:</strong> La responsabilidad sobre el resguardo del equipo durante su traslado dependerá de quién coordine el envío:<br><br>
-            <strong>Envíos gestionados por EL TALLER:</strong> Cuando el traslado o entrega sea coordinado por EL TALLER mediante transporte externo y el dispositivo no cuente con ningún método de bloqueo activo, será requisito indispensable colocar de forma preventiva un PIN temporal de seguridad previo aviso al cliente, con el único fin de proteger su privacidad durante el trayecto. Si el cliente no autoriza esta medida, EL TALLER no realizará el envío y el equipo deberá retirarse en el local. De aplicarse el PIN, el código se compartirá exclusivamente con el titular para que lo desbloquee y desactive al recibirlo.<br><br>
-            <strong>Retiros gestionados por el cliente:</strong> Si el cliente decide enviar a una persona de su confianza o transporte propio a retirar el dispositivo sin bloqueo activo, la responsabilidad sobre la integridad física y la privacidad de la información recaerá exclusivamente en el cliente desde el momento en que el equipo es entregado en EL TALLER, quedando este último exento de cualquier reclamo posterior derivado del traslado.</li>
-            <li><strong>TRAYECTORIA EN PRIVACIDAD (DESDE 2019):</strong> Desde los inicios en el año 2019, una de las principales visiones y pilares fundamentales de EL TALLER ha sido y seguirá siendo conservar la privacidad absoluta de cada cliente como un valor inquebrantable, respaldando este compromiso, EL TALLER cuenta con un historial impecable con récord cero en incidentes de seguridad, filtraciones o reclamos de privacidad desde su sus inicios en 2019 hasta la fecha.</li>
-            <li><strong>EXCLUSIÓN DE RESPONSABILIDAD POR SUPOSICIONES:</strong> El cliente no podrá culpar, señalar ni hacer responsable a EL TALLER por la pérdida, extracción o difusión de su información personal basándose en meras suposiciones, sospechas o por el hecho de que el equipo haya quedado desbloqueado con acceso total durante el servicio técnico.</li>
-            <li><strong>EXIGENCIA DE PRUEBAS CONTUNDENTES:</strong> Para entablar cualquier reclamo o señalamiento formal en contra de EL TALLER por supuesta filtración de datos intencional, por error o por fallos en el sistema de seguridad, el cliente estará obligado a presentar pruebas técnicas, no alteradas, reales y contundentes que demuestren de forma directa e inequívoca que la información se originó y filtró desde EL TALLER o SERVIDORES. Sin evidencias comprobables, EL TALLER queda totalmente libre de cualquier responsabilidad legal.</li>
-        </ol>
-        <p style="font-size: clamp(7px, 0.7vw, 10px); color: var(--texto-gris); margin-top: 10px;">Actualizado: 01 de diciembre de 2026</p>
-    </div>
-    <div class="fecha-badge">01 de Junio 2026</div>
-</div>
-
-<!-- ================= 7. ÉTICA PROFESIONAL ================= -->
-<div class="seccion">
-    <h1 class="titulo-principal">ÉTICA PROFESIONAL</h1>
-    
-    <div class="cabecera">
-        <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos derecha">
-            <p>ElectroCell JM ES</p>
-            <p>+503 70555683</p>
-        </div>
-    </div>
-
-    <h2 class="subtitulo-azul">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
-    
-    <div class="texto-cuerpo">
-        <p style="margin-bottom: 15px;">
-            La <span class="texto-verde">confianza</span> de nuestros clientes y la <span class="texto-verde">verdad</span> técnica <span class="texto-rojo">NO SON NEGOCIABLES.</span> En este taller existe cero tolerancia hacia los sobornos, los diagnósticos falsos, la manipulación de información y cualquier intento de engañar a los propietarios o vulnerar su privacidad.
-        </p>
-
-        <p><strong>Políticas de Integridad, Privacidad y Entrega de Equipos</strong></p>
-        <p>Con el objetivo de garantizar la transparencia, la ética profesional y la seguridad de la información de nuestros clientes, todo servicio técnico está sujeto a las siguientes normas estrictas e innegociables:</p>
+    <!-- ======================================================= -->
+    <!-- 1. REGISTRO DE EQUIPOS                                  -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">REGISTRO DE EQUIPOS</h1>
         
-        <ol>
-            <li><strong>Ética profesional y prohibición de sobornos</strong><br>No aceptamos pagos, sobornos ni incentivos económicos de terceros para alterar diagnósticos técnicos, sabotear reparaciones o mentir al propietario sobre el estado real de su dispositivo (por ejemplo, declarar un equipo como «irreparable» o «sin solución» de manera fraudulenta). Nuestros diagnósticos son 100 % honestos, objetivos y transparentes.</li>
-            <li><strong>Cero tolerancia al espionaje digital</strong><br>No brindamos ningún tipo de servicio, configuración, instalación de software ni asesoría destinada a vulnerar la privacidad de terceros. Esto incluye, de manera enunciativa pero no limitativa, métodos para clonar, intervenir, monitorear o revisar conversaciones de WhatsApp, redes sociales, llamadas o mensajes en dispositivos ajenos.</li>
-            <li><strong>Confidencialidad de contraseñas y datos de acceso</strong><br>La contraseña, PIN o patrón de desbloqueo de un dispositivo es información estrictamente confidencial y propiedad exclusiva del titular del servicio. Bajo ninguna circunstancia facilitaremos claves de acceso a terceras personas sin la autorización expresa y verificable del dueño o dueña del equipo. Esta restricción aplica sin excepción a familiares, amigos o parejas sentimentales, aun cuando aleguen motivos personales para revisar el teléfono.</li>
-            <li><strong>Deslinde de responsabilidad en entregas autorizadas a terceros</strong><br>En caso de que el titular autorice a un tercero (como su pareja o familiar) a retirar el equipo reparado —ya sea que dicha persona conozca previamente la contraseña por medios ajenos o que el dispositivo se entregue sin bloqueo activo por instrucción del dueño—, EL TALLER no se hace responsable por el uso, manipulación o revisión de información que se realice una vez que el equipo haya salido de EL TALLER. Cualquier conflicto de carácter personal o de pareja derivado de esta situación queda totalmente fuera de nuestro control y responsabilidad legal.</li>
-            <li><strong>Prohibición de eliminación o alteración de evidencia digital</strong><br>No aceptamos solicitudes (ni pagos adicionales) de titulares o terceros para borrar de forma selectiva chats, historiales, fotografías, registros de llamadas o aplicaciones con el fin de ocultar pruebas o manipular evidencia en conflictos legales, laborales o personales. Cualquier restablecimiento de fábrica se realiza únicamente bajo autorización expresa del titular y por motivos estrictamente técnicos, siempre que el argumento de la solicitud no presente anomalías detectables que deriven posibles problemas legales al negocio al interferir en investigaciones de la Fiscalía General de la Republica de El Salvador (FGR).</li>
-            <li><strong>Creación de cuentas y restablecimiento de contraseñas personales</strong><br>EL TALLER ofrece los siguientes servicios bajo el contexto de colaborar con personas con escaso conocimiento para realizar dichos procedimientos —como por ejemplo quienes presenten dificultades de lectura, escritura o capacidades especiales y necesiten crear o recuperar correos electrónicos, Apple ID, cuentas bancarias o redes sociales— utilizando datos propios, pero por seguridad del cliente no se almacenan dichos datos personales ni contraseñas en bases de datos permanentes. Si se configura una cuenta, el cliente debe conservar los datos entregados o guardados en la galería de sus dispositivos.</li>
-            <li><strong>Negativa a desbloquear o extraer datos de equipos de terceros o fallecidos</strong><br>No realizamos extracción de información, ni recuperación de mensajes de dispositivos pertenecientes a terceros (incluyendo exparejas, socios, empleados o familiares fallecidos) sin una orden judicial o documentación legal que acredite la titularidad sucesoria o representación legal del solicitante. EL TALLER se reserva el derecho de rechazar o aceptar para colaborar con la solicitud.<br><br><strong>NOTA:</strong> Esta politica aplica tambien para la solicitud de reparar equipos apagados u otro tipo de fallas que impidan acceder a la informacion almacenada.</li>
-            <li><strong>Negativa a suplantar o contactar en nombre del cliente</strong><br>EL TALLER no envía mensajes, no realiza llamadas ni responde notificaciones desde el dispositivo del cliente hacia sus contactos, ni acepta instrucciones de terceros para «hacerse pasar» por el propietario del equipo bajo ningún pretexto.</li>
-            <li><strong>Retención de equipos en disputas de propiedad</strong><br>Si dos o más personas (por ejemplo, parejas en conflicto, familiares o socios) reclaman simultáneamente la propiedad o el retiro de un mismo dispositivo ingresado a EL TALLER, se aplicará de forma estricta el siguiente protocolo:
-                <ol type="1" style="margin-top:5px;">
-                    <li><strong>Prioridad de registro original:</strong> El equipo pertenece y será entregado únicamente a la persona que lo ingresó físicamente y quedó registrada como titular de la orden de reparación en el sistema de EL TALLER.</li>
-                    <li><strong>Autorización expresa verificable:</strong> Si un tercero figura en el registro o solicita el retiro por encargo de quien ingresó el equipo, deberá contar con autorización directa, expresa y verificable del titular original (vía mensaje o llamada registrada desde el número vinculado a la orden), conforme a nuestras políticas de entregas a terceros.</li>
-                    <li><strong>Retención preventiva por conflicto abierto:</strong> Si existe oposición expresa entre las partes o no hay acuerdo sobre quién debe retirar el dispositivo, EL TALLER mantendrá el equipo bajo resguardo preventivo y no lo entregará a ninguna de las partes hasta que se presente una de las siguientes pruebas:
-                        <ul style="margin-top:5px; list-style-type: disc;">
-                            <li>Factura original de compra a nombre del reclamante (junto con su DUI).</li>
-                            <li>Caja original del dispositivo con número de IMEI o serie coincidente.</li>
-                            <li>Resolución u orden emitida por una autoridad competente (FGR, PNC u Órgano Judicial).</li>
-                        </ul>
-                    </li>
-                </ol>
-            </li>
-        </ol>
-        
-        <p style="text-align:center; margin-top:20px;">
-            <strong>La <span class="texto-verde">confianza</span> de nuestros clientes y la <span class="texto-verde">verdad</span> técnica <span class="texto-rojo">NO SON NEGOCIABLES.</span></strong> En este taller existe cero tolerancia hacia los sobornos, los diagnósticos falsos, la manipulación de información y cualquier intento de engañar a los propietarios o vulnerar su privacidad.
-        </p>
-        <p style="text-align:center; margin-top:10px;"><strong>ElectroCell JM ES</strong></p>
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>ELECTROCELL JM ES</p>
+                <p>+503 70555683</p>
+                <p>electrocelljm.es@gmail.com</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <div class="texto-cuerpo">
+            <p><strong>ESTIMADOS CLIENTES:</strong></p>
+            <p>Para equipos entrantes a partir del 06 de enero 2025</p>
+            <p><strong>Tomar en consideración lo siguiente</strong></p>
+            <br>
+            <ol>
+                <li>El cliente al momento de ingresar un equipo, <strong>ACEPTA SER EL DUEÑO Y UNICO RESPONSABLE DEL EQUIPO EN CUESTION. NO SOMOS RESPONSABLES DE EQUIPOS ROBADOS U OBTENIDOS DE ALGUNA OTRA FORMA ILEGAL</strong> que sean reparados sin ser informado al momento del ingreso.</li>
+                <li><strong>REGISTRO DE DATOS POR REPORTES DE EQUIPOS:</strong> Si al taller ingresa un teléfono para un posible desbloqueo y en nuestros registros existe un reporte previo de pérdida o robo que coincida en IMEI, Número de Serie, Modelo, Color, Código o Patrón de Desbloqueo, se procederá a informar a ambas partes (tanto a quien lo lleva como al dueño original que dejó el reporte). Ambas personas deberán llegar a un acuerdo directo, deslindando al taller de cualquier responsabilidad civil o penal. Queda claro que <strong>EL TALLER no será cómplice de acciones en contra de la ley y los valores</strong>, sin importar si el equipo fue robado o si fue encontrado tirado sin forma de contactar al dueño original (teniendo en este último caso la oportunidad de devolverlo en el mismo instante). Asimismo, si el equipo es rastreado por las autoridades en ese momento dentro del <strong>TALLER</strong>, se colaborará plenamente a la espera de una resolución entre el dueño, el poseedor y la policía, sin poder negar los datos registrados.</li>
+                <li>Para equipos que ingresen apagados o en otra condición que impida determinar de inmediato la reparación a realizar no será posible brindar un costo exacto.</li>
+                <li>El costo de la reparación se brindara después de la revisión previa.</li>
+                <li>Si al momento de entregar el diagnostico y el costo de la reparación, esta no es aceptada por parte del cliente, se cobrara el costo de la revisión que se le indicara al momento del ingreso.</li>
+                <li>Si es aceptada la reparación por parte del cliente, el costo de la revisión se omitirá, cobrando así únicamente el costo de la reparación.</li>
+                <li>Si el equipo no tiene solución o no se tiene acceso al repuesto necesario, no se cobrara la revisión.</li>
+                <li>El tiempo de revisión dependerá de la falla en cuestión ( 1 a 8 días ).</li>
+                <li>El cliente se compromete a cancelar en su totalidad, de lo contrario no se le entregara su dispositivo.</li>
+                <li>Al momento de dejar tu equipo para revision estarás aceptando todas las condiciones antes mencionadas.</li>
+            </ol>
+            <p><strong>ELECTROCELL JM ES</strong><br>POWERED BY José Martínez</p>
+        </div>
+        <div class="fecha-badge">06 de Enero 2025</div>
     </div>
-    <div class="fecha-badge">Vigente desde: 01 de Diciembre de 2026</div>
-</div>
+
+
+    <!-- ======================================================= -->
+    <!-- 2. GARANTÍA                                             -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">GARANTIA</h1>
+        
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>ElectroCell JM ES</p>
+                <p>+503 70555683</p>
+                <p>Barrio El Calvario<br>Santa Isabel Ishuatan</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <h2 class="subtitulo-azul">GARANTIA DE 6 MESES</h2>
+        
+        <div class="texto-cuerpo">
+            <p><strong>VIGENTE DESDE</strong></p>
+            <p>EL TALLER, garantizará todos los servicios realizados con un máximo de 180 días, (6 meses) desde la notificación al cliente para su retiro, unicamente por fallas presentadas en el mismo servicio realizado y que no fueron ocacionadas por el cliente. La garantía en cuestión se aplicará solo para equipos que sean aperturados por primera vez en el taller, y que no hayan sido manipulados por terceros. Para equipos ya manipulados previamente tendrán un tiempo de 90 dias (3 meses). Para el resto de equipos se indicará el tiempo de garantía al momento de la reparación.</p>
+            <br>
+            <p>Si en el tiempo estipulado de garantía, el equipo es adquirido por otra persona y este falla, deberá reclamar la garantía su dueño anterior, de quien sí existirá un registro en el sistema para analizar su posible validación.</p>
+            <br>
+            <p><em>¡Tu Dispositivo En Buenas Manos!</em></p>
+        </div>
+        <div class="fecha-badge">Lunes, 01 Septiembre, 2025</div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- 3. DUI OBLIGATORIO                                      -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">DUI OBLIGATORIO</h1>
+        
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>ELECTROCELL JM ES</p>
+                <p>+503 70555683</p>
+                <p>Barrio El Calvario,<br>Santa Isabel Ishuatan,<br>Sonsonate, El Salvador</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <h2 class="subtitulo-azul">Verificación y Respaldo Legal para Reparación de Dispositivos.</h2>
+        
+        <div class="texto-cuerpo">
+            <p><strong>Vigente Desde</strong></p>
+            <p>Para cumplimiento de las disposiciones de respaldo legal, se solicitará el Documento de Identidad de la persona responsable del equipo, para verificar la procedencia de los dispositivos en reparación.</p>
+            <br>
+            <p>Esta información será integrada en nuestro Sistema de Registro con altos estándares en seguridad (AWS) y se utilizará únicamente si los equipos en proceso de reparación son intervenidos formalmente por una investigación judicial o policial.</p>
+            <br>
+            <p style="text-align:center;"><strong>DUI OBLIGATORIO PARA REGISTRAR TU EQUIPO</strong><br><strong>¡Construyamos un Mejor El Salvador!</strong></p>
+        </div>
+        <div class="fecha-badge">01 de Diciembre 2025</div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- 4. COMPRA-VENTA DE TELÉFONOS                            -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">COMPRA-VENTA DE TELÉFONOS</h1>
+        
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>ElectroCell JM ES</p>
+                <p>+503 70555683</p>
+                <p>www.electrocelljm.es</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <h2 class="subtitulo-azul">COMPRA-VENTA DE DISPOSITIVOS</h2>
+        
+        <div class="texto-cuerpo">
+            <p><strong>VIGENTE DESDE;</strong></p>
+            <ol>
+                <li><strong>OBLIGATORIEDAD DEL DOCUMENTO DE IDENTIDAD (DUI):</strong> Para realizar cualquier transacción de compra o venta en este establecimiento, es requisito indispensable presentar el DUI original y vigente. El taller no realizará operaciones con personas anónimas y mantendrá un registro estricto de cada documento por razones de seguridad.</li>
+                <li><strong>DECLARACIÓN DE PROPIEDAD LÍCITA:</strong> Al momento de vendernos un dispositivo, el cliente declara bajo juramento que el equipo es de su total propiedad y de origen legal. El vendedor asume toda la responsabilidad legal sobre el teléfono desde el momento en que acepta el pago en efectivo.</li>
+                <li><strong>REPORTE POSTERIOR DE EQUIPOS:</strong> Si un teléfono comprado por el taller resulta tener un reporte de robo, hurto o bloqueo de señal posterior a la transacción, ElectroCell JM cancelará el trato de inmediato. Los datos y la copia del DUI del vendedor serán entregados directamente a las autoridades correspondientes.</li>
+                <li><strong>COMPRA DE TELÉFONOS DAÑADOS (HUESERA):</strong> Los equipos que se compran apagados, inoperables o con pantallas rotas se adquieren estrictamente para extraer repuestos (con precios base desde $10.00). El cliente acepta este valor considerando que el equipo no sirve para uso común, por lo que no se aceptarán reclamos ni devoluciones de dinero después de la venta.</li>
+                <li><strong>RESPONSABILIDAD POR INFORMACIÓN PERSONAL:</strong> Es obligación única del cliente borrar sus cuentas y fotos antes de entregar el teléfono. El taller no se hace responsable por información o datos personales que queden guardados en los dispositivos que se compran para desarmar.</li>
+                <li><strong>VENTA DE TELÉFONOS USADOS:</strong> La venta de teléfonos usados o reacondicionados se registrará obligatoriamente a nombre del cliente mediante su número de DUI. El comprador acepta que está adquiriendo un equipo usado que ya fue revisado y probado técnicamente para garantizar que funcione bien.</li>
+                <li><strong>POLÍTICA Y RESTRICCIONES DE GARANTÍA:</strong> La garantía en teléfonos usados cubre únicamente fallas internas de la tarjeta madre (placa) y se respetará el tiempo exacto que se deje por escrito. Bajo ninguna circunstancia la garantía cubrirá pantallas quebradas, manchas en el display, equipos mojados, apagados por golpes o por sobrecargas eléctricas.</li>
+                <li><strong>PÉRDIDA DE GARANTÍA Y BLOQUEOS DE CUENTA:</strong> La garantía quedará anulada automáticamente si el teléfono presenta los sellos de seguridad del taller rotos o alterados. Asimismo, el olvido de contraseñas, bloqueos de cuenta Google, cuenta Samsung o iCloud posteriores a la compra son responsabilidad total del cliente.</li>
+            </ol>
+            <p style="font-size: clamp(7px, 0.7vw, 10px); color: var(--texto-gris); margin-top: 10px;">Actualización: 01 de Diciembre de 2026<br>Este documento esta sujeto a modificacion entrando en vigencia desde su publicación en este sitio</p>
+        </div>
+        <div class="fecha-badge">Lunes 01 de Junio de 2026</div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- 5. PROTOCOLO DE INICIO                                  -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">PROTOCOLO DE INICIO</h1>
+        
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>ElectroCell JM ES</p>
+                <p>+503 70555683</p>
+                <p>Barrio El Calvario,<br>Santa Isabel Ishuatan</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <h2 class="subtitulo-azul">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
+        
+        <div class="texto-cuerpo">
+            <p><strong>Con el objetivo de garantizar un servicio ordenado, responsable y transparente, se establecen las siguientes condiciones:</strong></p>
+            <ol>
+                <li><strong>ANTICIPO OBLIGATORIO:</strong> Todo equipo ingresado requiere un anticipo mínimo del 50% del valor del servicio antes de iniciar cualquier proceso técnico. Sin este depósito, no se dará inicio a ningún trabajo.</li>
+                <li><strong>RESTRICCIÓN DE CRÉDITO:</strong> El taller no realiza trabajos fiados ni a crédito. El saldo restante deberá ser cancelado en su totalidad, sin excepción, al momento de la entrega del equipo.</li>
+                <li><strong>AJUSTES DE PRESUPUESTO:</strong> Si tras la revisión técnica el costo aumenta debido a fallas no informadas y el cliente decide no continuar, se cobrará únicamente el diagnóstico y se devolverá el resto del anticipo. No obstante, si la reparación ya fue autorizada y está en curso, el anticipo no será reembolsable.</li>
+                <li><strong>ANTICIPO OBLIGATORIO (REFACCIONES):</strong> No se procesará ningún pedido de repuestos sin el pago previo del 100% del valor total de la pieza e instalcion. Este depósito es requisito indispensable para iniciar la gestión de compra con nuestros proveedores.</li>
+                <li><strong>IRREVOCABILIDAD DEL PEDIDO:</strong> Una vez que el repuesto ha sido despachado por la tienda proveedora, el pedido no podrá ser cancelado. El cliente asume el compromiso total de la adquisición desde el momento en que se confirma el despacho.</li>
+                <li><strong>POLÍTICA DE NO REEMBOLSO:</strong> Bajo ninguna circunstancia se realizarán reembolsos si el cliente decide desistir de la reparación una vez que el repuesto solicitado ya se encuentre en EL TALLER o en tránsito. El capital queda invertido en la pieza solicitada para su equipo específico.</li>
+                <li><strong>PLAZOS Y LOGÍSTICA DE ENTREGA:</strong> El tiempo estimado de llegada es de 1 a 4 días hábiles. En caso de retrasos de la empresa de paquetería por condiciones climáticas o gestiones logísticas externas, el cliente acepta esperar el tiempo necesario para la entrega, reconociendo que dichos retrasos son ajenos al control de este taller y del proveedor. Asimismo, al tratarse de piezas electrónicas de alta precisión, el cliente reconoce que existe la posibilidad de fallas de fábrica o inconsistencias en el modelo despachado. Si la pieza presenta fallas en su prueba inicial o corresponde a una variante incorrecta, el cliente se compromete a esperar el tiempo requerido para tramitar el cambio y el arribo del nuevo repuesto. El cliente es consciente de que este proceso de validación tampoco es un retraso intencionado por parte del taller, sino un riesgo logístico (que puede extender la entrega hasta por 8 días adicionales), garantizando así la instalación de una pieza en óptimas condiciones.</li>
+                <li><strong>PERIODO DE RESGUARDO Y ABANDONO:</strong> El taller se compromete a resguardar el repuesto y esperar al cliente para su instalación por un periodo máximo de 20 días calendario. Este plazo podrá extenderse únicamente por motivos de salud delicados, siempre que el cliente se contacte vía WhatsApp y presente la documentación médica válida y fechada que justifique la demora. De no existir comunicación alguna tras vencer el plazo original, se entenderá la pieza como abandonada, perdiendo el cliente el derecho a reclamos futuros si el taller decide utilizar dicho componente para otro servicio.</li>
+            </ol>
+            <p style="text-align:center; margin-top:15px;"><strong>control - responsabilidad - transparencia</strong><br><strong>¡Dios Mi Mejor Instructor!</strong></p>
+        </div>
+        <div class="fecha-badge">Vigente desde: 01, Junio de 2026</div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- 6. POLÍTICA DE PRIVACIDAD                               -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">POLÍTICA DE PRIVACIDAD</h1>
+        
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>PUBLICADO</p>
+                <p>LUNES, 01/06/2026</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <h2 class="subtitulo-azul">POLÍTICAS DE PRIVACIDAD, PROTECCIÓN DE DATOS Y SEGURIDAD TÉCNICA — Visión de Confianza desde 2019</h2>
+        
+        <div class="texto-cuerpo">
+            <p><strong>I. PROTECCIÓN, ALMACENAMIENTO Y RESERVA DE DATOS PERSONALES</strong></p>
+            <ol>
+                <li><strong>SEGURIDAD DE LA INFORMACIÓN DE REGISTRO:</strong> Los datos confidenciales del cliente (nombre completo, número de DUI, número de teléfono) y los identificadores únicos del dispositivo (IMEI o número de serie) son almacenados de forma estrictamente privada. Nuestros sistemas cuentan con la más alta seguridad tecnológica para mitigar y evitar a toda costa cualquier tipo de filtración a terceros.</li>
+                <li><strong>RESERVA ABSOLUTA Y CLÁUSULA POR FALTA DE PAGO:</strong> Por ningún motivo, ya sea comercial, personal o publicitario, se compartirán o venderán los datos recolectados en EL TALLER, siendo de uso exclusivo para el control interno de las reparaciones. Sin embargo, si el cliente no cancela el saldo total pendiente de un servicio técnico, EL TALLER se reserva el derecho de extraer su nombre completo y datos de referencia desde el sistema de registro de reparaciones para anotarlos en un registro interno y estrictamente confidencial de saldos pendientes (ya sea en físico o en formato digital), con el único fin de llevar el control administrativo y prevenir riesgos en futuras atenciones. Este registro será de uso exclusivamente interno y no se divulgará a terceros. Por ello, el cliente acepta que, si en el futuro vuelve a solicitar un servicio en EL TALLER y es identificado en dicho registro, EL TALLER podrá recordarle de manera privada y verbal que tiene un saldo pendiente —sin importar el monto— y decidir si acepta, condiciona o rechaza la nueva solicitud por esa falta de pago anterior, sin que ello dé lugar a reclamos en contra de EL TALLER.</li>
+                <li><strong>EXCEPCIÓN ÚNICA POR REQUERIMIENTO LEGAL:</strong> EL TALLER mantendrá la confidencialidad de los datos en un 100%, exceptuando única y exclusivamente los casos en los que una autoridad competente (Fiscalía General de la República [FGR], Policía Nacional Civil u Órgano Judicial) presente una orden judicial válida o requerimiento formal conforme a la ley para inspección, incautación o entrega del dispositivo. Ante una orden legal vigente, EL TALLER está obligado, no pudiendo negarse a colaborar con las autoridades correspondientes, y quedará exento de responsabilidad por dicha intervención.</li>
+            </ol>
+
+            <p style="margin-top:15px;"><strong>II. PRIVACIDAD DE ARCHIVOS, ACCESO TÉCNICO Y DESCARGO DE RESPONSABILIDAD</strong></p>
+            <ol start="4">
+                <li><strong>ACCESO EXCLUSIVO PARA PRUEBAS TÉCNICAS:</strong> Dependiendo de la falla del dispositivo, para realizar las pruebas de control de calidad (cámaras, sensores, micrófono, etc.) es indispensable que el equipo se reciba desbloqueado o se facilite la clave/patrón de desbloqueo. El acceso es estrictamente operativo y funcional.</li>
+                <li><strong>LIBERTAD DE ADMISIÓN Y DERECHO DEL CLIENTE:</strong> El cliente tiene todo el derecho de no ingresar su equipo a reparación si no se siente cómodo o no confía en otorgar el acceso técnico. Al autorizar y dejar el dispositivo, el cliente acepta bajo su total voluntad que confía plenamente en los protocolos de seguridad de EL TALLER.</li>
+                <li><strong>INTEGRIDAD EN LA INFORMACIÓN PRIVADA Y BANCARIA:</strong> Bajo ninguna circunstancia, y sin la autorización explícita del cliente, se accederá a carpetas o datos privados. Se prohíbe terminantemente ingresar a la galería de fotos, videos, listas de contactos, redes sociales y, de forma absoluta, a aplicaciones bancarias, billeteras digitales o credenciales financieras. En EL TALLER queda estrictamente prohibido ver, almacenar, copiar o compartir cualquier archivo o acceso del cliente, reconociendo de antemano que dichas acciones constituyen un delito penal grave bajo las leyes de la República de El Salvador.</li>
+                <li><strong>PROTOCOLO DE SEGURIDAD Y RESPONSABILIDAD EN TRASLADOS Y ENTREGAS:</strong> La responsabilidad sobre el resguardo del equipo durante su traslado dependerá de quién coordine el envío:<br><br>
+                <strong>Envíos gestionados por EL TALLER:</strong> Cuando el traslado o entrega sea coordinado por EL TALLER mediante transporte externo y el dispositivo no cuente con ningún método de bloqueo activo, será requisito indispensable colocar de forma preventiva un PIN temporal de seguridad previo aviso al cliente, con el único fin de proteger su privacidad durante el trayecto. Si el cliente no autoriza esta medida, EL TALLER no realizará el envío y el equipo deberá retirarse en el local. De aplicarse el PIN, el código se compartirá exclusivamente con el titular para que lo desbloquee y desactive al recibirlo.<br><br>
+                <strong>Retiros gestionados por el cliente:</strong> Si el cliente decide enviar a una persona de su confianza o transporte propio a retirar el dispositivo sin bloqueo activo, la responsabilidad sobre la integridad física y la privacidad de la información recaerá exclusivamente en el cliente desde el momento en que el equipo es entregado en EL TALLER, quedando este último exento de cualquier reclamo posterior derivado del traslado.</li>
+                <li><strong>TRAYECTORIA EN PRIVACIDAD (DESDE 2019):</strong> Desde los inicios en el año 2019, una de las principales visiones y pilares fundamentales de EL TALLER ha sido y seguirá siendo conservar la privacidad absoluta de cada cliente como un valor inquebrantable, respaldando este compromiso, EL TALLER cuenta con un historial impecable con récord cero en incidentes de seguridad, filtraciones o reclamos de privacidad desde su sus inicios en 2019 hasta la fecha.</li>
+                <li><strong>EXCLUSIÓN DE RESPONSABILIDAD POR SUPOSICIONES:</strong> El cliente no podrá culpar, señalar ni hacer responsable a EL TALLER por la pérdida, extracción o difusión de su información personal basándose en meras suposiciones, sospechas o por el hecho de que el equipo haya quedado desbloqueado con acceso total durante el servicio técnico.</li>
+                <li><strong>EXIGENCIA DE PRUEBAS CONTUNDENTES:</strong> Para entablar cualquier reclamo o señalamiento formal en contra de EL TALLER por supuesta filtración de datos intencional, por error o por fallos en el sistema de seguridad, el cliente estará obligado a presentar pruebas técnicas, no alteradas, reales y contundentes que demuestren de forma directa e inequívoca que la información se originó y filtró desde EL TALLER o SERVIDORES. Sin evidencias comprobables, EL TALLER queda totalmente libre de cualquier responsabilidad legal.</li>
+            </ol>
+            <p style="font-size: clamp(7px, 0.7vw, 10px); color: var(--texto-gris); margin-top: 10px;">Actualizado: 01 de diciembre de 2026</p>
+        </div>
+        <div class="fecha-badge">01 de Junio 2026</div>
+    </div>
+
+
+    <!-- ======================================================= -->
+    <!-- 7. ÉTICA PROFESIONAL                                    -->
+    <!-- ======================================================= -->
+    <div class="seccion">
+        <h1 class="titulo-principal">ÉTICA PROFESIONAL</h1>
+        
+        <div class="cabecera">
+            <!-- Texto a la izquierda -->
+            <div class="empresa-datos">
+                <p>ElectroCell JM ES</p>
+                <p>+503 70555683</p>
+            </div>
+            <!-- Logo a la derecha -->
+            <div class="logo-simulado">LOGO</div>
+        </div>
+
+        <h2 class="subtitulo-azul">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
+        
+        <div class="texto-cuerpo">
+            <p style="margin-bottom: 15px;">
+                La <span class="texto-verde">confianza</span> de nuestros clientes y la <span class="texto-verde">verdad</span> técnica <span class="texto-rojo">NO SON NEGOCIABLES.</span> En este taller existe cero tolerancia hacia los sobornos, los diagnósticos falsos, la manipulación de información y cualquier intento de engañar a los propietarios o vulnerar su privacidad.
+            </p>
+
+            <p><strong>Políticas de Integridad, Privacidad y Entrega de Equipos</strong></p>
+            <p>Con el objetivo de garantizar la transparencia, la ética profesional y la seguridad de la información de nuestros clientes, todo servicio técnico está sujeto a las siguientes normas estrictas e innegociables:</p>
+            
+            <ol>
+                <li><strong>Ética profesional y prohibición de sobornos</strong><br>No aceptamos pagos, sobornos ni incentivos económicos de terceros para alterar diagnósticos técnicos, sabotear reparaciones o mentir al propietario sobre el estado real de su dispositivo (por ejemplo, declarar un equipo como «irreparable» o «sin solución» de manera fraudulenta). Nuestros diagnósticos son 100 % honestos, objetivos y transparentes.</li>
+                <li><strong>Cero tolerancia al espionaje digital</strong><br>No brindamos ningún tipo de servicio, configuración, instalación de software ni asesoría destinada a vulnerar la privacidad de terceros. Esto incluye, de manera enunciativa pero no limitativa, métodos para clonar, intervenir, monitorear o revisar conversaciones de WhatsApp, redes sociales, llamadas o mensajes en dispositivos ajenos.</li>
+                <li><strong>Confidencialidad de contraseñas y datos de acceso</strong><br>La contraseña, PIN o patrón de desbloqueo de un dispositivo es información estrictamente confidencial y propiedad exclusiva del titular del servicio. Bajo ninguna circunstancia facilitaremos claves de acceso a terceras personas sin la autorización expresa y verificable del dueño o dueña del equipo. Esta restricción aplica sin excepción a familiares, amigos o parejas sentimentales, aun cuando aleguen motivos personales para revisar el teléfono.</li>
+                <li><strong>Deslinde de responsabilidad en entregas autorizadas a terceros</strong><br>En caso de que el titular autorice a un tercero (como su pareja o familiar) a retirar el equipo reparado —ya sea que dicha persona conozca previamente la contraseña por medios ajenos o que el dispositivo se entregue sin bloqueo activo por instrucción del dueño—, EL TALLER no se hace responsable por el uso, manipulación o revisión de información que se realice una vez que el equipo haya salido de EL TALLER. Cualquier conflicto de carácter personal o de pareja derivado de esta situación queda totalmente fuera de nuestro control y responsabilidad legal.</li>
+                <li><strong>Prohibición de eliminación o alteración de evidencia digital</strong><br>No aceptamos solicitudes (ni pagos adicionales) de titulares o terceros para borrar de forma selectiva chats, historiales, fotografías, registros de llamadas o aplicaciones con el fin de ocultar pruebas o manipular evidencia en conflictos legales, laborales o personales. Cualquier restablecimiento de fábrica se realiza únicamente bajo autorización expresa del titular y por motivos estrictamente técnicos, siempre que el argumento de la solicitud no presente anomalías detectables que deriven posibles problemas legales al negocio al interferir en investigaciones de la Fiscalía General de la Republica de El Salvador (FGR).</li>
+                <li><strong>Creación de cuentas y restablecimiento de contraseñas personales</strong><br>EL TALLER ofrece los siguientes servicios bajo el contexto de colaborar con personas con escaso conocimiento para realizar dichos procedimientos —como por ejemplo quienes presenten dificultades de lectura, escritura o capacidades especiales y necesiten crear o recuperar correos electrónicos, Apple ID, cuentas bancarias o redes sociales— utilizando datos propios, pero por seguridad del cliente no se almacenan dichos datos personales ni contraseñas en bases de datos permanentes. Si se configura una cuenta, el cliente debe conservar los datos entregados o guardados en la galería de sus dispositivos.</li>
+                <li><strong>Negativa a desbloquear o extraer datos de equipos de terceros o fallecidos</strong><br>No realizamos extracción de información, ni recuperación de mensajes de dispositivos pertenecientes a terceros (incluyendo exparejas, socios, empleados o familiares fallecidos) sin una orden judicial o documentación legal que acredite la titularidad sucesoria o representación legal del solicitante. EL TALLER se reserva el derecho de rechazar o aceptar para colaborar con la solicitud.<br><br><strong>NOTA:</strong> Esta politica aplica tambien para la solicitud de reparar equipos apagados u otro tipo de fallas que impidan acceder a la informacion almacenada.</li>
+                <li><strong>Negativa a suplantar o contactar en nombre del cliente</strong><br>EL TALLER no envía mensajes, no realiza llamadas ni responde notificaciones desde el dispositivo del cliente hacia sus contactos, ni acepta instrucciones de terceros para «hacerse pasar» por el propietario del equipo bajo ningún pretexto.</li>
+                <li><strong>Retención de equipos en disputas de propiedad</strong><br>Si dos o más personas (por ejemplo, parejas en conflicto, familiares o socios) reclaman simultáneamente la propiedad o el retiro de un mismo dispositivo ingresado a EL TALLER, se aplicará de forma estricta el siguiente protocolo:
+                    <ol type="1" style="margin-top:5px;">
+                        <li><strong>Prioridad de registro original:</strong> El equipo pertenece y será entregado únicamente a la persona que lo ingresó físicamente y quedó registrada como titular de la orden de reparación en el sistema de EL TALLER.</li>
+                        <li><strong>Autorización expresa verificable:</strong> Si un tercero figura en el registro o solicita el retiro por encargo de quien ingresó el equipo, deberá contar con autorización directa, expresa y verificable del titular original (vía mensaje o llamada registrada desde el número vinculado a la orden), conforme a nuestras políticas de entregas a terceros.</li>
+                        <li><strong>Retención preventiva por conflicto abierto:</strong> Si existe oposición expresa entre las partes o no hay acuerdo sobre quién debe retirar el dispositivo, EL TALLER mantendrá el equipo bajo resguardo preventivo y no lo entregará a ninguna de las partes hasta que se presente una de las siguientes pruebas:
+                            <ul style="margin-top:5px; list-style-type: disc;">
+                                <li>Factura original de compra a nombre del reclamante (junto con su DUI).</li>
+                                <li>Caja original del dispositivo con número de IMEI o serie coincidente.</li>
+                                <li>Resolución u orden emitida por una autoridad competente (FGR, PNC u Órgano Judicial).</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </li>
+            </ol>
+            
+            <p style="text-align:center; margin-top:20px;">
+                <strong>La <span class="texto-verde">confianza</span> de nuestros clientes y la <span class="texto-verde">verdad</span> técnica <span class="texto-rojo">NO SON NEGOCIABLES.</span></strong> En este taller existe cero tolerancia hacia los sobornos, los diagnósticos falsos, la manipulación de información y cualquier intento de engañar a los propietarios o vulnerar su privacidad.
+            </p>
+            <p style="text-align:center; margin-top:10px;"><strong>ElectroCell JM ES</strong></p>
+        </div>
+        <div class="fecha-badge">Vigente desde: 01 de Diciembre de 2026</div>
+    </div>
 
 </body>
 </html>
