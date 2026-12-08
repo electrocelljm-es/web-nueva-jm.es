@@ -16,9 +16,9 @@
         /* 1. VARIABLES Y CONFIGURACIÓN GLOBAL                     */
         /* ======================================================= */
         :root {
-            --azul-fondo: #4fc3f7;
-            --azul-oscuro: #1a73e8;
-            --amarillo: #fbc02d;
+            --azul-fondo: #00a1ff;  /* Celeste solicitado */
+            --azul-oscuro: #00a1ff; /* Celeste solicitado */
+            --amarillo: #ffcc00;    /* Amarillo solicitado */
             --blanco: #ffffff;
             --texto-oscuro: #222222;
             --texto-gris: #555555;
@@ -88,7 +88,7 @@
         .cabecera {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between; /* Esto empuja los elementos a los extremos */
+            justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
@@ -101,7 +101,7 @@
             font-weight: bold;
             color: var(--texto-oscuro);
             line-height: 1.2;
-            text-align: left; /* Alineado a la izquierda */
+            text-align: left;
         }
 
         .logo-simulado {
@@ -164,7 +164,41 @@
         }
 
         /* ======================================================= */
-        /* 8. MEDIA QUERIES (AJUSTES PARA CELULARES)               */
+        /* 8. TEXTO DEGRADADO (ESTILO DE LA FOTO)                  */
+        /* ======================================================= */
+        .texto-gradiente-contenedor {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .texto-gradiente {
+            /* Degradado de negro a dorado/amarillo */
+            background: linear-gradient(to right, #111111 0%, #8a6d1c 60%, #ffcc00 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Arial Black', Impact, sans-serif; /* Tipografía más gruesa y pro */
+            display: inline-block;
+        }
+
+        .titulo-gradiente {
+            font-size: clamp(12px, 1.8vw, 18px);
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .subtitulo-gradiente {
+            font-size: clamp(11px, 1.6vw, 16px);
+            font-weight: 900;
+        }
+
+        /* ======================================================= */
+        /* 9. MEDIA QUERIES (AJUSTES PARA CELULARES)               */
         /* ======================================================= */
         @media (max-width: 768px) {
             .cabecera {
@@ -357,7 +391,13 @@
                 <li><strong>PLAZOS Y LOGÍSTICA DE ENTREGA:</strong> El tiempo estimado de llegada es de 1 a 4 días hábiles. En caso de retrasos de la empresa de paquetería por condiciones climáticas o gestiones logísticas externas, el cliente acepta esperar el tiempo necesario para la entrega, reconociendo que dichos retrasos son ajenos al control de este taller y del proveedor. Asimismo, al tratarse de piezas electrónicas de alta precisión, el cliente reconoce que existe la posibilidad de fallas de fábrica o inconsistencias en el modelo despachado. Si la pieza presenta fallas en su prueba inicial o corresponde a una variante incorrecta, el cliente se compromete a esperar el tiempo requerido para tramitar el cambio y el arribo del nuevo repuesto. El cliente es consciente de que este proceso de validación tampoco es un retraso intencionado por parte del taller, sino un riesgo logístico (que puede extender la entrega hasta por 8 días adicionales), garantizando así la instalación de una pieza en óptimas condiciones.</li>
                 <li><strong>PERIODO DE RESGUARDO Y ABANDONO:</strong> El taller se compromete a resguardar el repuesto y esperar al cliente para su instalación por un periodo máximo de 20 días calendario. Este plazo podrá extenderse únicamente por motivos de salud delicados, siempre que el cliente se contacte vía WhatsApp y presente la documentación médica válida y fechada que justifique la demora. De no existir comunicación alguna tras vencer el plazo original, se entenderá la pieza como abandonada, perdiendo el cliente el derecho a reclamos futuros si el taller decide utilizar dicho componente para otro servicio.</li>
             </ol>
-            <p style="text-align:center; margin-top:15px;"><strong>control - responsabilidad - transparencia</strong><br><strong>¡Dios Mi Mejor Instructor!</strong></p>
+            
+            <!-- Texto degradado corregido como en la foto -->
+            <div class="texto-gradiente-contenedor">
+                <span class="texto-gradiente titulo-gradiente">CONTROL - RESPONSABILIDAD - TRANSPARENCIA</span>
+                <span class="texto-gradiente subtitulo-gradiente">¡Dios Mi Mejor Instructor!</span>
+            </div>
+
         </div>
         <div class="fecha-badge">Vigente desde: 01, Junio de 2026</div>
     </div>
