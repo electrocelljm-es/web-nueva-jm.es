@@ -7,9 +7,9 @@
     <style>
         /* ===== CONFIGURACIÓN GLOBAL ===== */
         :root {
-            --azul-fondo: #4fc3f7; /* Celeste de fondo */
-            --azul-oscuro: #1a73e8; /* Azul de títulos */
-            --amarillo: #fbc02d; /* Amarillo de detalles */
+            --azul-fondo: #4fc3f7;
+            --azul-oscuro: #1a73e8;
+            --amarillo: #fbc02d;
             --blanco: #ffffff;
             --texto-oscuro: #222222;
             --texto-gris: #555555;
@@ -27,21 +27,19 @@
             font-family: 'Segoe UI', Arial, sans-serif;
             background-color: var(--azul-fondo);
             color: var(--texto-oscuro);
-            line-height: 1.2; /* Interlineado aún más compacto */
+            line-height: 1.25;
             overflow-x: hidden;
         }
 
-        /* ===== SECCIONES A PANTALLA COMPLETA ===== */
+        /* ===== SECCIONES ===== */
         .seccion {
             background-color: var(--blanco);
             width: 100%;
-            /* Márgenes internos más pequeños */
-            padding: clamp(10px, 2vw, 30px) clamp(5px, 1.5vw, 40px);
+            padding: clamp(10px, 2vw, 30px) clamp(8px, 2vw, 40px);
             position: relative;
             border-bottom: 2px solid #eee;
         }
 
-        /* Borde superior decorativo */
         .seccion::before {
             content: '';
             position: absolute;
@@ -54,51 +52,56 @@
 
         /* ===== TÍTULOS ===== */
         h1.titulo-principal {
-            text-align: center; /* Los títulos grandes se mantienen centrados */
-            font-size: clamp(14px, 2.5vw, 24px);
+            text-align: center;
+            font-size: clamp(13px, 2.2vw, 22px);
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: #000;
             letter-spacing: 0.5px;
         }
 
         h2.subtitulo-azul {
             color: var(--azul-oscuro);
-            font-size: clamp(11px, 1.5vw, 18px);
+            font-size: clamp(10px, 1.4vw, 16px);
             text-transform: uppercase;
             text-align: center;
             margin-bottom: 10px;
         }
 
-        /* ===== CABECERA (Empresa y Logo) ===== */
+        /* ===== CABECERA REDIMENSIONADA ===== */
         .cabecera {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
+            flex-wrap: wrap; /* Permite que se ajuste si no cabe */
+            justify-content: space-between; /* Los separa a los extremos */
             align-items: center;
             border-bottom: 1px solid #eee;
-            padding-bottom: 8px;
-            margin-bottom: 10px;
-            gap: 5px;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            gap: 10px;
         }
 
         .empresa-datos {
-            font-size: clamp(8px, 0.9vw, 11px);
+            font-size: clamp(8px, 1vw, 12px); /* Se encoge proporcionalmente */
             font-weight: bold;
             color: var(--texto-oscuro);
-            line-height: 1.1;
-            text-align: justify; /* Justificado */
+            line-height: 1.2;
+            text-align: left; 
+        }
+
+        /* Ajuste para cuando los datos van a la derecha */
+        .empresa-datos.derecha {
+            text-align: right;
         }
 
         .logo-simulado {
-            width: clamp(30px, 4vw, 50px);
-            height: clamp(30px, 4vw, 50px);
+            width: clamp(30px, 5vw, 60px); /* Logo más pequeño en móvil */
+            height: clamp(30px, 5vw, 60px);
             border: 1px dashed var(--azul-oscuro);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(4px, 0.6vw, 8px);
+            font-size: clamp(5px, 0.8vw, 9px);
             text-align: center;
             color: var(--azul-oscuro);
             font-weight: bold;
@@ -106,12 +109,12 @@
 
         /* ===== TEXTOS Y LISTAS ===== */
         .texto-cuerpo, li, p, ol, ul {
-            /* Letra extremadamente pequeña en móvil (8px) y JUSTIFICADA */
-            font-size: clamp(8px, 0.9vw, 12px);
-            text-align: justify; /* JUSTIFICACIÓN AL 100% */
+            font-size: clamp(8px, 0.9vw, 12px); /* Letra pequeña */
+            text-align: justify; /* Justificado para emparejar a los lados */
             margin-bottom: 6px;
             color: var(--texto-oscuro);
-            hyphens: auto; /* Ayuda a cortar palabras si no caben */
+            /* ELIMINADO hyphens: auto para que NO se corten las palabras */
+            word-wrap: break-word; 
         }
 
         ol, ul {
@@ -120,7 +123,7 @@
         }
 
         li {
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         /* ===== COLORES ESPECÍFICOS ===== */
@@ -144,14 +147,21 @@
             margin-right: auto;
         }
 
-        /* Ajustes para celulares */
+        /* Ajustes específicos para celulares */
         @media (max-width: 768px) {
+            /* En celular mantenemos el logo y datos separados a los lados si caben, si no, se ajustan */
             .cabecera {
-                flex-direction: column-reverse; 
-                text-align: center;
+                flex-direction: row; 
             }
-            .empresa-datos {
-                text-align: center; /* En móvil, la cabecera se centra para no verse rara */
+            /* Solo si la pantalla es EXTREMADAMENTE pequeña (ej. 300px), se apilarán */
+            @media (max-width: 350px) {
+                .cabecera {
+                    flex-direction: column-reverse;
+                    text-align: center;
+                }
+                .empresa-datos, .empresa-datos.derecha {
+                    text-align: center;
+                }
             }
         }
     </style>
@@ -164,7 +174,8 @@
     
     <div class="cabecera">
         <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos">
+        <!-- Aplicamos la clase "derecha" para que el texto se alinee al lado opuesto del logo -->
+        <div class="empresa-datos derecha">
             <p>ELECTROCELL JM ES</p>
             <p>+503 70555683</p>
             <p>electrocelljm.es@gmail.com</p>
@@ -225,7 +236,7 @@
     
     <div class="cabecera">
         <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos">
+        <div class="empresa-datos derecha">
             <p>ELECTROCELL JM ES</p>
             <p>+503 70555683</p>
             <p>Barrio El Calvario,<br>Santa Isabel Ishuatan,<br>Sonsonate, El Salvador</p>
@@ -283,7 +294,7 @@
     
     <div class="cabecera">
         <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos">
+        <div class="empresa-datos derecha">
             <p>ElectroCell JM ES</p>
             <p>+503 70555683</p>
             <p>Barrio El Calvario,<br>Santa Isabel Ishuatan</p>
@@ -354,7 +365,7 @@
     
     <div class="cabecera">
         <div class="logo-simulado">LOGO</div>
-        <div class="empresa-datos">
+        <div class="empresa-datos derecha">
             <p>ElectroCell JM ES</p>
             <p>+503 70555683</p>
         </div>
