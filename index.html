@@ -27,7 +27,7 @@
             font-family: 'Segoe UI', Arial, sans-serif;
             background-color: var(--azul-fondo);
             color: var(--texto-oscuro);
-            line-height: 1.5;
+            line-height: 1.4; 
             overflow-x: hidden;
         }
 
@@ -35,8 +35,7 @@
         .seccion {
             background-color: var(--blanco);
             width: 100%;
-            /* Márgenes más estrechos para que el texto ocupe más ancho de pantalla */
-            padding: clamp(20px, 4vw, 50px) clamp(10px, 3vw, 80px);
+            padding: clamp(15px, 3vw, 40px) clamp(8px, 2vw, 60px);
             position: relative;
             border-bottom: 2px solid #eee;
         }
@@ -55,16 +54,16 @@
         /* ===== TÍTULOS ===== */
         h1.titulo-principal {
             text-align: center;
-            font-size: clamp(22px, 4vw, 38px);
+            font-size: clamp(18px, 3.5vw, 32px);
             text-transform: uppercase;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             color: #000;
             letter-spacing: 1px;
         }
 
         h2.subtitulo-azul {
             color: var(--azul-oscuro);
-            font-size: clamp(18px, 2.5vw, 26px);
+            font-size: clamp(14px, 2vw, 22px);
             text-transform: uppercase;
             text-align: center;
             margin-bottom: 15px;
@@ -76,49 +75,49 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
             gap: 10px;
         }
 
         .empresa-datos {
-            font-size: clamp(12px, 1.5vw, 16px);
+            font-size: clamp(10px, 1.2vw, 14px);
             font-weight: bold;
             color: var(--texto-oscuro);
-            line-height: 1.3;
+            line-height: 1.2;
         }
 
         .logo-simulado {
-            width: clamp(50px, 8vw, 90px);
-            height: clamp(50px, 8vw, 90px);
-            border: 2px dashed var(--azul-oscuro);
+            width: clamp(40px, 6vw, 70px);
+            height: clamp(40px, 6vw, 70px);
+            border: 1px dashed var(--azul-oscuro);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(8px, 1vw, 12px);
+            font-size: clamp(6px, 0.8vw, 10px);
             text-align: center;
             color: var(--azul-oscuro);
             font-weight: bold;
         }
 
-        /* ===== TEXTOS Y LISTAS (Aquí está el cambio clave) ===== */
+        /* ===== TEXTOS Y LISTAS ===== */
         .texto-cuerpo, li {
-            /* Letra más pequeña en móvil: Mínimo 13px */
-            font-size: clamp(13px, 1.2vw, 16px);
+            /* Letra bastante pequeña en móvil (11px), sin perder legibilidad en PC (15px) */
+            font-size: clamp(11px, 1vw, 15px);
             text-align: justify;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             color: var(--texto-oscuro);
         }
 
         ol {
-            padding-left: clamp(15px, 3vw, 40px);
-            margin-bottom: 20px;
+            padding-left: clamp(12px, 2vw, 30px);
+            margin-bottom: 15px;
         }
 
         li {
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         /* ===== COLORES ESPECÍFICOS ===== */
@@ -129,13 +128,13 @@
         .fecha-badge {
             display: block;
             text-align: center;
-            font-size: clamp(14px, 2vw, 20px);
+            font-size: clamp(11px, 1.5vw, 16px);
             color: var(--azul-oscuro);
             font-weight: bold;
             background-color: #e3f2fd;
-            padding: 12px;
-            border-radius: 30px;
-            margin-top: 30px;
+            padding: 10px;
+            border-radius: 20px;
+            margin-top: 20px;
             width: 100%;
             max-width: 600px;
             margin-left: auto;
@@ -230,7 +229,7 @@
         </div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 24px);">Verificación y Respaldo Legal para Reparación de Dispositivos.</h2>
+    <h2 class="subtitulo-azul">Verificación y Respaldo Legal para Reparación de Dispositivos.</h2>
     
     <div class="texto-cuerpo">
         <p><strong>Vigente Desde</strong></p>
@@ -270,7 +269,7 @@
             <li><strong>POLÍTICA Y RESTRICCIONES DE GARANTÍA:</strong> La garantía en teléfonos usados cubre únicamente fallas internas de la tarjeta madre (placa) y se respetará el tiempo exacto que se deje por escrito. Bajo ninguna circunstancia la garantía cubrirá pantallas quebradas, manchas en el display, equipos mojados, apagados por golpes o por sobrecargas eléctricas.</li>
             <li><strong>PÉRDIDA DE GARANTÍA Y BLOQUEOS DE CUENTA:</strong> La garantía quedará anulada automáticamente si el teléfono presenta los sellos de seguridad del taller rotos o alterados. Asimismo, el olvido de contraseñas, bloqueos de cuenta Google, cuenta Samsung o iCloud posteriores a la compra son responsabilidad total del cliente.</li>
         </ol>
-        <p style="font-size: clamp(11px, 1vw, 14px); color: var(--texto-gris); margin-top: 20px;">Actualización: 01 de Diciembre de 2026<br>Este documento esta sujeto a modificacion entrando en vigencia desde su publicación en este sitio</p>
+        <p style="font-size: clamp(10px, 0.9vw, 13px); color: var(--texto-gris); margin-top: 15px;">Actualización: 01 de Diciembre de 2026<br>Este documento esta sujeto a modificacion entrando en vigencia desde su publicación en este sitio</p>
     </div>
     <div class="fecha-badge">Lunes 01 de Junio de 2026</div>
 </div>
@@ -288,7 +287,7 @@
         </div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 22px);">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
+    <h2 class="subtitulo-azul">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
     
     <div class="texto-cuerpo">
         <p><strong>Con el objetivo de garantizar un servicio ordenado, responsable y transparente, se establecen las siguientes condiciones:</strong></p>
@@ -319,7 +318,7 @@
         <div class="logo-simulado">LOGO</div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 22px);">POLÍTICAS DE PRIVACIDAD, PROTECCIÓN DE DATOS Y SEGURIDAD TÉCNICA — Visión de Confianza desde 2019</h2>
+    <h2 class="subtitulo-azul">POLÍTICAS DE PRIVACIDAD, PROTECCIÓN DE DATOS Y SEGURIDAD TÉCNICA — Visión de Confianza desde 2019</h2>
     
     <div class="texto-cuerpo">
         <p><strong>I. PROTECCIÓN, ALMACENAMIENTO Y RESERVA DE DATOS PERSONALES</strong></p>
@@ -341,7 +340,7 @@
             <li><strong>EXCLUSIÓN DE RESPONSABILIDAD POR SUPOSICIONES:</strong> El cliente no podrá culpar, señalar ni hacer responsable a EL TALLER por la pérdida, extracción o difusión de su información personal basándose en meras suposiciones, sospechas o por el hecho de que el equipo haya quedado desbloqueado con acceso total durante el servicio técnico.</li>
             <li><strong>EXIGENCIA DE PRUEBAS CONTUNDENTES:</strong> Para entablar cualquier reclamo o señalamiento formal en contra de EL TALLER por supuesta filtración de datos intencional, por error o por fallos en el sistema de seguridad, el cliente estará obligado a presentar pruebas técnicas, no alteradas, reales y contundentes que demuestren de forma directa e inequívoca que la información se originó y filtró desde EL TALLER o SERVIDORES. Sin evidencias comprobables, EL TALLER queda totalmente libre de cualquier responsabilidad legal.</li>
         </ol>
-        <p style="font-size: clamp(11px, 1vw, 14px); color: var(--texto-gris); margin-top: 20px;">Actualizado: 01 de diciembre de 2026</p>
+        <p style="font-size: clamp(10px, 0.9vw, 13px); color: var(--texto-gris); margin-top: 15px;">Actualizado: 01 de diciembre de 2026</p>
     </div>
     <div class="fecha-badge">01 de Junio 2026</div>
 </div>
@@ -358,7 +357,7 @@
         </div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 22px);">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
+    <h2 class="subtitulo-azul">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
     
     <div class="texto-cuerpo">
         <p style="margin-bottom: 20px;">
