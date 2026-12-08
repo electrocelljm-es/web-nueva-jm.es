@@ -217,6 +217,7 @@
             flex-direction: column;
             align-items: center;
             gap: 4px;
+            width: 100%; /* Asegura que ocupe todo el ancho del contenedor */
         }
 
         .texto-gradiente {
@@ -229,11 +230,12 @@
 
         .titulo-gradiente {
             font-family: 'Alfa Slab One', serif;
-            /* Ajuste para que la fuente se encoja más en móviles y nunca se rompa */
-            font-size: clamp(9px, 3.2vw, 18px); 
-            letter-spacing: 1px;
+            /* Ajuste clave: Permite que la letra se encoja hasta 6px en pantallas muy pequeñas para que nunca se corte */
+            font-size: clamp(6px, 3vw, 18px); 
+            letter-spacing: 0.5px; /* Reducido para ahorrar espacio */
             text-transform: uppercase;
             white-space: nowrap; /* Fuerza a mantenerse en una sola línea */
+            max-width: 100%; /* Evita que se salga de los márgenes */
         }
 
         .subtitulo-gradiente {
