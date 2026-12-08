@@ -8,24 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Condiciones y Políticas - ElectroCell JM ES</title>
     
-    <!-- ======================================================= -->
-    <!-- IMPORTACIÓN DE TIPOGRAFÍAS (GOOGLE FONTS)               -->
-    <!-- ======================================================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
 
-    <!-- ======================================================= -->
-    <!-- INICIO DE ESTILOS CSS                                   -->
-    <!-- ======================================================= -->
     <style>
-        /* ======================================================= */
-        /* 1. VARIABLES Y CONFIGURACIÓN GLOBAL                     */
-        /* ======================================================= */
         :root {
-            --azul-fondo: #00a1ff;  /* Celeste solicitado */
-            --azul-oscuro: #00a1ff; /* Celeste solicitado */
-            --amarillo: #ffcc00;    /* Amarillo solicitado */
+            --azul-fondo: #00a1ff;
+            --azul-oscuro: #00a1ff;
+            --amarillo: #ffcc00;
             --blanco: #ffffff;
             --texto-oscuro: #222222;
             --texto-gris: #555555;
@@ -48,10 +39,10 @@
         }
 
         /* ======================================================= */
-        /* NUEVO: ESTILOS DE LA BARRA DE ACCESIBILIDAD (TTS)       */
+        /* BARRA DE ACCESIBILIDAD (TTS)                            */
         /* ======================================================= */
         .tts-bar {
-            position: sticky; /* Se queda fija arriba al hacer scroll */
+            position: sticky;
             top: 0;
             background-color: rgba(255, 255, 255, 0.95);
             padding: 10px;
@@ -90,16 +81,15 @@
 
         .tts-btn.stop {
             background-color: var(--rojo-alerta);
-            display: none; /* Oculto por defecto hasta que se dé play */
+            display: none;
         }
 
         .tts-btn.stop:hover {
             background-color: #c82333;
         }
-        /* ======================================================= */
 
         /* ======================================================= */
-        /* 2. ESTILOS DE LAS SECCIONES (CONTENEDORES BLANCOS)      */
+        /* SECCIONES                                               */
         /* ======================================================= */
         .seccion {
             background-color: var(--blanco);
@@ -109,7 +99,6 @@
             border-bottom: 2px solid #eee;
         }
 
-        /* Borde superior decorativo (Azul y Amarillo) */
         .seccion::before {
             content: '';
             position: absolute;
@@ -121,7 +110,7 @@
         }
 
         /* ======================================================= */
-        /* 3. TÍTULOS Y SUBTÍTULOS                                 */
+        /* TÍTULOS Y SUBTÍTULOS                                    */
         /* ======================================================= */
         h1.titulo-principal {
             text-align: center;
@@ -141,7 +130,7 @@
         }
 
         /* ======================================================= */
-        /* 4. CABECERA (LOGO Y DATOS DE LA EMPRESA)                */
+        /* CABECERA                                                */
         /* ======================================================= */
         .cabecera {
             display: flex;
@@ -177,7 +166,7 @@
         }
 
         /* ======================================================= */
-        /* 5. TEXTOS, PÁRRAFOS Y LISTAS                            */
+        /* TEXTOS Y LISTAS                                         */
         /* ======================================================= */
         .texto-cuerpo, li, p, ol, ul {
             font-size: clamp(8px, 0.9vw, 12px);
@@ -196,14 +185,11 @@
             margin-bottom: 5px;
         }
 
-        /* ======================================================= */
-        /* 6. COLORES ESPECÍFICOS DE TEXTO                         */
-        /* ======================================================= */
         .texto-verde { color: var(--verde-exito); font-weight: bold; }
         .texto-rojo { color: var(--rojo-alerta); font-weight: bold; }
 
         /* ======================================================= */
-        /* 7. ETIQUETA DE FECHA (BADGE AZUL)                       */
+        /* BADGE DE FECHA                                          */
         /* ======================================================= */
         .fecha-badge {
             display: block;
@@ -222,7 +208,7 @@
         }
 
         /* ======================================================= */
-        /* 8. TEXTO DEGRADADO (ESTILO DE LA FOTO)                  */
+        /* TEXTO DEGRADADO                                         */
         /* ======================================================= */
         .texto-gradiente-contenedor {
             text-align: center;
@@ -254,33 +240,18 @@
             font-weight: 800;
         }
 
-        /* ======================================================= */
-        /* 9. MEDIA QUERIES (AJUSTES PARA CELULARES)               */
-        /* ======================================================= */
         @media (max-width: 768px) {
-            .cabecera {
-                flex-direction: row; 
-            }
+            .cabecera { flex-direction: row; }
             @media (max-width: 350px) {
-                .cabecera {
-                    flex-direction: column-reverse;
-                    text-align: center;
-                }
-                .empresa-datos {
-                    text-align: center;
-                }
+                .cabecera { flex-direction: column-reverse; text-align: center; }
+                .empresa-datos { text-align: center; }
             }
         }
     </style>
-    <!-- ======================================================= -->
-    <!-- FIN DE ESTILOS CSS                                      -->
-    <!-- ======================================================= -->
 </head>
 <body>
 
-    <!-- ======================================================= -->
-    <!-- NUEVO: BARRA DE LECTURA EN VOZ ALTA                     -->
-    <!-- ======================================================= -->
+    <!-- BARRA DE LECTURA -->
     <div class="tts-bar">
         <button id="btn-play" class="tts-btn">
             ▶ Escuchar Documento
@@ -289,11 +260,8 @@
             ⏹ Detener Lectura
         </button>
     </div>
-    <!-- ======================================================= -->
 
-    <!-- ======================================================= -->
-    <!-- 1. REGISTRO DE EQUIPOS                                  -->
-    <!-- ======================================================= -->
+    <!-- ================= 1. REGISTRO DE EQUIPOS ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">REGISTRO DE EQUIPOS</h1>
         
@@ -328,10 +296,7 @@
         <div class="fecha-badge">06 de Enero 2025</div>
     </div>
 
-
-    <!-- ======================================================= -->
-    <!-- 2. GARANTÍA                                             -->
-    <!-- ======================================================= -->
+    <!-- ================= 2. GARANTÍA ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">GARANTIA</h1>
         
@@ -357,10 +322,7 @@
         <div class="fecha-badge">Lunes, 01 Septiembre, 2025</div>
     </div>
 
-
-    <!-- ======================================================= -->
-    <!-- 3. DUI OBLIGATORIO                                      -->
-    <!-- ======================================================= -->
+    <!-- ================= 3. DUI OBLIGATORIO ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">DUI OBLIGATORIO</h1>
         
@@ -386,10 +348,7 @@
         <div class="fecha-badge">01 de Diciembre 2025</div>
     </div>
 
-
-    <!-- ======================================================= -->
-    <!-- 4. COMPRA-VENTA DE TELÉFONOS                            -->
-    <!-- ======================================================= -->
+    <!-- ================= 4. COMPRA-VENTA ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">COMPRA-VENTA DE TELÉFONOS</h1>
         
@@ -421,10 +380,7 @@
         <div class="fecha-badge">Lunes 01 de Junio de 2026</div>
     </div>
 
-
-    <!-- ======================================================= -->
-    <!-- 5. PROTOCOLO DE INICIO                                  -->
-    <!-- ======================================================= -->
+    <!-- ================= 5. PROTOCOLO DE INICIO ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">PROTOCOLO DE INICIO</h1>
         
@@ -456,15 +412,11 @@
                 <span class="texto-gradiente titulo-gradiente">CONTROL - RESPONSABILIDAD - TRANSPARENCIA</span>
                 <span class="texto-gradiente subtitulo-gradiente">¡Dios Mi Mejor Instructor!</span>
             </div>
-
         </div>
         <div class="fecha-badge">Vigente desde: 01, Junio de 2026</div>
     </div>
 
-
-    <!-- ======================================================= -->
-    <!-- 6. POLÍTICA DE PRIVACIDAD                               -->
-    <!-- ======================================================= -->
+    <!-- ================= 6. POLÍTICA DE PRIVACIDAD ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">POLÍTICA DE PRIVACIDAD</h1>
         
@@ -503,10 +455,7 @@
         <div class="fecha-badge">01 de Junio 2026</div>
     </div>
 
-
-    <!-- ======================================================= -->
-    <!-- 7. ÉTICA PROFESIONAL                                    -->
-    <!-- ======================================================= -->
+    <!-- ================= 7. ÉTICA PROFESIONAL ================= -->
     <div class="seccion">
         <h1 class="titulo-principal">ÉTICA PROFESIONAL</h1>
         
@@ -561,64 +510,136 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- NUEVO: SCRIPT PARA LA LECTURA EN VOZ ALTA (TTS)         -->
+    <!-- SCRIPT DE LECTURA EN VOZ ALTA (TTS OPTIMIZADO ANDROID)  -->
     <!-- ======================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const btnPlay = document.getElementById('btn-play');
             const btnStop = document.getElementById('btn-stop');
             const synth = window.speechSynthesis;
-            let utterance = null;
+            
+            let colaDeTextos = [];
+            let leyendo = false;
 
-            // Función para extraer todo el texto del documento
-            function obtenerTextoDelDocumento() {
-                // Seleccionamos todos los contenedores de texto para leer solo el contenido legal
-                const secciones = document.querySelectorAll('.texto-cuerpo');
+            // Función para extraer el texto EXACTO (ignorando títulos, cabeceras y fechas)
+            function prepararTexto() {
+                // Seleccionamos solo los párrafos y elementos de lista dentro del cuerpo legal
+                const elementosTexto = document.querySelectorAll('.texto-cuerpo p, .texto-cuerpo li');
                 let textoCompleto = "";
-                
-                secciones.forEach(seccion => {
-                    // innerText extrae el texto respetando los saltos de línea (listas, párrafos)
-                    textoCompleto += seccion.innerText + ". \n\n";
+
+                elementosTexto.forEach(el => {
+                    // innerText extrae el texto limpio sin etiquetas HTML
+                    let textoLimpio = el.innerText.trim();
+                    // Evitamos agregar líneas vacías o el nombre de la empresa al final si está solo
+                    if (textoLimpio.length > 0 && !textoLimpio.includes("POWERED BY")) {
+                        textoCompleto += textoLimpio + " ";
+                    }
                 });
                 
                 return textoCompleto;
             }
 
-            btnPlay.addEventListener('click', () => {
-                // Si ya está leyendo, lo cancelamos para reiniciar
-                synth.cancel(); 
-
-                const texto = obtenerTextoDelDocumento();
+            // Función para dividir el texto y crear pausas naturales
+            function generarColaConPausas(texto) {
+                colaDeTextos = [];
                 
-                if (texto.trim() === "") return;
+                // Reemplazamos abreviaturas o símbolos para que no causen pausas extrañas
+                texto = texto.replace(/\(/g, " ").replace(/\)/g, " ").replace(/\//g, " ");
+                
+                // Dividimos el texto usando expresiones regulares para separar por oraciones y comas
+                // Busca puntos, puntos y coma, y comas.
+                const fragmentos = texto.match(/[^.,;]+[.,;]*/g);
 
-                utterance = new SpeechSynthesisUtterance(texto);
-                utterance.lang = 'es-ES'; // Configurar en Español
-                utterance.rate = 1.1;     // Velocidad un poco más rápida para que no sea tedioso
-                utterance.pitch = 1;      // Tono de voz normal
+                if (!fragmentos) return;
 
-                // Cambiar botones
-                btnPlay.style.display = 'none';
-                btnStop.style.display = 'flex';
+                fragmentos.forEach(fragmento => {
+                    let textoFragmento = fragmento.trim();
+                    if (textoFragmento.length > 0) {
+                        // Determinamos el tiempo de pausa según el signo de puntuación final
+                        let pausa = 0;
+                        if (textoFragmento.endsWith('.')) {
+                            pausa = 600; // Pausa larga para punto y aparte / punto final
+                        } else if (textoFragmento.endsWith(';') || textoFragmento.endsWith(':')) {
+                            pausa = 400; // Pausa media para punto y coma o dos puntos
+                        } else if (textoFragmento.endsWith(',')) {
+                            pausa = 300; // Pausa corta para coma
+                        }
 
-                // Iniciar lectura
-                synth.speak(utterance);
+                        colaDeTextos.push({ texto: textoFragmento, pausa: pausa });
+                    }
+                });
+            }
 
-                // Cuando termine de leer, restaurar los botones
+            // Función principal que lee la cola (soluciona el problema de Android)
+            function leerSiguienteFragmento() {
+                if (!leyendo || colaDeTextos.length === 0) {
+                    detenerLectura();
+                    return;
+                }
+
+                const item = colaDeTextos.shift();
+                const utterance = new SpeechSynthesisUtterance(item.texto);
+                utterance.lang = 'es-ES';
+                utterance.rate = 1.0; // Velocidad normal
+                utterance.pitch = 0.9; // Tono un poco más grave para simular voz de hombre
+
+                // Intentar asignar una voz masculina en español si está disponible
+                const voces = synth.getVoices();
+                const vozHombre = voces.find(v => v.lang.includes('es') && (v.name.includes('Male') || v.name.includes('Jorge') || v.name.includes('Diego') || v.name.includes('Google español')));
+                if (vozHombre) {
+                    utterance.voice = vozHombre;
+                }
+
                 utterance.onend = () => {
-                    btnPlay.style.display = 'flex';
-                    btnStop.style.display = 'none';
+                    // Al terminar el fragmento, esperamos el tiempo de pausa y leemos el siguiente
+                    setTimeout(() => {
+                        leerSiguienteFragmento();
+                    }, item.pausa);
                 };
-            });
 
-            btnStop.addEventListener('click', () => {
-                synth.cancel(); // Detiene la lectura
+                utterance.onerror = (e) => {
+                    console.error("Error en síntesis de voz:", e);
+                    // Si falla un fragmento, intenta con el siguiente sin bloquear
+                    setTimeout(leerSiguienteFragmento, 100);
+                };
+
+                // Enviar a leer
+                synth.speak(utterance);
+            }
+
+            function detenerLectura() {
+                leyendo = false;
+                synth.cancel();
                 btnPlay.style.display = 'flex';
                 btnStop.style.display = 'none';
+                colaDeTextos = []; // Limpiamos la cola
+            }
+
+            btnPlay.addEventListener('click', () => {
+                // Detener cualquier lectura previa
+                synth.cancel();
+                
+                const texto = prepararTexto();
+                if (texto.trim() === "") return;
+
+                generarColaConPausas(texto);
+                
+                if (colaDeTextos.length > 0) {
+                    leyendo = true;
+                    btnPlay.style.display = 'none';
+                    btnStop.style.display = 'flex';
+                    leerSiguienteFragmento();
+                }
             });
+
+            btnStop.addEventListener('click', detenerLectura);
+
+            // Cargar voces (algunos navegadores requieren un pequeño delay la primera vez)
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = () => synth.getVoices();
+            }
         });
     </script>
-    <!-- ======================================================= -->
 
 </body>
 </html>
