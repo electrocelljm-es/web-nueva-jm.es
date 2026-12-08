@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- Esta etiqueta es CLAVE para que en móvil se vea bien -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Condiciones y Políticas - ElectroCell JM ES</title>
     <style>
@@ -29,14 +30,16 @@
             color: var(--texto-oscuro);
             line-height: 1.6;
             overflow-x: hidden;
+            /* Tamaño base de letra un poco más grande para móviles */
+            font-size: 16px; 
         }
 
-        /* ===== SECCIONES A PANTALLA COMPLETA (SIN CAJAS) ===== */
+        /* ===== SECCIONES A PANTALLA COMPLETA ===== */
         .seccion {
             background-color: var(--blanco);
-            width: 100%; /* Ocupa todo el ancho */
-            /* Padding fluido: márgenes laterales que se adaptan sin hacer "caja" */
-            padding: clamp(30px, 5vw, 60px) clamp(20px, 8vw, 150px);
+            width: 100%;
+            /* Márgenes laterales más ajustados en móvil para aprovechar el espacio */
+            padding: clamp(20px, 4vw, 50px) clamp(15px, 5vw, 80px);
             position: relative;
             border-bottom: 2px solid #eee;
         }
@@ -55,7 +58,8 @@
         /* ===== TÍTULOS ===== */
         h1.titulo-principal {
             text-align: center;
-            font-size: clamp(24px, 4vw, 40px);
+            /* Letra más grande: Mínimo 26px, máximo 42px */
+            font-size: clamp(26px, 5vw, 42px);
             text-transform: uppercase;
             margin-bottom: 30px;
             color: #000;
@@ -64,7 +68,7 @@
 
         h2.subtitulo-azul {
             color: var(--azul-oscuro);
-            font-size: clamp(18px, 2.5vw, 28px);
+            font-size: clamp(20px, 3vw, 28px);
             text-transform: uppercase;
             text-align: center;
             margin-bottom: 20px;
@@ -79,25 +83,25 @@
             border-bottom: 2px solid #eee;
             padding-bottom: 20px;
             margin-bottom: 30px;
-            gap: 20px;
+            gap: 15px;
         }
 
         .empresa-datos {
-            font-size: clamp(14px, 1.5vw, 18px);
+            font-size: clamp(15px, 2vw, 18px);
             font-weight: bold;
             color: var(--texto-oscuro);
             line-height: 1.4;
         }
 
         .logo-simulado {
-            width: clamp(70px, 8vw, 100px);
-            height: clamp(70px, 8vw, 100px);
+            width: clamp(60px, 10vw, 100px);
+            height: clamp(60px, 10vw, 100px);
             border: 2px dashed var(--azul-oscuro);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(10px, 1vw, 14px);
+            font-size: clamp(10px, 1.5vw, 14px);
             text-align: center;
             color: var(--azul-oscuro);
             font-weight: bold;
@@ -105,15 +109,15 @@
 
         /* ===== TEXTOS Y LISTAS ===== */
         .texto-cuerpo, li {
-            /* El texto se adapta al tamaño de pantalla: Min 15px, ideal 1.4vw, Max 18px */
-            font-size: clamp(15px, 1.4vw, 18px);
+            /* EL TRUCO ESTÁ AQUÍ: Letra grande en móvil (mínimo 16px) para que se lea bien sin zoom */
+            font-size: clamp(16px, 1.8vw, 19px);
             text-align: justify;
             margin-bottom: 15px;
             color: var(--texto-oscuro);
         }
 
         ol {
-            padding-left: clamp(20px, 3vw, 40px);
+            padding-left: clamp(20px, 4vw, 40px);
             margin-bottom: 25px;
         }
 
@@ -121,7 +125,7 @@
             margin-bottom: 15px;
         }
 
-        /* ===== COLORES ESPECÍFICOS (Lo que pediste) ===== */
+        /* ===== COLORES ESPECÍFICOS ===== */
         .texto-verde { color: var(--verde-exito); font-weight: bold; }
         .texto-rojo { color: var(--rojo-alerta); font-weight: bold; }
 
@@ -129,7 +133,7 @@
         .fecha-badge {
             display: block;
             text-align: center;
-            font-size: clamp(16px, 2vw, 22px);
+            font-size: clamp(16px, 2.5vw, 22px);
             color: var(--azul-oscuro);
             font-weight: bold;
             background-color: #e3f2fd;
@@ -142,14 +146,15 @@
             margin-right: auto;
         }
 
-        /* Ajustes para celulares */
+        /* Ajustes específicos para pantallas de celular (hasta 768px de ancho) */
         @media (max-width: 768px) {
             .cabecera {
-                flex-direction: column-reverse;
+                /* En celular, ponemos el logo arriba y los datos abajo para que no se aprieten */
+                flex-direction: column-reverse; 
                 text-align: center;
             }
             .texto-cuerpo, li {
-                text-align: left; /* Mejor lectura en celular */
+                text-align: left; /* Justificar en celular a veces deja huecos feos, es mejor a la izquierda */
             }
         }
     </style>
@@ -230,7 +235,7 @@
         </div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 24px);">Verificación y Respaldo Legal para Reparación de Dispositivos.</h2>
+    <h2 class="subtitulo-azul" style="font-size: clamp(18px, 2.5vw, 24px);">Verificación y Respaldo Legal para Reparación de Dispositivos.</h2>
     
     <div class="texto-cuerpo">
         <p><strong>Vigente Desde</strong></p>
@@ -270,7 +275,7 @@
             <li><strong>POLÍTICA Y RESTRICCIONES DE GARANTÍA:</strong> La garantía en teléfonos usados cubre únicamente fallas internas de la tarjeta madre (placa) y se respetará el tiempo exacto que se deje por escrito. Bajo ninguna circunstancia la garantía cubrirá pantallas quebradas, manchas en el display, equipos mojados, apagados por golpes o por sobrecargas eléctricas.</li>
             <li><strong>PÉRDIDA DE GARANTÍA Y BLOQUEOS DE CUENTA:</strong> La garantía quedará anulada automáticamente si el teléfono presenta los sellos de seguridad del taller rotos o alterados. Asimismo, el olvido de contraseñas, bloqueos de cuenta Google, cuenta Samsung o iCloud posteriores a la compra son responsabilidad total del cliente.</li>
         </ol>
-        <p style="font-size: clamp(12px, 1vw, 14px); color: var(--texto-gris); margin-top: 20px;">Actualización: 01 de Diciembre de 2026<br>Este documento esta sujeto a modificacion entrando en vigencia desde su publicación en este sitio</p>
+        <p style="font-size: clamp(13px, 1.5vw, 15px); color: var(--texto-gris); margin-top: 20px;">Actualización: 01 de Diciembre de 2026<br>Este documento esta sujeto a modificacion entrando en vigencia desde su publicación en este sitio</p>
     </div>
     <div class="fecha-badge">Lunes 01 de Junio de 2026</div>
 </div>
@@ -288,7 +293,7 @@
         </div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2.2vw, 24px);">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
+    <h2 class="subtitulo-azul" style="font-size: clamp(18px, 2.5vw, 24px);">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
     
     <div class="texto-cuerpo">
         <p><strong>Con el objetivo de garantizar un servicio ordenado, responsable y transparente, se establecen las siguientes condiciones:</strong></p>
@@ -319,7 +324,7 @@
         <div class="logo-simulado">LOGO</div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 22px);">POLÍTICAS DE PRIVACIDAD, PROTECCIÓN DE DATOS Y SEGURIDAD TÉCNICA — Visión de Confianza desde 2019</h2>
+    <h2 class="subtitulo-azul" style="font-size: clamp(18px, 2.5vw, 22px);">POLÍTICAS DE PRIVACIDAD, PROTECCIÓN DE DATOS Y SEGURIDAD TÉCNICA — Visión de Confianza desde 2019</h2>
     
     <div class="texto-cuerpo">
         <p><strong>I. PROTECCIÓN, ALMACENAMIENTO Y RESERVA DE DATOS PERSONALES</strong></p>
@@ -341,7 +346,7 @@
             <li><strong>EXCLUSIÓN DE RESPONSABILIDAD POR SUPOSICIONES:</strong> El cliente no podrá culpar, señalar ni hacer responsable a EL TALLER por la pérdida, extracción o difusión de su información personal basándose en meras suposiciones, sospechas o por el hecho de que el equipo haya quedado desbloqueado con acceso total durante el servicio técnico.</li>
             <li><strong>EXIGENCIA DE PRUEBAS CONTUNDENTES:</strong> Para entablar cualquier reclamo o señalamiento formal en contra de EL TALLER por supuesta filtración de datos intencional, por error o por fallos en el sistema de seguridad, el cliente estará obligado a presentar pruebas técnicas, no alteradas, reales y contundentes que demuestren de forma directa e inequívoca que la información se originó y filtró desde EL TALLER o SERVIDORES. Sin evidencias comprobables, EL TALLER queda totalmente libre de cualquier responsabilidad legal.</li>
         </ol>
-        <p style="font-size: clamp(12px, 1vw, 14px); color: var(--texto-gris); margin-top: 20px;">Actualizado: 01 de diciembre de 2026</p>
+        <p style="font-size: clamp(13px, 1.5vw, 15px); color: var(--texto-gris); margin-top: 20px;">Actualizado: 01 de diciembre de 2026</p>
     </div>
     <div class="fecha-badge">01 de Junio 2026</div>
 </div>
@@ -358,7 +363,7 @@
         </div>
     </div>
 
-    <h2 class="subtitulo-azul" style="font-size: clamp(16px, 2vw, 22px);">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
+    <h2 class="subtitulo-azul" style="font-size: clamp(18px, 2.5vw, 22px);">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
     
     <div class="texto-cuerpo">
         <p style="margin-bottom: 20px;">
