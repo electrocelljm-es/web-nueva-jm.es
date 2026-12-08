@@ -229,9 +229,11 @@
 
         .titulo-gradiente {
             font-family: 'Alfa Slab One', serif;
-            font-size: clamp(12px, 1.8vw, 18px);
+            /* Ajuste para que la fuente se encoja más en móviles y nunca se rompa */
+            font-size: clamp(9px, 3.2vw, 18px); 
             letter-spacing: 1px;
             text-transform: uppercase;
+            white-space: nowrap; /* Fuerza a mantenerse en una sola línea */
         }
 
         .subtitulo-gradiente {
@@ -413,6 +415,7 @@
                 <span class="texto-gradiente titulo-gradiente">CONTROL - RESPONSABILIDAD - TRANSPARENCIA</span>
                 <span class="texto-gradiente subtitulo-gradiente">¡Dios Mi Mejor Instructor!</span>
             </div>
+        </div>
         <div class="fecha-badge">Vigente desde: 01, Junio de 2026</div>
     </div>
 
