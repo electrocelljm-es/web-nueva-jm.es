@@ -48,6 +48,57 @@
         }
 
         /* ======================================================= */
+        /* NUEVO: ESTILOS DE LA BARRA DE ACCESIBILIDAD (TTS)       */
+        /* ======================================================= */
+        .tts-bar {
+            position: sticky; /* Se queda fija arriba al hacer scroll */
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .tts-btn {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .tts-btn:hover {
+            background-color: #0081cc;
+            transform: scale(1.02);
+        }
+
+        .tts-btn:active {
+            transform: scale(0.98);
+        }
+
+        .tts-btn.stop {
+            background-color: var(--rojo-alerta);
+            display: none; /* Oculto por defecto hasta que se dé play */
+        }
+
+        .tts-btn.stop:hover {
+            background-color: #c82333;
+        }
+        /* ======================================================= */
+
+        /* ======================================================= */
         /* 2. ESTILOS DE LAS SECCIONES (CONTENEDORES BLANCOS)      */
         /* ======================================================= */
         .seccion {
@@ -183,7 +234,6 @@
         }
 
         .texto-gradiente {
-            /* Degradado de negro a dorado/amarillo */
             background: linear-gradient(to right, #111111 0%, #8a6d1c 60%, #ffcc00 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -192,7 +242,6 @@
         }
 
         .titulo-gradiente {
-            /* Tipografía Alfa Slab One aplicada */
             font-family: 'Alfa Slab One', serif;
             font-size: clamp(12px, 1.8vw, 18px);
             letter-spacing: 1px;
@@ -200,10 +249,9 @@
         }
 
         .subtitulo-gradiente {
-            /* Tipografía Garet aplicada (con respaldo por si no está instalada) */
             font-family: 'Garet', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: clamp(11px, 1.6vw, 16px);
-            font-weight: 800; /* Grosor para que resalte */
+            font-weight: 800;
         }
 
         /* ======================================================= */
@@ -231,19 +279,30 @@
 <body>
 
     <!-- ======================================================= -->
+    <!-- NUEVO: BARRA DE LECTURA EN VOZ ALTA                     -->
+    <!-- ======================================================= -->
+    <div class="tts-bar">
+        <button id="btn-play" class="tts-btn">
+            ▶ Escuchar Documento
+        </button>
+        <button id="btn-stop" class="tts-btn stop">
+            ⏹ Detener Lectura
+        </button>
+    </div>
+    <!-- ======================================================= -->
+
+    <!-- ======================================================= -->
     <!-- 1. REGISTRO DE EQUIPOS                                  -->
     <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">REGISTRO DE EQUIPOS</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>ELECTROCELL JM ES</p>
                 <p>+503 70555683</p>
                 <p>electrocelljm.es@gmail.com</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -277,13 +336,11 @@
         <h1 class="titulo-principal">GARANTIA</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>ElectroCell JM ES</p>
                 <p>+503 70555683</p>
                 <p>Barrio El Calvario<br>Santa Isabel Ishuatan</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -308,13 +365,11 @@
         <h1 class="titulo-principal">DUI OBLIGATORIO</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>ELECTROCELL JM ES</p>
                 <p>+503 70555683</p>
                 <p>Barrio El Calvario,<br>Santa Isabel Ishuatan,<br>Sonsonate, El Salvador</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -339,13 +394,11 @@
         <h1 class="titulo-principal">COMPRA-VENTA DE TELÉFONOS</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>ElectroCell JM ES</p>
                 <p>+503 70555683</p>
                 <p>www.electrocelljm.es</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -376,13 +429,11 @@
         <h1 class="titulo-principal">PROTOCOLO DE INICIO</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>ElectroCell JM ES</p>
                 <p>+503 70555683</p>
                 <p>Barrio El Calvario,<br>Santa Isabel Ishuatan</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -401,7 +452,6 @@
                 <li><strong>PERIODO DE RESGUARDO Y ABANDONO:</strong> El taller se compromete a resguardar el repuesto y esperar al cliente para su instalación por un periodo máximo de 20 días calendario. Este plazo podrá extenderse únicamente por motivos de salud delicados, siempre que el cliente se contacte vía WhatsApp y presente la documentación médica válida y fechada que justifique la demora. De no existir comunicación alguna tras vencer el plazo original, se entenderá la pieza como abandonada, perdiendo el cliente el derecho a reclamos futuros si el taller decide utilizar dicho componente para otro servicio.</li>
             </ol>
             
-            <!-- Texto degradado con Tipografías Alfa Slab One y Garet -->
             <div class="texto-gradiente-contenedor">
                 <span class="texto-gradiente titulo-gradiente">CONTROL - RESPONSABILIDAD - TRANSPARENCIA</span>
                 <span class="texto-gradiente subtitulo-gradiente">¡Dios Mi Mejor Instructor!</span>
@@ -419,12 +469,10 @@
         <h1 class="titulo-principal">POLÍTICA DE PRIVACIDAD</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>PUBLICADO</p>
                 <p>LUNES, 01/06/2026</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -463,12 +511,10 @@
         <h1 class="titulo-principal">ÉTICA PROFESIONAL</h1>
         
         <div class="cabecera">
-            <!-- Texto a la izquierda -->
             <div class="empresa-datos">
                 <p>ElectroCell JM ES</p>
                 <p>+503 70555683</p>
             </div>
-            <!-- Logo a la derecha -->
             <div class="logo-simulado">LOGO</div>
         </div>
 
@@ -513,6 +559,66 @@
         </div>
         <div class="fecha-badge">Vigente desde: 01 de Diciembre de 2026</div>
     </div>
+
+    <!-- ======================================================= -->
+    <!-- NUEVO: SCRIPT PARA LA LECTURA EN VOZ ALTA (TTS)         -->
+    <!-- ======================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnPlay = document.getElementById('btn-play');
+            const btnStop = document.getElementById('btn-stop');
+            const synth = window.speechSynthesis;
+            let utterance = null;
+
+            // Función para extraer todo el texto del documento
+            function obtenerTextoDelDocumento() {
+                // Seleccionamos todos los contenedores de texto para leer solo el contenido legal
+                const secciones = document.querySelectorAll('.texto-cuerpo');
+                let textoCompleto = "";
+                
+                secciones.forEach(seccion => {
+                    // innerText extrae el texto respetando los saltos de línea (listas, párrafos)
+                    textoCompleto += seccion.innerText + ". \n\n";
+                });
+                
+                return textoCompleto;
+            }
+
+            btnPlay.addEventListener('click', () => {
+                // Si ya está leyendo, lo cancelamos para reiniciar
+                synth.cancel(); 
+
+                const texto = obtenerTextoDelDocumento();
+                
+                if (texto.trim() === "") return;
+
+                utterance = new SpeechSynthesisUtterance(texto);
+                utterance.lang = 'es-ES'; // Configurar en Español
+                utterance.rate = 1.1;     // Velocidad un poco más rápida para que no sea tedioso
+                utterance.pitch = 1;      // Tono de voz normal
+
+                // Cambiar botones
+                btnPlay.style.display = 'none';
+                btnStop.style.display = 'flex';
+
+                // Iniciar lectura
+                synth.speak(utterance);
+
+                // Cuando termine de leer, restaurar los botones
+                utterance.onend = () => {
+                    btnPlay.style.display = 'flex';
+                    btnStop.style.display = 'none';
+                };
+            });
+
+            btnStop.addEventListener('click', () => {
+                synth.cancel(); // Detiene la lectura
+                btnPlay.style.display = 'flex';
+                btnStop.style.display = 'none';
+            });
+        });
+    </script>
+    <!-- ======================================================= -->
 
 </body>
 </html>
