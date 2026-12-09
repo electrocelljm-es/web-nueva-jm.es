@@ -39,6 +39,81 @@
         }
 
         /* ======================================================= */
+        /* NUEVO ENCABEZADO PRINCIPAL (ACTUALIZADO)                */
+        /* ======================================================= */
+        .header-principal {
+            background-color: #002b5e; /* Azul oscuro corporativo */
+            color: var(--blanco);
+            text-align: center;
+            padding: clamp(25px, 4vw, 45px) 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-principal::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--amarillo) 50%, var(--azul-oscuro) 50%);
+        }
+
+        .header-principal h1 {
+            font-family: 'Alfa Slab One', serif;
+            font-size: clamp(26px, 4.5vw, 45px);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-subtitle {
+            font-size: clamp(12px, 1.8vw, 16px);
+            font-weight: 600;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            margin-bottom: 12px;
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: clamp(11px, 1.3vw, 15px); /* Se encoge en pantallas pequeñas */
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header-info span {
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .header-info .phrase-1 {
+            color: var(--amarillo);
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .header-info .phrase-2 {
+            color: #e2e8f0;
+        }
+
+        .header-info .phrase-3 {
+            color: #ffffff;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ======================================================= */
         /* BARRA DE ACCESIBILIDAD (TTS)                            */
         /* ======================================================= */
         .tts-bar {
@@ -433,6 +508,17 @@
     </style>
 </head>
 <body>
+
+    <!-- NUEVO ENCABEZADO PRINCIPAL -->
+    <header class="header-principal">
+        <h1>ELECTROCELL JM ES</h1>
+        <p class="header-subtitle">Términos, Condiciones y Políticas</p>
+        <div class="header-info">
+            <span class="phrase-1">¡Dios Mi Mejor Instructor!</span>
+            <span class="phrase-2">Reparando desde 2019 el 95% de las Fallas en Dispositivos Móviles</span>
+            <span class="phrase-3">Más que Reparaciones, Precisión en Cada Detalle</span>
+        </div>
+    </header>
 
     <!-- BARRA DE LECTURA -->
     <div class="tts-bar">
