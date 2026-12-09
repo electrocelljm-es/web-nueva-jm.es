@@ -83,10 +83,10 @@
         }
 
         /* ======================================================= */
-        /* NUEVO BOTÓN TIPO SWITCH (PRO)                           */
+        /* NUEVO BOTÓN TIPO SWITCH (CORREGIDO)                     */
         /* ======================================================= */
         .theme-switch {
-            position: fixed;
+            position: absolute; /* Cambiado de fixed a absolute para que no flote al deslizar */
             top: 15px;
             right: 15px;
             z-index: 10000;
@@ -108,7 +108,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: #1a1a1a; /* Fondo oscuro de la imagen */
+            background-color: #1a1a1a;
             border: 1px solid #555;
             transition: .4s;
             border-radius: 34px;
@@ -150,7 +150,7 @@
 
         input:checked + .slider::before {
             transform: translateX(66px);
-            background-color: #3b82f6; /* Azul de la imagen */
+            background-color: #3b82f6;
         }
 
         input:checked + .slider .switch-text {
@@ -165,7 +165,8 @@
             background-color: var(--bg-header);
             color: var(--blanco);
             text-align: center;
-            padding: clamp(25px, 4vw, 45px) 15px;
+            /* Aumentado el padding superior para dar espacio al botón absoluto */
+            padding: 70px 15px 30px 15px; 
             position: relative;
             display: flex;
             flex-direction: column;
@@ -192,9 +193,8 @@
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
-        /* TEXTO REDUCIDO */
         .header-new-text {
-            font-size: clamp(10px, 1.2vw, 13px); /* Letra más pequeña */
+            font-size: clamp(10px, 1.2vw, 13px);
             font-weight: 600;
             color: #cbd5e1;
             text-transform: uppercase;
@@ -630,14 +630,14 @@
         }
 
         /* ======================================================= */
-        /* ARREGLO PARA VISTA MÓVIL (EVITA QUE EL BOTÓN TAPE EL TEXTO) */
+        /* ARREGLO PARA VISTA MÓVIL                                */
         /* ======================================================= */
         @media (max-width: 768px) {
             .header-principal {
-                padding-top: 80px; /* Empuja el texto hacia abajo para dar espacio al botón */
+                padding-top: 85px; /* Más espacio en móvil para que quepa el botón sin tapar el texto */
             }
             .theme-switch {
-                transform: scale(0.85); /* Hace el botón un poco más pequeño en móvil */
+                transform: scale(0.85); /* Botón un poco más pequeño en móvil */
                 transform-origin: top right;
                 top: 10px;
                 right: 10px;
@@ -653,16 +653,16 @@
 </head>
 <body>
 
-    <!-- NUEVO BOTÓN TIPO SWITCH -->
-    <label class="theme-switch" for="checkbox">
-        <input type="checkbox" id="checkbox" />
-        <div class="slider round">
-            <span class="switch-text">Dark</span>
-        </div>
-    </label>
-
     <!-- ENCABEZADO PRINCIPAL -->
     <header class="header-principal">
+        <!-- El botón ahora está DENTRO del encabezado. Al hacer scroll, sube y desaparece -->
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <span class="switch-text">Dark</span>
+            </div>
+        </label>
+
         <h1>ELECTROCELL JM ES</h1>
         <p class="header-new-text">Servicio Técnico en Reparación de Dispositivos Móviles</p>
         
