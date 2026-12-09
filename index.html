@@ -2,7 +2,7 @@
 <!-- DOCUMENTO: CONDICIONES Y POLÍTICAS - ELECTROCELL JM ES  -->
 <!-- ======================================================= -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,8 @@
 
     <style>
         :root {
-            --azul-fondo: #e2e8f0; /* Cambiado a un gris suave para resaltar el blanco */
+            /* Variables Light Mode */
+            --azul-fondo: #e2e8f0;
             --azul-oscuro: #00a1ff;
             --amarillo: #ffcc00;
             --blanco: #ffffff;
@@ -22,27 +23,146 @@
             --texto-gris: #555555;
             --verde-exito: #28a745;
             --rojo-alerta: #dc3545;
+            
+            --bg-body: #e2e8f0;
+            --bg-card: #ffffff;
+            --bg-header: #002b5e;
+            --text-main: #222222;
+            --text-title: #000000;
+            --border-color: #eee;
+            --shadow-color: rgba(0,0,0,0.05);
+            --overlay-bg: #ffffff;
+            --overlay-title: #1e293b;
+            --overlay-text: #475569;
+            --badge-bg: #e3f2fd;
+            --badge-text: #00a1ff;
+            --footer-text: #002b5e;
+            --footer-link: #475569;
+            --footer-border: #cbd5e1;
+        }
+
+        [data-theme="dark"] {
+            /* Variables Dark Mode */
+            --azul-fondo: #0f172a;
+            --azul-oscuro: #38bdf8;
+            --amarillo: #fbbf24;
+            --blanco: #1e293b;
+            --texto-oscuro: #e2e8f0;
+            --texto-gris: #94a3b8;
+            
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-header: #020617;
+            --text-main: #e2e8f0;
+            --text-title: #f8fafc;
+            --border-color: #334155;
+            --shadow-color: rgba(0,0,0,0.3);
+            --overlay-bg: #1e293b;
+            --overlay-title: #f8fafc;
+            --overlay-text: #cbd5e1;
+            --badge-bg: #0c4a6e;
+            --badge-text: #38bdf8;
+            --footer-text: #cbd5e1;
+            --footer-link: #94a3b8;
+            --footer-border: #334155;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: var(--azul-fondo);
-            color: var(--texto-oscuro);
+            background-color: var(--bg-body);
+            color: var(--text-main);
             line-height: 1.25;
             overflow-x: hidden;
         }
 
         /* ======================================================= */
-        /* NUEVO ENCABEZADO PRINCIPAL (ACTUALIZADO)                */
+        /* NUEVO BOTÓN TIPO SWITCH (PRO)                           */
+        /* ======================================================= */
+        .theme-switch {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 10000;
+            display: inline-block;
+            width: 110px;
+            height: 44px;
+            cursor: pointer;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #1a1a1a; /* Fondo oscuro de la imagen */
+            border: 1px solid #555;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+        }
+
+        .slider::before {
+            position: absolute;
+            content: "";
+            height: 34px;
+            width: 34px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .switch-text {
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            position: relative;
+            z-index: 1;
+            transition: 0.4s;
+        }
+
+        /* Estado Encendido (Dark Mode) */
+        input:checked + .slider {
+            background-color: #18181b;
+            border-color: #333;
+        }
+
+        input:checked + .slider::before {
+            transform: translateX(66px);
+            background-color: #3b82f6; /* Azul de la imagen */
+        }
+
+        input:checked + .slider .switch-text {
+            transform: translateX(-45px);
+            color: #ffffff;
+        }
+
+        /* ======================================================= */
+        /* NUEVO ENCABEZADO PRINCIPAL                              */
         /* ======================================================= */
         .header-principal {
-            background-color: #002b5e; /* Azul oscuro corporativo */
+            background-color: var(--bg-header);
             color: var(--blanco);
             text-align: center;
             padding: clamp(25px, 4vw, 45px) 15px;
@@ -66,10 +186,20 @@
         .header-principal h1 {
             font-family: 'Alfa Slab One', serif;
             font-size: clamp(26px, 4.5vw, 45px);
-            margin-bottom: 5px;
+            margin-bottom: 0px;
             letter-spacing: 1px;
             color: #ffffff;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* TEXTO REDUCIDO */
+        .header-new-text {
+            font-size: clamp(10px, 1.2vw, 13px); /* Letra más pequeña */
+            font-weight: 600;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
         }
 
         .header-subtitle {
@@ -86,7 +216,7 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
-            font-size: clamp(11px, 1.3vw, 15px); /* Se encoge en pantallas pequeñas */
+            font-size: clamp(11px, 1.3vw, 15px);
             max-width: 800px;
             width: 100%;
         }
@@ -119,19 +249,19 @@
         .tts-bar {
             position: sticky;
             top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: var(--bg-card);
             padding: 10px;
             display: flex;
             justify-content: center;
             gap: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 10px var(--shadow-color);
             z-index: 1000;
             backdrop-filter: blur(5px);
         }
 
         .tts-btn {
             background-color: var(--azul-oscuro);
-            color: var(--blanco);
+            color: #ffffff;
             border: none;
             padding: 10px 20px;
             border-radius: 25px;
@@ -142,11 +272,11 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 5px var(--shadow-color);
         }
 
         .tts-btn:hover {
-            background-color: #0081cc;
+            filter: brightness(0.9);
             transform: scale(1.02);
         }
 
@@ -160,21 +290,19 @@
         }
 
         .tts-btn.stop:hover {
-            background-color: #c82333;
+            filter: brightness(0.9);
         }
 
         /* ======================================================= */
         /* SECCIONES (TARJETAS SEPARADAS)                          */
         /* ======================================================= */
         .seccion {
-            background-color: var(--blanco);
+            background-color: var(--bg-card);
             width: 100%;
             padding: clamp(15px, 3vw, 40px) clamp(10px, 2vw, 50px);
             position: relative;
-            /* Margen inferior fluido para separar bien los documentos */
             margin-bottom: clamp(20px, 4vw, 50px);
-            /* Sombra para dar efecto de tarjeta flotante */
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px var(--shadow-color);
         }
 
         .seccion::before {
@@ -194,13 +322,12 @@
             text-align: center;
             font-size: clamp(13px, 2.2vw, 22px);
             text-transform: uppercase;
-            color: #000;
+            color: var(--text-title);
             letter-spacing: 0.5px;
             
-            /* NUEVA SEPARACIÓN VISUAL AÑADIDA */
             padding-bottom: 12px;
             margin-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid var(--border-color);
         }
 
         h2.subtitulo-azul {
@@ -219,7 +346,7 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
             margin-bottom: 15px;
             gap: 10px;
@@ -228,17 +355,16 @@
         .empresa-datos {
             font-size: clamp(8px, 1vw, 12px);
             font-weight: bold;
-            color: var(--texto-oscuro);
+            color: var(--text-main);
             line-height: 1.2;
             text-align: left;
         }
 
-        /* NUEVO ESTILO PARA LA IMAGEN DEL LOGO */
         .logo-imagen {
             width: clamp(40px, 6vw, 80px);
             height: clamp(40px, 6vw, 80px);
-            object-fit: contain; /* Asegura que la imagen no se deforme */
-            border-radius: 50%; /* Opcional: mantiene el borde redondo si la imagen lo requiere */
+            object-fit: contain;
+            border-radius: 50%;
         }
 
         /* ======================================================= */
@@ -248,7 +374,7 @@
             font-size: clamp(8px, 0.9vw, 12px);
             text-align: justify;
             margin-bottom: 6px;
-            color: var(--texto-oscuro);
+            color: var(--text-main);
             word-wrap: break-word; 
         }
 
@@ -271,9 +397,9 @@
             display: block;
             text-align: center;
             font-size: clamp(9px, 1.1vw, 13px);
-            color: var(--azul-oscuro);
+            color: var(--badge-text);
             font-weight: bold;
-            background-color: #e3f2fd;
+            background-color: var(--badge-bg);
             padding: 6px;
             border-radius: 15px;
             margin-top: 15px;
@@ -302,6 +428,12 @@
             background-clip: text;
             color: transparent;
             display: inline-block;
+        }
+
+        [data-theme="dark"] .texto-gradiente {
+            background: linear-gradient(to right, #e2e8f0 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
         }
 
         .titulo-gradiente {
@@ -362,32 +494,31 @@
         }
 
         .footer-general p {
-            color: #002b5e; /* Azul oscuro de la foto */
+            color: var(--footer-text);
             font-weight: bold;
             font-size: clamp(12px, 1.5vw, 16px);
             margin-bottom: 10px;
             text-align: center;
         }
 
-        /* ESTILOS PARA LOS ENLACES DEL FOOTER (CORREGIDOS) */
         .footer-links {
             display: flex;
             justify-content: center;
-            flex-wrap: nowrap; /* Evita que se convierta en 2 líneas */
-            gap: clamp(5px, 2vw, 20px); /* Espacio adaptable a la pantalla */
+            flex-wrap: nowrap; 
+            gap: clamp(5px, 2vw, 20px); 
             margin-top: 15px;
             padding-top: 15px;
-            border-top: 1px solid #cbd5e1;
+            border-top: 1px solid var(--footer-border);
             width: 100%;
         }
 
         .footer-links a {
-            color: #475569;
+            color: var(--footer-link);
             text-decoration: none;
             font-weight: 600;
-            font-size: clamp(10px, 1.5vw, 14px); /* Letra se encoge proporcionalmente */
+            font-size: clamp(10px, 1.5vw, 14px); 
             transition: color 0.3s;
-            white-space: nowrap; /* Evita que el texto del enlace se rompa */
+            white-space: nowrap; 
         }
 
         .footer-links a:hover {
@@ -404,17 +535,17 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: var(--blanco); /* Fondo blanco sólido para ocultar todo */
+            background-color: var(--overlay-bg); 
             z-index: 99999;
-            display: none; /* Oculto por defecto */
-            overflow-y: auto; /* Permite scroll si el texto es largo */
+            display: none; 
+            overflow-y: auto; 
         }
 
         .legal-content {
-            background-color: var(--blanco);
-            padding: 50px 5vw; /* Margen adaptable, sin encajonar */
-            max-width: 1000px; /* Ancho máximo para que no se estire demasiado en PC */
-            margin: 0 auto; /* Centrado en pantallas grandes */
+            background-color: var(--overlay-bg);
+            padding: 50px 5vw; 
+            max-width: 1000px; 
+            margin: 0 auto; 
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -423,7 +554,7 @@
 
         .legal-content h1 {
             font-size: clamp(22px, 3vw, 28px);
-            color: #1e293b;
+            color: var(--overlay-title);
             margin-bottom: 15px;
             text-align: center;
             padding-bottom: 20px;
@@ -434,7 +565,7 @@
 
         .legal-content h2 {
             font-size: clamp(16px, 2vw, 20px);
-            color: #1e293b;
+            color: var(--overlay-title);
             margin-top: 30px;
             margin-bottom: 12px;
             text-transform: none;
@@ -444,7 +575,7 @@
 
         .legal-content h3 {
             font-size: clamp(15px, 1.8vw, 18px);
-            color: #1e293b;
+            color: var(--overlay-title);
             margin-top: 20px;
             margin-bottom: 10px;
             text-transform: none;
@@ -454,7 +585,7 @@
 
         .legal-content p {
             font-size: clamp(14px, 1.5vw, 16px);
-            color: #475569;
+            color: var(--overlay-text);
             margin-bottom: 15px;
             text-align: justify;
             line-height: 1.6;
@@ -467,7 +598,7 @@
 
         .legal-content li {
             font-size: clamp(14px, 1.5vw, 16px);
-            color: #475569;
+            color: var(--overlay-text);
             margin-bottom: 10px;
             line-height: 1.6;
         }
@@ -490,7 +621,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin: 50px auto 20px auto; /* Centrado y con margen */
+            margin: 50px auto 20px auto; 
             box-shadow: 0 4px 10px rgba(91, 155, 213, 0.3);
         }
 
@@ -509,9 +640,19 @@
 </head>
 <body>
 
-    <!-- NUEVO ENCABEZADO PRINCIPAL -->
+    <!-- NUEVO BOTÓN TIPO SWITCH -->
+    <label class="theme-switch" for="checkbox">
+        <input type="checkbox" id="checkbox" />
+        <div class="slider round">
+            <span class="switch-text">Dark</span>
+        </div>
+    </label>
+
+    <!-- ENCABEZADO PRINCIPAL -->
     <header class="header-principal">
         <h1>ELECTROCELL JM ES</h1>
+        <p class="header-new-text">Servicio Técnico en Reparación de Dispositivos Móviles</p>
+        
         <p class="header-subtitle">Términos, Condiciones y Políticas</p>
         <div class="header-info">
             <span class="phrase-1">¡Dios Mi Mejor Instructor!</span>
@@ -740,7 +881,7 @@
         <h2 class="subtitulo-azul fuente-zantiqa">POLÍTICAS DE PROTECCIÓN A LA INTEGRIDAD DEL CLIENTE Y ÉTICA PROFESIONAL</h2>
         
         <div class="texto-cuerpo">
-            <p style="margin-bottom: 10px;"><strong style="color: #111111;">Vigente desde: 01 de Diciembre de 2026</strong></p>
+            <p style="margin-bottom: 10px;"><strong style="color: var(--text-main);">Vigente desde: 01 de Diciembre de 2026</strong></p>
             <p style="margin-bottom: 15px;">
                 La <span class="texto-verde">confianza</span> de nuestros clientes y la <span class="texto-verde">verdad</span> técnica <span class="texto-rojo">NO SON NEGOCIABLES.</span> Bajo este contexto, en <strong>EL TALLER</strong> existe cero tolerancia hacia los sobornos, los diagnósticos falsos, la manipulación de información y cualquier intento de engañar a los propietarios o vulnerar su privacidad.
             </p>
@@ -876,10 +1017,10 @@
             <h2>4. Consecuencias Legales</h2>
             <p>El incumplimiento de lo dispuesto en la presente cláusula facultará a <span class="highlight-blue">ElectroCell JM ES</span> a ejercer las acciones legales que correspondan, incluyendo la reclamación de daños y perjuicios, contra quienes infrinjan sus derechos de propiedad intelectual e industrial.</p>
             
-            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
             <div style="text-align: center;">
-                <p style="font-weight: bold; color: #002b5e;">Copyright © Powered By <span class="highlight-blue">ElectroCell JM ES</span> 2025</p>
-                <p style="font-weight: bold; color: #002b5e; margin-bottom: 20px;">TODOS LOS DERECHOS RESERVADOS</p>
+                <p style="font-weight: bold; color: var(--footer-text);">Copyright © Powered By <span class="highlight-blue">ElectroCell JM ES</span> 2025</p>
+                <p style="font-weight: bold; color: var(--footer-text); margin-bottom: 20px;">TODOS LOS DERECHOS RESERVADOS</p>
                 <button class="btn-close-legal">❌ Cerrar Aviso Legal</button>
             </div>
         </div>
@@ -892,7 +1033,7 @@
         <div class="legal-content">
             <h1>🔒 Política de Privacidad del Sitio Web</h1>
             
-            <p style="text-align: center; font-weight: bold; color: #555;">Última actualización: 8 de diciembre de 2026</p>
+            <p style="text-align: center; font-weight: bold; color: var(--texto-gris);">Última actualización: 8 de diciembre de 2026</p>
 
             <p>Esta Política de Privacidad regula exclusivamente el tratamiento de la información cuando navegas, consultas o interactúas con el sitio web oficial de <span class="highlight-blue">ElectroCell JM ES</span> (incluyendo <code>www.electrocelljm.es</code>, sus subpáginas o enlaces derivados), y es independiente de las políticas operativas internas del taller o de los formularios de registro de equipos y compra-venta.</p>
 
@@ -934,10 +1075,10 @@
             <h2>8. Modificaciones a esta Política de Privacidad</h2>
             <p><span class="highlight-blue">ElectroCell JM ES</span> puede actualizar o modificar esta Política de Privacidad en cualquier momento para reflejar cambios técnicos en la web, ajustes operativos o actualizaciones normativas. Las modificaciones entran en vigencia desde su publicación en este sitio web; se recomienda revisar esta sección periódicamente.</p>
 
-            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
             <div style="text-align: center;">
-                <p style="font-weight: bold; color: #002b5e;">Copyright © Powered By <span class="highlight-blue">ElectroCell JM ES</span> 2025</p>
-                <p style="font-weight: bold; color: #002b5e; margin-bottom: 20px;">TODOS LOS DERECHOS RESERVADOS</p>
+                <p style="font-weight: bold; color: var(--footer-text);">Copyright © Powered By <span class="highlight-blue">ElectroCell JM ES</span> 2025</p>
+                <p style="font-weight: bold; color: var(--footer-text); margin-bottom: 20px;">TODOS LOS DERECHOS RESERVADOS</p>
                 <button class="btn-close-legal">❌ Cerrar Política de Privacidad</button>
             </div>
         </div>
@@ -950,7 +1091,7 @@
         <div class="legal-content">
             <h1>📄 Términos y Condiciones de Uso del Sitio Web</h1>
             
-            <p style="text-align: center; font-weight: bold; color: #555;">Última actualización: 8 de diciembre de 2026</p>
+            <p style="text-align: center; font-weight: bold; color: var(--texto-gris);">Última actualización: 8 de diciembre de 2026</p>
 
             <p>Estos Términos y Condiciones regulan el acceso, la navegación y el uso del sitio web de <span class="highlight-blue">ElectroCell JM ES</span> (incluyendo <code>www.electrocelljm.es</code> y su contenido publicado). Al ingresar o utilizar este sitio web, aceptas cumplir estas condiciones en su totalidad. Si no estás de acuerdo con ellas, debes abstenerte de utilizar la página.</p>
 
@@ -985,20 +1126,52 @@
             <h2>8. Legislación aplicable, jurisdicción y modificaciones</h2>
             <p>Estos Términos y Condiciones se rigen e interpretan conforme a las leyes de la República de El Salvador. Cualquier controversia relacionada con el uso de este sitio web se someterá a las instancias y tribunales competentes de El Salvador, sin perjuicio de los mecanismos alternativos o legales que correspondan. <span class="highlight-blue">ElectroCell JM ES</span> podrá modificar estos Términos y Condiciones en cualquier momento, entrando los cambios en vigor desde su publicación en este sitio web.</p>
 
-            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
             <div style="text-align: center;">
-                <p style="font-weight: bold; color: #002b5e;">Copyright © Powered By <span class="highlight-blue">ElectroCell JM ES</span> 2025</p>
-                <p style="font-weight: bold; color: #002b5e; margin-bottom: 20px;">TODOS LOS DERECHOS RESERVADOS</p>
+                <p style="font-weight: bold; color: var(--footer-text);">Copyright © Powered By <span class="highlight-blue">ElectroCell JM ES</span> 2025</p>
+                <p style="font-weight: bold; color: var(--footer-text); margin-bottom: 20px;">TODOS LOS DERECHOS RESERVADOS</p>
                 <button class="btn-close-legal">❌ Cerrar Términos y Condiciones</button>
             </div>
         </div>
     </div>
 
     <!-- ======================================================= -->
-    <!-- SCRIPT DE LECTURA EN VOZ ALTA (TTS OPTIMIZADO ANDROID)  -->
+    <!-- SCRIPTS (TTS + VENTANAS LEGALES + MODO OSCURO)          -->
     <!-- ======================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // =======================================================
+            // LÓGICA PARA EL MODO OSCURO / CLARO (SWITCH)
+            // =======================================================
+            const themeCheckbox = document.getElementById('checkbox');
+            const switchText = document.querySelector('.switch-text');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            
+            if (currentTheme === 'dark') {
+                themeCheckbox.checked = true;
+                switchText.textContent = 'Light';
+            } else {
+                themeCheckbox.checked = false;
+                switchText.textContent = 'Dark';
+            }
+
+            themeCheckbox.addEventListener('change', () => {
+                if (themeCheckbox.checked) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    switchText.textContent = 'Light';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    switchText.textContent = 'Dark';
+                }
+            });
+
+            // =======================================================
+            // LÓGICA PARA LECTURA DE TEXTO (TTS)
+            // =======================================================
             const btnPlay = document.getElementById('btn-play');
             const btnStop = document.getElementById('btn-stop');
             const synth = window.speechSynthesis;
@@ -1006,33 +1179,22 @@
             let colaDeTextos = [];
             let leyendo = false;
 
-            // Función para extraer el texto EXACTO (ignorando títulos, cabeceras y fechas)
             function prepararTexto() {
-                // Seleccionamos solo los párrafos y elementos de lista dentro del cuerpo legal
                 const elementosTexto = document.querySelectorAll('.texto-cuerpo p, .texto-cuerpo li');
                 let textoCompleto = "";
 
                 elementosTexto.forEach(el => {
-                    // innerText extrae el texto limpio sin etiquetas HTML
                     let textoLimpio = el.innerText.trim();
-                    // Evitamos agregar líneas vacías o el nombre de la empresa al final si está solo
                     if (textoLimpio.length > 0 && !textoLimpio.includes("POWERED BY")) {
                         textoCompleto += textoLimpio + " ";
                     }
                 });
-                
                 return textoCompleto;
             }
 
-            // Función para dividir el texto y crear pausas naturales
             function generarColaConPausas(texto) {
                 colaDeTextos = [];
-                
-                // Reemplazamos abreviaturas o símbolos para que no causen pausas extrañas
                 texto = texto.replace(/\(/g, " ").replace(/\)/g, " ").replace(/\//g, " ");
-                
-                // Dividimos el texto usando expresiones regulares para separar por oraciones y comas
-                // Busca puntos, puntos y coma, y comas.
                 const fragmentos = texto.match(/[^.,;]+[.,;]*/g);
 
                 if (!fragmentos) return;
@@ -1040,22 +1202,19 @@
                 fragmentos.forEach(fragmento => {
                     let textoFragmento = fragmento.trim();
                     if (textoFragmento.length > 0) {
-                        // Determinamos el tiempo de pausa según el signo de puntuación final
                         let pausa = 0;
                         if (textoFragmento.endsWith('.')) {
-                            pausa = 600; // Pausa larga para punto y aparte / punto final
+                            pausa = 600;
                         } else if (textoFragmento.endsWith(';') || textoFragmento.endsWith(':')) {
-                            pausa = 400; // Pausa media para punto y coma o dos puntos
+                            pausa = 400;
                         } else if (textoFragmento.endsWith(',')) {
-                            pausa = 300; // Pausa corta para coma
+                            pausa = 300;
                         }
-
                         colaDeTextos.push({ texto: textoFragmento, pausa: pausa });
                     }
                 });
             }
 
-            // Función principal que lee la cola (soluciona el problema de Android)
             function leerSiguienteFragmento() {
                 if (!leyendo || colaDeTextos.length === 0) {
                     detenerLectura();
@@ -1065,10 +1224,9 @@
                 const item = colaDeTextos.shift();
                 const utterance = new SpeechSynthesisUtterance(item.texto);
                 utterance.lang = 'es-ES';
-                utterance.rate = 1.0; // Velocidad normal
-                utterance.pitch = 0.9; // Tono un poco más grave para simular voz de hombre
+                utterance.rate = 1.0;
+                utterance.pitch = 0.9;
 
-                // Intentar asignar una voz masculina en español si está disponible
                 const voces = synth.getVoices();
                 const vozHombre = voces.find(v => v.lang.includes('es') && (v.name.includes('Male') || v.name.includes('Jorge') || v.name.includes('Diego') || v.name.includes('Google español')));
                 if (vozHombre) {
@@ -1076,7 +1234,6 @@
                 }
 
                 utterance.onend = () => {
-                    // Al terminar el fragmento, esperamos el tiempo de pausa y leemos el siguiente
                     setTimeout(() => {
                         leerSiguienteFragmento();
                     }, item.pausa);
@@ -1084,11 +1241,9 @@
 
                 utterance.onerror = (e) => {
                     console.error("Error en síntesis de voz:", e);
-                    // Si falla un fragmento, intenta con el siguiente sin bloquear
                     setTimeout(leerSiguienteFragmento, 100);
                 };
 
-                // Enviar a leer
                 synth.speak(utterance);
             }
 
@@ -1097,16 +1252,13 @@
                 synth.cancel();
                 btnPlay.style.display = 'flex';
                 btnStop.style.display = 'none';
-                colaDeTextos = []; // Limpiamos la cola
+                colaDeTextos = [];
             }
 
             btnPlay.addEventListener('click', () => {
-                // Detener cualquier lectura previa
                 synth.cancel();
-                
                 const texto = prepararTexto();
                 if (texto.trim() === "") return;
-
                 generarColaConPausas(texto);
                 
                 if (colaDeTextos.length > 0) {
@@ -1119,7 +1271,6 @@
 
             btnStop.addEventListener('click', detenerLectura);
 
-            // Cargar voces (algunos navegadores requieren un pequeño delay la primera vez)
             if (speechSynthesis.onvoiceschanged !== undefined) {
                 speechSynthesis.onvoiceschanged = () => synth.getVoices();
             }
@@ -1131,43 +1282,37 @@
             const closeBtns = document.querySelectorAll('.btn-close-legal');
             const overlays = document.querySelectorAll('.legal-overlay');
 
-            // Abrir overlay
             openBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
-                    e.preventDefault(); // Evitar que el enlace recargue la página
+                    e.preventDefault();
                     const targetId = btn.getAttribute('data-target');
                     const targetOverlay = document.getElementById(targetId);
                     
                     if (targetOverlay) {
-                        targetOverlay.style.display = 'block'; // Mostrar a pantalla completa
-                        document.body.style.overflow = 'hidden'; // Evitar scroll en el fondo
-                        
-                        // Añadir estado al historial para capturar el botón "Atrás" del navegador/sistema
+                        targetOverlay.style.display = 'block';
+                        document.body.style.overflow = 'hidden';
                         history.pushState({ modalOpen: true, target: targetId }, '', '#' + targetId);
                     }
                 });
             });
 
-            // Cerrar overlay con el botón (Simula clic en Atrás)
             closeBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    history.back(); // Esto dispara el evento 'popstate' automáticamente
+                    history.back();
                 });
             });
 
-            // Detectar cuando el usuario presiona el botón físico de "Atrás" en Android/iOS/PC
             window.addEventListener('popstate', (e) => {
                 let algunoAbierto = false;
                 overlays.forEach(overlay => {
                     if (overlay.style.display === 'block') {
-                        overlay.style.display = 'none'; // Ocultar pantalla completa
+                        overlay.style.display = 'none';
                         algunoAbierto = true;
                     }
                 });
-                
                 if (algunoAbierto) {
-                    document.body.style.overflow = ''; // Restaurar scroll original
+                    document.body.style.overflow = '';
                 }
             });
         });
