@@ -294,23 +294,25 @@
             text-align: center;
         }
 
-        /* ESTILOS PARA LOS ENLACES DEL FOOTER */
+        /* ESTILOS PARA LOS ENLACES DEL FOOTER (CORREGIDOS) */
         .footer-links {
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
+            flex-wrap: nowrap; /* Evita que se convierta en 2 líneas */
+            gap: clamp(5px, 2vw, 20px); /* Espacio adaptable a la pantalla */
             margin-top: 15px;
             padding-top: 15px;
             border-top: 1px solid #cbd5e1;
+            width: 100%;
         }
 
         .footer-links a {
             color: #475569;
             text-decoration: none;
             font-weight: 600;
-            font-size: 14px;
+            font-size: clamp(10px, 1.5vw, 14px); /* Letra se encoge proporcionalmente */
             transition: color 0.3s;
+            white-space: nowrap; /* Evita que el texto del enlace se rompa */
         }
 
         .footer-links a:hover {
