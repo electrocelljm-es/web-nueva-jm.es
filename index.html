@@ -133,6 +133,19 @@
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
+        .vc-logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-only-subtitle {
+            display: none;
+        }
+
+        .mobile-only-instructor {
+            display: none;
+        }
+
         .vc-logo {
             font-family: 'Alfa Slab One', serif;
             font-size: 24px;
@@ -671,9 +684,7 @@
 
         @media (max-width: 768px) {
             .vc-top-bar {
-                flex-direction: column;
-                gap: 5px;
-                text-align: center;
+                display: none; /* Ocultar franja gris en móvil */
             }
             .vc-promo-bar {
                 display: none; /* Ocultar barra de promo en móvil para ahorrar espacio */
@@ -681,6 +692,28 @@
             .vc-navbar {
                 flex-direction: column;
                 gap: 15px;
+            }
+            .vc-logo-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+            .mobile-only-subtitle {
+                display: block;
+                font-size: 11px;
+                color: #94a3b8;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .mobile-only-instructor {
+                display: block;
+                color: #fbbf24;
+                font-weight: bold;
+                font-size: 12px;
+                text-transform: uppercase;
+                text-align: center;
+                margin-bottom: 15px;
             }
             .vc-nav-links {
                 display: none; /* Ocultar links de nav en móvil */
@@ -714,11 +747,12 @@
 
         <!-- 3. Barra de Navegación -->
         <div class="vc-navbar">
-            <a href="#" class="vc-logo">
-                 ELECTROCELL JM ES
-            </a>
-            <p class="vc-hero-subtitle">
-                    Servicio Técnico en Reparación de Dispositivos Móviles
+            <div class="vc-logo-container">
+                <a href="#" class="vc-logo">
+                     ELECTROCELL JM ES
+                </a>
+                <span class="mobile-only-subtitle">Términos, Condiciones y Políticas</span>
+            </div>
             
             <div class="vc-nav-links">
                 <span>Inicio</span>
@@ -743,12 +777,15 @@
                     Precisión en<br>
                     <span>Cada Detalle.</span>
                 </h1>
-                
+                <p class="vc-hero-subtitle">
+                    Servicio Técnico en Reparación de Dispositivos Móviles
                 </p>
                 <p class="vc-hero-description">
                     Bienvenido a nuestras condiciones de servicio. Por favor, lee detenidamente nuestras políticas para garantizar un servicio transparente y de calidad.
                 </p>
                 
+                <p class="mobile-only-instructor">¡Dios Mi Mejor Instructor!</p>
+
                 <div class="vc-hero-actions">
                     <button id="btn-play" class="btn-tts">
                         ▶ Escuchar Documento
