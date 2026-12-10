@@ -26,7 +26,7 @@
             
             --bg-body: #e2e8f0;
             --bg-card: #ffffff;
-            --bg-header: #002b5e;
+            --bg-header: #0f172a; /* Encabezado oscuro por defecto */
             --text-main: #222222;
             --text-title: #000000;
             --border-color: #eee;
@@ -52,7 +52,7 @@
             
             --bg-body: #0f172a;
             --bg-card: #1e293b;
-            --bg-header: #020617;
+            --bg-header: #020617; 
             --text-main: #e2e8f0;
             --text-title: #f8fafc;
             --border-color: #334155;
@@ -83,17 +83,85 @@
         }
 
         /* ======================================================= */
-        /* NUEVO BOTÓN TIPO SWITCH (CORREGIDO)                     */
+        /* NUEVO ENCABEZADO ESTILO VOLTCASE                        */
         /* ======================================================= */
+        .vc-wrapper {
+            background-color: var(--bg-header);
+            width: 100%;
+            position: relative;
+        }
+
+        /* 1. Barra Superior Muy Fina */
+        .vc-top-bar {
+            background-color: #e2e8f0;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 2. Barra de Promoción (Azul) */
+        .vc-promo-bar {
+            background-color: #1a73e8; /* Azul de la imagen */
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .vc-promo-bar span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 3. Barra de Navegación */
+        .vc-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .vc-logo {
+            font-family: 'Alfa Slab One', serif;
+            font-size: 24px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .vc-nav-links {
+            display: flex;
+            gap: 30px;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .vc-nav-links span { cursor: pointer; }
+        .vc-nav-links span:hover { color: #ffffff; }
+
+        /* Botón Switch integrado */
         .theme-switch {
-            position: absolute; /* Cambiado de fixed a absolute para que no flote al deslizar */
-            top: 15px;
-            right: 15px;
-            z-index: 10000;
+            position: relative;
             display: inline-block;
-            width: 110px;
-            height: 44px;
+            width: 90px;
+            height: 34px;
             cursor: pointer;
+            margin: 0;
         }
 
         .theme-switch input {
@@ -115,186 +183,161 @@
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            padding-right: 15px;
+            padding-right: 12px;
         }
 
         .slider::before {
             position: absolute;
             content: "";
-            height: 34px;
-            width: 34px;
-            left: 4px;
-            bottom: 4px;
+            height: 26px;
+            width: 26px;
+            left: 3px;
+            bottom: 3px;
             background-color: white;
             transition: .4s;
             border-radius: 50%;
             z-index: 2;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         .switch-text {
             color: #e2e8f0;
-            font-size: 14px;
+            font-size: 11px;
             font-weight: bold;
-            font-family: 'Segoe UI', Arial, sans-serif;
             position: relative;
             z-index: 1;
             transition: 0.4s;
         }
 
-        /* Estado Encendido (Dark Mode) */
         input:checked + .slider {
             background-color: #18181b;
-            border-color: #333;
         }
-
         input:checked + .slider::before {
-            transform: translateX(66px);
+            transform: translateX(56px);
             background-color: #3b82f6;
         }
-
         input:checked + .slider .switch-text {
-            transform: translateX(-45px);
-            color: #ffffff;
+            transform: translateX(-35px);
         }
 
-        /* ======================================================= */
-        /* NUEVO ENCABEZADO PRINCIPAL                              */
-        /* ======================================================= */
-        .header-principal {
-            background-color: var(--bg-header);
-            color: var(--blanco);
-            text-align: center;
-            /* Aumentado el padding superior para dar espacio al botón absoluto */
-            padding: 70px 15px 30px 15px; 
-            position: relative;
+        /* 4. Sección Hero (Principal) */
+        .vc-hero {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px 60px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .vc-hero-content {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 8px;
+            gap: 15px;
+            max-width: 600px;
         }
 
-        .header-principal::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background: linear-gradient(90deg, var(--amarillo) 50%, var(--azul-oscuro) 50%);
-        }
-
-        .header-principal h1 {
-            font-family: 'Alfa Slab One', serif;
-            font-size: clamp(26px, 4.5vw, 45px);
-            margin-bottom: 0px;
-            letter-spacing: 1px;
-            color: #ffffff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .header-new-text {
-            font-size: clamp(10px, 1.2vw, 13px);
-            font-weight: 600;
-            color: #cbd5e1;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-
-        .header-subtitle {
-            font-size: clamp(12px, 1.8vw, 16px);
-            font-weight: 600;
-            color: #cbd5e1;
+        .vc-hero-tag {
+            color: var(--amarillo);
+            font-size: 12px;
+            font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin: 0;
-            margin-bottom: 12px;
-        }
-
-        .header-info {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: clamp(11px, 1.3vw, 15px);
-            max-width: 800px;
-            width: 100%;
-        }
-
-        .header-info span {
-            line-height: 1.4;
-            word-wrap: break-word;
-        }
-
-        .header-info .phrase-1 {
-            color: var(--amarillo);
-            font-weight: bold;
-            font-style: italic;
-        }
-
-        .header-info .phrase-2 {
-            color: #e2e8f0;
-        }
-
-        .header-info .phrase-3 {
-            color: #ffffff;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* ======================================================= */
-        /* BARRA DE ACCESIBILIDAD (TTS)                            */
-        /* ======================================================= */
-        .tts-bar {
-            position: sticky;
-            top: 0;
-            background-color: var(--bg-card);
-            padding: 10px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            box-shadow: 0 4px 10px var(--shadow-color);
-            z-index: 1000;
-            backdrop-filter: blur(5px);
-        }
-
-        .tts-btn {
-            background-color: var(--azul-oscuro);
-            color: #ffffff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.1s;
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 2px 5px var(--shadow-color);
+        }
+        .vc-hero-tag::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--amarillo);
+            border-radius: 50%;
         }
 
-        .tts-btn:hover {
-            filter: brightness(0.9);
-            transform: scale(1.02);
+        .vc-hero-title {
+            font-family: 'Alfa Slab One', serif;
+            font-size: clamp(40px, 6vw, 75px);
+            color: #ffffff;
+            line-height: 1.05;
+            margin: 0;
+        }
+        
+        .vc-hero-title span {
+            color: #a5b4fc; /* Color azul claro de la palabra "Every day" en la imagen */
+            display: block;
         }
 
-        .tts-btn:active {
-            transform: scale(0.98);
+        .vc-hero-subtitle {
+            color: #94a3b8;
+            font-size: clamp(14px, 1.5vw, 16px);
+            line-height: 1.5;
+            margin-bottom: 10px;
         }
 
-        .tts-btn.stop {
-            background-color: var(--rojo-alerta);
+        .vc-hero-description {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.5;
+            border-left: 3px solid #3b82f6;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .vc-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Botón de TTS Estilo Voltcase */
+        .btn-tts {
+            background-color: #3b82f6; /* Azul brillante */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        .btn-tts:hover { background-color: #2563eb; }
+        .btn-tts.stop {
+            background-color: #dc3545;
             display: none;
         }
 
-        .tts-btn.stop:hover {
-            filter: brightness(0.9);
+        .vc-hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 500px;
+        }
+
+        .vc-hero-img img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
         /* ======================================================= */
-        /* SECCIONES (TARJETAS SEPARADAS)                          */
+        /* BARRA DE LECTURA ANTIGUA (Ahora oculta en header)       */
+        /* ======================================================= */
+        .tts-bar { display: none; } /* La ocultamos porque ya integramos el botón al hero */
+
+        /* ======================================================= */
+        /* ESTILOS EXISTENTES (SECCIONES, MODALES, ETC.)           */
         /* ======================================================= */
         .seccion {
             background-color: var(--bg-card);
@@ -315,16 +358,12 @@
             background: linear-gradient(90deg, var(--azul-oscuro) 60%, var(--amarillo) 40%);
         }
 
-        /* ======================================================= */
-        /* TÍTULOS Y SUBTÍTULOS                                    */
-        /* ======================================================= */
         h1.titulo-principal {
             text-align: center;
             font-size: clamp(13px, 2.2vw, 22px);
             text-transform: uppercase;
             color: var(--text-title);
             letter-spacing: 0.5px;
-            
             padding-bottom: 12px;
             margin-bottom: 20px;
             border-bottom: 2px solid var(--border-color);
@@ -338,9 +377,6 @@
             margin-bottom: 10px;
         }
 
-        /* ======================================================= */
-        /* CABECERA Y LOGO REAL                                    */
-        /* ======================================================= */
         .cabecera {
             display: flex;
             flex-wrap: wrap;
@@ -367,9 +403,6 @@
             border-radius: 50%;
         }
 
-        /* ======================================================= */
-        /* TEXTOS Y LISTAS                                         */
-        /* ======================================================= */
         .texto-cuerpo, li, p, ol, ul {
             font-size: clamp(8px, 0.9vw, 12px);
             text-align: justify;
@@ -383,16 +416,11 @@
             margin-bottom: 10px;
         }
 
-        li {
-            margin-bottom: 5px;
-        }
+        li { margin-bottom: 5px; }
 
         .texto-verde { color: var(--verde-exito); font-weight: bold; }
         .texto-rojo { color: var(--rojo-alerta); font-weight: bold; }
 
-        /* ======================================================= */
-        /* BADGE DE FECHA                                          */
-        /* ======================================================= */
         .fecha-badge {
             display: block;
             text-align: center;
@@ -409,9 +437,6 @@
             margin-right: auto;
         }
 
-        /* ======================================================= */
-        /* TEXTO DEGRADADO                                         */
-        /* ======================================================= */
         .texto-gradiente-contenedor {
             text-align: center;
             margin-top: 20px;
@@ -451,9 +476,6 @@
             font-weight: 800;
         }
 
-        /* ======================================================= */
-        /* ESTILOS NUEVOS PARA REDES SOCIALES Y FOOTER             */
-        /* ======================================================= */
         .social-bar-container {
             width: 100%;
             background-color: transparent;
@@ -476,9 +498,7 @@
             transition: transform 0.2s ease;
         }
 
-        .social-btn:hover {
-            transform: scale(1.1);
-        }
+        .social-btn:hover { transform: scale(1.1); }
 
         .social-btn svg {
             width: 100%;
@@ -526,9 +546,6 @@
             text-decoration: underline;
         }
 
-        /* ======================================================= */
-        /* ESTILOS NUEVOS PARA LAS VENTANAS LEGALES A PANTALLA COMPLETA */
-        /* ======================================================= */
         .legal-overlay {
             position: fixed;
             top: 0;
@@ -603,10 +620,7 @@
             line-height: 1.6;
         }
 
-        .highlight-blue {
-            color: var(--azul-oscuro);
-            font-weight: bold;
-        }
+        .highlight-blue { color: var(--azul-oscuro); font-weight: bold; }
 
         .btn-close-legal {
             background-color: #5b9bd5;
@@ -625,22 +639,51 @@
             box-shadow: 0 4px 10px rgba(91, 155, 213, 0.3);
         }
 
-        .btn-close-legal:hover {
-            background-color: #4a8bc2;
+        .btn-close-legal:hover { background-color: #4a8bc2; }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+            .vc-hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px 50px 20px;
+            }
+            .vc-hero-content {
+                align-items: center;
+            }
+            .vc-hero-tag {
+                justify-content: center;
+            }
+            .vc-hero-description {
+                text-align: center;
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid #3b82f6;
+                padding-top: 15px;
+            }
+            .vc-hero-title {
+                font-size: clamp(36px, 8vw, 50px);
+            }
+            .vc-hero-img {
+                margin-top: 30px;
+            }
         }
 
-        /* ======================================================= */
-        /* ARREGLO PARA VISTA MÓVIL                                */
-        /* ======================================================= */
         @media (max-width: 768px) {
-            .header-principal {
-                padding-top: 85px; /* Más espacio en móvil para que quepa el botón sin tapar el texto */
+            .vc-top-bar {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
             }
-            .theme-switch {
-                transform: scale(0.85); /* Botón un poco más pequeño en móvil */
-                transform-origin: top right;
-                top: 10px;
-                right: 10px;
+            .vc-promo-bar {
+                display: none; /* Ocultar barra de promo en móvil para ahorrar espacio */
+            }
+            .vc-navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .vc-nav-links {
+                display: none; /* Ocultar links de nav en móvil */
             }
             .cabecera { flex-direction: row; }
         }
@@ -653,36 +696,74 @@
 </head>
 <body>
 
-    <!-- ENCABEZADO PRINCIPAL -->
-    <header class="header-principal">
-        <!-- El botón ahora está DENTRO del encabezado. Al hacer scroll, sube y desaparece -->
-        <label class="theme-switch" for="checkbox">
-            <input type="checkbox" id="checkbox" />
-            <div class="slider round">
-                <span class="switch-text">Dark</span>
-            </div>
-        </label>
+    <!-- ================= NUEVO ENCABEZADO VOLTCASE ================= -->
+    <header class="vc-wrapper">
+        <!-- 1. Barra superior fina -->
+        <div class="vc-top-bar">
+            <span>← ELECTROCELL JM ES</span>
+            <span>Términos, Condiciones y Políticas</span>
+            <span>¡Dios Mi Mejor Instructor!</span>
+        </div>
 
-        <h1>ELECTROCELL JM ES</h1>
-        <p class="header-new-text">Servicio Técnico en Reparación de Dispositivos Móviles</p>
-        
-        <p class="header-subtitle">Términos, Condiciones y Políticas</p>
-        <div class="header-info">
-            <span class="phrase-1">¡Dios Mi Mejor Instructor!</span>
-            <span class="phrase-2">Reparando desde 2019 el 95% de las Fallas en Dispositivos Móviles</span>
-            <span class="phrase-3">Más que Reparaciones, Precisión en Cada Detalle</span>
+        <!-- 2. Barra azul de promoción -->
+        <div class="vc-promo-bar">
+            <span>SERVICIO TÉCNICO DE ALTA CALIDAD</span>
+            <span>Reparando desde 2019 el 95% de las Fallas</span>
+            <span>⚡ Dispositivos Móviles</span>
+        </div>
+
+        <!-- 3. Barra de Navegación -->
+        <div class="vc-navbar">
+            <a href="#" class="vc-logo">
+                ⚡ ELECTROCELL
+            </a>
+            
+            <div class="vc-nav-links">
+                <span>Inicio</span>
+                <span>Servicios</span>
+                <span>Políticas</span>
+            </div>
+
+            <!-- Switch de Modo Oscuro -->
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round">
+                    <span class="switch-text">Dark</span>
+                </div>
+            </label>
+        </div>
+
+        <!-- 4. Sección Hero Principal -->
+        <div class="vc-hero">
+            <div class="vc-hero-content">
+                <p class="vc-hero-tag">MÁS QUE REPARACIONES</p>
+                <h1 class="vc-hero-title">
+                    Precisión en<br>
+                    <span>Cada Detalle.</span>
+                </h1>
+                <p class="vc-hero-subtitle">
+                    Servicio Técnico en Reparación de Dispositivos Móviles. Reparando desde 2019 el 95% de las Fallas.
+                </p>
+                <p class="vc-hero-description">
+                    Bienvenido a nuestras condiciones de servicio. Por favor, lee detenidamente nuestras políticas para garantizar un servicio transparente y de calidad.
+                </p>
+                
+                <div class="vc-hero-actions">
+                    <button id="btn-play" class="btn-tts">
+                        ▶ Escuchar Documento
+                    </button>
+                    <button id="btn-stop" class="btn-tts stop">
+                        ⏹ Detener Lectura
+                    </button>
+                </div>
+            </div>
+
+            <div class="vc-hero-img">
+                <!-- Mantenemos el logo de tu empresa como elemento visual -->
+                <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" alt="Logo ElectroCell" referrerpolicy="no-referrer">
+            </div>
         </div>
     </header>
-
-    <!-- BARRA DE LECTURA -->
-    <div class="tts-bar">
-        <button id="btn-play" class="tts-btn">
-            ▶ Escuchar Documento
-        </button>
-        <button id="btn-stop" class="tts-btn stop">
-            ⏹ Detener Lectura
-        </button>
-    </div>
 
     <!-- ================= 1. REGISTRO DE EQUIPOS ================= -->
     <div class="seccion">
