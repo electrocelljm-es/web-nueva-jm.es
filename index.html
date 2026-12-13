@@ -16,7 +16,7 @@
         :root {
             /* Variables Light Mode */
             --azul-fondo: #f4f6f9;
-            --azul-oscuro: #1a73e8;
+            --azul-oscuro: #00a1ff;
             --amarillo: #ffcc00;
             --blanco: #ffffff;
             --texto-oscuro: #0f172a;
@@ -34,8 +34,8 @@
             --overlay-bg: #ffffff;
             --overlay-title: #0f172a;
             --overlay-text: #334155;
-            --badge-bg: #eff6ff;
-            --badge-text: #1a73e8;
+            --badge-bg: rgba(0, 161, 255, 0.12);
+            --badge-text: #00a1ff;
             --footer-text: #0f172a;
             --footer-link: #475569;
             --footer-border: #e2e8f0;
@@ -46,8 +46,8 @@
         [data-theme="dark"] {
             /* Variables Dark Mode */
             --azul-fondo: #070a0f;
-            --azul-oscuro: #3b82f6;
-            --amarillo: #fbbf24;
+            --azul-oscuro: #00a1ff;
+            --amarillo: #ffcc00;
             --blanco: #111827;
             --texto-oscuro: #f1f5f9;
             --texto-gris: #94a3b8;
@@ -62,8 +62,8 @@
             --overlay-bg: #111827;
             --overlay-title: #f8fafc;
             --overlay-text: #cbd5e1;
-            --badge-bg: rgba(59, 130, 246, 0.15);
-            --badge-text: #60a5fa;
+            --badge-bg: rgba(0, 161, 255, 0.16);
+            --badge-text: #00a1ff;
             --footer-text: #f1f5f9;
             --footer-link: #94a3b8;
             --footer-border: #1f2937;
@@ -96,8 +96,8 @@
         .changelog-backdrop {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 20% 15%, rgba(26, 115, 232, 0.24), transparent 45%),
-                        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
+            background: radial-gradient(circle at 20% 15%, rgba(0, 161, 255, 0.24), transparent 45%),
+                        radial-gradient(circle at 85% 85%, rgba(255, 204, 0, 0.18), transparent 45%),
                         rgba(2, 6, 23, 0.78);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -117,9 +117,9 @@
             width: 100%;
             max-width: 660px;
             max-height: 88vh;
-            background: linear-gradient(180deg, rgba(26, 115, 232, 0.05) 0%, transparent 120px), var(--bg-card);
+            background: linear-gradient(180deg, rgba(0, 161, 255, 0.06) 0%, transparent 120px), var(--bg-card);
             color: var(--text-main);
-            border: 1px solid rgba(26, 115, 232, 0.24);
+            border: 1px solid rgba(0, 161, 255, 0.28);
             border-radius: 24px;
             box-shadow: 0 30px 80px rgba(2, 6, 23, 0.55),
                         0 0 0 1px rgba(255, 255, 255, 0.06) inset;
@@ -130,10 +130,10 @@
         }
 
         [data-theme="dark"] .changelog-modal {
-            background: linear-gradient(180deg, rgba(59, 130, 246, 0.13) 0%, transparent 140px), #0d1322;
-            border: 1px solid rgba(96, 165, 250, 0.28);
+            background: linear-gradient(180deg, rgba(0, 161, 255, 0.14) 0%, transparent 140px), #0d1322;
+            border: 1px solid rgba(0, 161, 255, 0.32);
             box-shadow: 0 32px 85px rgba(0, 0, 0, 0.8),
-                        0 0 35px -10px rgba(59, 130, 246, 0.35);
+                        0 0 35px -10px rgba(0, 161, 255, 0.35);
         }
 
         .changelog-modal::before {
@@ -143,7 +143,7 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, #1a73e8 0%, #3b82f6 55%, #f59e0b 100%);
+            background: linear-gradient(90deg, #00a1ff 0%, #00a1ff 60%, #ffcc00 100%);
             z-index: 2;
         }
 
@@ -161,28 +161,28 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #155ec0;
-            background: linear-gradient(135deg, rgba(26, 115, 232, 0.14), rgba(245, 158, 11, 0.14));
-            border: 1px solid rgba(26, 115, 232, 0.25);
+            color: #00a1ff;
+            background: linear-gradient(135deg, rgba(0, 161, 255, 0.14), rgba(255, 204, 0, 0.16));
+            border: 1px solid rgba(0, 161, 255, 0.28);
             padding: 6px 13px;
             border-radius: 999px;
             margin-bottom: 12px;
         }
 
         [data-theme="dark"] .changelog-pill {
-            color: #fbbf24;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(245, 158, 11, 0.16));
-            border: 1px solid rgba(251, 191, 36, 0.32);
+            color: #ffcc00;
+            background: linear-gradient(135deg, rgba(0, 161, 255, 0.2), rgba(255, 204, 0, 0.16));
+            border: 1px solid rgba(255, 204, 0, 0.34);
         }
 
         .changelog-pill::before {
             content: '✦';
-            color: #d97706;
+            color: #ffcc00;
             font-size: 11px;
         }
 
         [data-theme="dark"] .changelog-pill::before {
-            color: #fbbf24;
+            color: #ffcc00;
         }
 
         .changelog-header h2 {
@@ -209,7 +209,7 @@
             flex-direction: column;
             gap: 11px;
             scrollbar-width: thin;
-            scrollbar-color: rgba(26, 115, 232, 0.4) transparent;
+            scrollbar-color: rgba(0, 161, 255, 0.45) transparent;
         }
 
         .changelog-body::-webkit-scrollbar {
@@ -217,7 +217,7 @@
         }
 
         .changelog-body::-webkit-scrollbar-thumb {
-            background: rgba(26, 115, 232, 0.35);
+            background: rgba(0, 161, 255, 0.4);
             border-radius: 999px;
         }
 
@@ -239,7 +239,7 @@
         }
 
         .changelog-item:hover {
-            border-color: rgba(26, 115, 232, 0.4);
+            border-color: rgba(0, 161, 255, 0.45);
             transform: translateY(-1px);
         }
 
@@ -253,13 +253,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, rgba(26, 115, 232, 0.14), rgba(245, 158, 11, 0.12));
-            border: 1px solid rgba(26, 115, 232, 0.2);
+            background: linear-gradient(135deg, rgba(0, 161, 255, 0.15), rgba(255, 204, 0, 0.14));
+            border: 1px solid rgba(0, 161, 255, 0.24);
         }
 
         [data-theme="dark"] .changelog-icon {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(251, 191, 36, 0.14));
-            border: 1px solid rgba(96, 165, 250, 0.25);
+            background: linear-gradient(135deg, rgba(0, 161, 255, 0.22), rgba(255, 204, 0, 0.15));
+            border: 1px solid rgba(0, 161, 255, 0.28);
         }
 
         .changelog-item strong {
@@ -285,7 +285,7 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            background: linear-gradient(180deg, transparent, rgba(26, 115, 232, 0.04));
+            background: linear-gradient(180deg, transparent, rgba(0, 161, 255, 0.05));
         }
 
         [data-theme="dark"] .changelog-footer {
@@ -293,7 +293,7 @@
         }
 
         .btn-accept-changelog {
-            background: linear-gradient(135deg, #1a73e8 0%, #2563eb 65%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #00a1ff 0%, #008ce0 100%);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 12px;
@@ -304,33 +304,33 @@
             text-transform: uppercase;
             letter-spacing: 0.9px;
             cursor: pointer;
-            box-shadow: 0 12px 26px -6px rgba(26, 115, 232, 0.55);
+            box-shadow: 0 12px 26px -6px rgba(0, 161, 255, 0.5);
         }
 
         .btn-accept-changelog:hover {
-            background: linear-gradient(135deg, #2563eb 0%, #1a73e8 100%);
+            background: linear-gradient(135deg, #008ce0 0%, #00a1ff 100%);
             transform: translateY(-2px);
-            box-shadow: 0 16px 30px -6px rgba(26, 115, 232, 0.65);
+            box-shadow: 0 16px 30px -6px rgba(0, 161, 255, 0.65);
         }
 
         /* ======================================================= */
         /* ENCABEZADO ESTILO VOLTCASE                              */
         /* ======================================================= */
         .vc-wrapper {
-            background: radial-gradient(circle at 78% 45%, rgba(26, 115, 232, 0.11) 0%, rgba(238, 243, 250, 0) 58%), linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
+            background: radial-gradient(circle at 78% 45%, rgba(0, 161, 255, 0.13) 0%, rgba(238, 243, 250, 0) 58%), linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
             width: 100%;
             position: relative;
             color: #0f172a;
         }
 
         [data-theme="dark"] .vc-wrapper {
-            background: radial-gradient(circle at 75% 45%, rgba(26, 115, 232, 0.22) 0%, rgba(11, 15, 23, 0) 55%), var(--bg-header);
+            background: radial-gradient(circle at 75% 45%, rgba(0, 161, 255, 0.22) 0%, rgba(11, 15, 23, 0) 55%), var(--bg-header);
             color: #ffffff;
         }
 
-        /* 1. Barra Superior Azul Eléctrico Estilo Voltcase */
+        /* 1. Barra Superior Celeste Eléctrico Estilo Voltcase */
         .vc-top-bar {
-            background-color: #1a73e8;
+            background-color: #00a1ff;
             color: #ffffff;
             display: flex;
             justify-content: space-between;
@@ -423,8 +423,8 @@
 
         .vc-icon-btn:hover,
         .vc-icon-btn.active {
-            background-color: #1a73e8;
-            border-color: #1a73e8;
+            background-color: #00a1ff;
+            border-color: #00a1ff;
             color: #ffffff;
         }
 
@@ -549,13 +549,13 @@
         }
 
         .vc-search-nav-btn:hover {
-            background-color: #1a73e8;
+            background-color: #00a1ff;
             color: #ffffff;
-            border-color: #1a73e8;
+            border-color: #00a1ff;
         }
 
         mark.vc-keyword-mark {
-            background-color: #fde047;
+            background-color: #ffcc00;
             color: #0f172a;
             padding: 1px 3px;
             border-radius: 3px;
@@ -563,7 +563,7 @@
         }
 
         mark.vc-keyword-mark.active-match {
-            background-color: #f97316;
+            background-color: #00a1ff;
             color: #ffffff;
         }
 
@@ -633,11 +633,11 @@
         }
 
         .vc-nav-links span:hover {
-            color: #1a73e8;
+            color: #00a1ff;
         }
 
         [data-theme="dark"] .vc-nav-links span:hover {
-            color: #ffffff;
+            color: #00a1ff;
         }
 
         .vc-nav-links span::after {
@@ -647,12 +647,12 @@
             left: 0;
             width: 0;
             height: 2px;
-            background-color: #1a73e8;
+            background-color: #00a1ff;
             transition: width 0.25s ease;
         }
 
         [data-theme="dark"] .vc-nav-links span::after {
-            background-color: #3b82f6;
+            background-color: #00a1ff;
         }
 
         .vc-nav-links span:hover::after {
@@ -704,14 +704,14 @@
             width: 26px;
             left: 3px;
             bottom: 3px;
-            background-color: #1a73e8;
+            background-color: #00a1ff;
             transition: .4s;
             border-radius: 50%;
             z-index: 2;
         }
 
         [data-theme="dark"] .slider::before {
-            background-color: white;
+            background-color: #ffcc00;
         }
 
         .switch-text {
@@ -732,7 +732,7 @@
         }
         input:checked + .slider::before {
             transform: translateX(56px);
-            background-color: #3b82f6;
+            background-color: #00a1ff;
         }
         input:checked + .slider .switch-text {
             transform: translateX(-35px);
@@ -759,7 +759,7 @@
         }
 
         .vc-hero-tag {
-            color: #d97706;
+            color: #ffcc00;
             font-size: 13px;
             font-weight: 800;
             text-transform: uppercase;
@@ -767,10 +767,12 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
         }
 
         [data-theme="dark"] .vc-hero-tag {
-            color: #f59e0b;
+            color: #ffcc00;
+            text-shadow: none;
         }
 
         .vc-hero-tag::before {
@@ -778,12 +780,12 @@
             display: block;
             width: 8px;
             height: 8px;
-            background-color: #d97706;
+            background-color: #ffcc00;
             border-radius: 50%;
         }
 
         [data-theme="dark"] .vc-hero-tag::before {
-            background-color: #f59e0b;
+            background-color: #ffcc00;
         }
 
         .vc-hero-title {
@@ -801,13 +803,13 @@
         }
         
         .vc-hero-title span {
-            color: #1a73e8;
+            color: #00a1ff;
             display: block;
             margin-top: 4px;
         }
 
         [data-theme="dark"] .vc-hero-title span {
-            color: #93a8ff;
+            color: #00a1ff;
         }
 
         .vc-hero-subtitle {
@@ -828,7 +830,7 @@
             color: #475569;
             font-size: 14px;
             line-height: 1.6;
-            border-left: 3px solid #1a73e8;
+            border-left: 3px solid #00a1ff;
             padding-left: 16px;
             margin-bottom: 12px;
         }
@@ -847,7 +849,7 @@
 
         /* Botón Principal Estilo Voltcase */
         .btn-tts {
-            background-color: #1a73e8;
+            background-color: #00a1ff;
             color: #ffffff;
             border: none;
             border-radius: 6px;
@@ -860,11 +862,11 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 10px 25px -5px rgba(26, 115, 232, 0.45);
+            box-shadow: 0 10px 25px -5px rgba(0, 161, 255, 0.45);
         }
 
         .btn-tts:hover {
-            background-color: #155ec0;
+            background-color: #008ce0;
             transform: translateY(-2px);
         }
 
@@ -893,7 +895,7 @@
             width: 86%;
             height: 86%;
             border-radius: 30px;
-            background: linear-gradient(135deg, rgba(26, 115, 232, 0.22), rgba(245, 158, 11, 0.16));
+            background: linear-gradient(135deg, rgba(0, 161, 255, 0.24), rgba(255, 204, 0, 0.2));
             filter: blur(24px);
             z-index: 0;
         }
@@ -902,7 +904,7 @@
             width: 82%;
             height: 82%;
             border-radius: 28px;
-            background: linear-gradient(135deg, rgba(26, 115, 232, 0.35), rgba(147, 168, 255, 0.12));
+            background: linear-gradient(135deg, rgba(0, 161, 255, 0.35), rgba(255, 204, 0, 0.16));
             filter: blur(28px);
         }
 
@@ -1015,7 +1017,7 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, #1a73e8 0%, #3b82f6 65%, #f59e0b 100%);
+            background: linear-gradient(90deg, #00a1ff 0%, #00a1ff 65%, #ffcc00 100%);
         }
 
         h1.titulo-principal {
@@ -1100,7 +1102,7 @@
             font-weight: 700;
             letter-spacing: 0.03em;
             background-color: var(--badge-bg);
-            border: 1px solid rgba(26, 115, 232, 0.16);
+            border: 1px solid rgba(0, 161, 255, 0.24);
             padding: 7px 14px;
             border-radius: 999px;
             margin-top: 18px;
@@ -1121,7 +1123,7 @@
         }
 
         .texto-gradiente {
-            background: linear-gradient(to right, #0f172a 0%, #1a73e8 60%, #d97706 100%);
+            background: linear-gradient(to right, #00a1ff 0%, #00a1ff 55%, #ffcc00 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -1129,7 +1131,7 @@
         }
 
         [data-theme="dark"] .texto-gradiente {
-            background: linear-gradient(to right, #e2e8f0 0%, #60a5fa 55%, #fbbf24 100%);
+            background: linear-gradient(to right, #00a1ff 0%, #00a1ff 55%, #ffcc00 100%);
             -webkit-background-clip: text;
             background-clip: text;
         }
@@ -1300,7 +1302,7 @@
         .highlight-blue { color: var(--azul-oscuro); font-weight: 700; }
 
         .btn-close-legal {
-            background-color: #1a73e8;
+            background-color: #00a1ff;
             color: white;
             border: none;
             padding: 14px 30px;
@@ -1313,10 +1315,10 @@
             align-items: center;
             gap: 8px;
             margin: 50px auto 20px auto; 
-            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 161, 255, 0.35);
         }
 
-        .btn-close-legal:hover { background-color: #155ec0; }
+        .btn-close-legal:hover { background-color: #008ce0; }
 
         /* RESPONSIVE DESIGN */
         @media (max-width: 900px) {
@@ -1340,7 +1342,7 @@
                 text-align: center;
                 border-left: none;
                 padding-left: 0;
-                border-top: 2px solid #1a73e8;
+                border-top: 2px solid #00a1ff;
                 padding-top: 14px;
             }
             .vc-below-strip-bar .vc-hero-description {
@@ -1369,25 +1371,25 @@
             .changelog-backdrop {
                 padding: 20px 18px;
                 align-items: center;
-                background: radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.28), transparent 55%),
+                background: radial-gradient(circle at 50% 25%, rgba(0, 161, 255, 0.28), transparent 55%),
                             rgba(2, 6, 23, 0.72);
             }
             .changelog-modal {
                 max-width: 372px;
                 max-height: 76vh;
                 border-radius: 20px;
-                background: linear-gradient(160deg, rgba(26, 115, 232, 0.11) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 75%), var(--bg-card);
-                border: 1px solid rgba(59, 130, 246, 0.34);
+                background: linear-gradient(160deg, rgba(0, 161, 255, 0.12) 0%, rgba(255, 204, 0, 0.08) 45%, transparent 75%), var(--bg-card);
+                border: 1px solid rgba(0, 161, 255, 0.36);
                 box-shadow: 0 24px 55px rgba(2, 6, 23, 0.65),
-                            0 0 28px -8px rgba(26, 115, 232, 0.38);
+                            0 0 28px -8px rgba(0, 161, 255, 0.38);
             }
             [data-theme="dark"] .changelog-modal {
-                background: linear-gradient(160deg, rgba(59, 130, 246, 0.2) 0%, rgba(251, 191, 36, 0.08) 45%, transparent 78%), #0c1322;
-                border: 1px solid rgba(96, 165, 250, 0.36);
+                background: linear-gradient(160deg, rgba(0, 161, 255, 0.2) 0%, rgba(255, 204, 0, 0.1) 45%, transparent 78%), #0c1322;
+                border: 1px solid rgba(0, 161, 255, 0.38);
             }
             .changelog-header {
                 padding: 13px 14px 11px 14px;
-                background: linear-gradient(180deg, rgba(26, 115, 232, 0.08), transparent);
+                background: linear-gradient(180deg, rgba(0, 161, 255, 0.09), transparent);
             }
             .changelog-pill {
                 font-size: 9px;
@@ -1413,19 +1415,19 @@
                 gap: 9px;
                 border-radius: 11px;
                 background: rgba(255, 255, 255, 0.78);
-                border: 1px solid rgba(26, 115, 232, 0.15);
+                border: 1px solid rgba(0, 161, 255, 0.18);
                 box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             }
             [data-theme="dark"] .changelog-item {
                 background: rgba(20, 30, 50, 0.85);
-                border: 1px solid rgba(96, 165, 250, 0.18);
+                border: 1px solid rgba(0, 161, 255, 0.2);
             }
             .changelog-icon {
                 width: 26px;
                 height: 26px;
                 font-size: 12.5px;
                 border-radius: 8px;
-                box-shadow: 0 0 12px rgba(26, 115, 232, 0.22);
+                box-shadow: 0 0 12px rgba(0, 161, 255, 0.24);
             }
             .changelog-item strong {
                 font-size: 10.8px;
@@ -1444,8 +1446,8 @@
                 font-size: 10.5px;
                 letter-spacing: 0.8px;
                 border-radius: 10px;
-                background: linear-gradient(135deg, #1a73e8 0%, #2563eb 60%, #d97706 165%);
-                box-shadow: 0 8px 18px -4px rgba(26, 115, 232, 0.55);
+                background: linear-gradient(135deg, #00a1ff 0%, #008ce0 60%, #ffcc00 175%);
+                box-shadow: 0 8px 18px -4px rgba(0, 161, 255, 0.55);
             }
             .vc-top-bar {
                 display: none;
@@ -1498,16 +1500,18 @@
             }
             .mobile-only-subtitle {
                 display: block;
-                color: #d97706;
+                color: #ffcc00;
                 font-weight: 800;
                 font-size: 12px;
                 text-transform: uppercase;
                 text-align: center;
                 margin-top: 2px;
                 letter-spacing: 0.6px;
+                text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
             }
             [data-theme="dark"] .mobile-only-subtitle {
-                color: #fbbf24;
+                color: #ffcc00;
+                text-shadow: none;
             }
             /* Evita duplicar "Términos, Condiciones y Políticas" arriba de la imagen en móvil */
             .mobile-only-instructor {
@@ -1716,7 +1720,7 @@
 
     <!-- ================= ENCABEZADO ESTILO VOLTCASE ================= -->
     <header class="vc-wrapper" id="top">
-        <!-- 1. Barra superior azul brillante -->
+        <!-- 1. Barra superior celeste brillante -->
         <div class="vc-top-bar">
             <span>← ELECTROCELL JM ES</span>
             <span>Términos, Condiciones y Políticas</span>
@@ -1869,8 +1873,8 @@
             <p><strong>Tomar en consideración lo siguiente:</strong></p>
             <br>
             <ol>
-                <li>El cliente al momento de ingresar un equipo, <strong style="color: #0012ff;">ACEPTA SER EL DUEÑO Y UNICO RESPONSABLE DEL EQUIPO EN CUESTION.</strong> <strong style="color: #ff0000;">NO SOMOS RESPONSABLES DE EQUIPOS ROBADOS U OBTENIDOS DE ALGUNA OTRA FORMA ILEGAL</strong> que sean reparados sin ser informado al momento del ingreso.</li>
-                <li><strong>REGISTRO DE DATOS POR REPORTES DE EQUIPOS:</strong> Si a <strong>EL TALLER</strong> ingresa un teléfono para un posible desbloqueo y en nuestros registros existe un reporte previo de pérdida o robo que coincida en IMEI, Número de Serie, Modelo, Color, Código o Patrón de Desbloqueo, se procederá a informar a ambas partes (tanto a quien lo lleva como al dueño original que dejó el reporte). Ambas personas deberán llegar a un acuerdo directo, deslindando a <strong>EL TALLER</strong> de cualquier responsabilidad civil o penal. Queda claro que <strong style="color: #052c53;">EL TALLER</strong> <strong style="color: #ff0000;">no será cómplice de acciones en contra de la ley y los valores</strong>, sin importar si el equipo fue robado o si fue encontrado tirado sin forma de contactar al dueño original (teniendo en este último caso la oportunidad de devolverlo en el mismo instante). Asimismo, si el equipo es rastreado por las autoridades en ese momento dentro de <strong style="color: #052c53;">EL TALLER</strong>, se colaborará plenamente a la espera de una resolución entre el dueño, el poseedor y la policía, sin poder negar los datos registrados.</li>
+                <li>El cliente al momento de ingresar un equipo, <strong style="color: #00a1ff;">ACEPTA SER EL DUEÑO Y UNICO RESPONSABLE DEL EQUIPO EN CUESTION.</strong> <strong style="color: #ff0000;">NO SOMOS RESPONSABLES DE EQUIPOS ROBADOS U OBTENIDOS DE ALGUNA OTRA FORMA ILEGAL</strong> que sean reparados sin ser informado al momento del ingreso.</li>
+                <li><strong>REGISTRO DE DATOS POR REPORTES DE EQUIPOS:</strong> Si a <strong>EL TALLER</strong> ingresa un teléfono para un posible desbloqueo y en nuestros registros existe un reporte previo de pérdida o robo que coincida en IMEI, Número de Serie, Modelo, Color, Código o Patrón de Desbloqueo, se procederá a informar a ambas partes (tanto a quien lo lleva como al dueño original que dejó el reporte). Ambas personas deberán llegar a un acuerdo directo, deslindando a <strong>EL TALLER</strong> de cualquier responsabilidad civil o penal. Queda claro que <strong style="color: #00a1ff;">EL TALLER</strong> <strong style="color: #ff0000;">no será cómplice de acciones en contra de la ley y los valores</strong>, sin importar si el equipo fue robado o si fue encontrado tirado sin forma de contactar al dueño original (teniendo en este último caso la oportunidad de devolverlo en el mismo instante). Asimismo, si el equipo es rastreado por las autoridades en ese momento dentro de <strong style="color: #00a1ff;">EL TALLER</strong>, se colaborará plenamente a la espera de una resolución entre el dueño, el poseedor y la policía, sin poder negar los datos registrados.</li>
                 <li>Para equipos que ingresen apagados o en otra condición que impida determinar de inmediato la reparación a realizar no será posible brindar un costo exacto.</li>
                 <li>El costo de la reparación se brindara después de la revisión previa.</li>
                 <li>Si al momento de entregar el diagnostico y el costo de la reparación, esta no es aceptada por parte del cliente, se cobrara el costo de la revisión que se le indicara al momento del ingreso.</li>
@@ -1989,7 +1993,7 @@
         <h2 class="subtitulo-azul fuente-zantiqa">Protocolo para inicio de reparaciones y refacciones solicitadas bajo pedido</h2>
         
         <div class="texto-cuerpo">
-            <p style="margin-bottom: 10px;"><strong style="color: #111111;">Vigente desde: 01 de Junio de 2026</strong></p>
+            <p style="margin-bottom: 10px;"><strong style="color: var(--text-title);">Vigente desde: 01 de Junio de 2026</strong></p>
             <p><strong>Con el objetivo de garantizar un servicio ordenado, responsable y transparente, se establecen las siguientes condiciones:</strong></p>
             <ol>
                 <li><strong>ANTICIPO OBLIGATORIO:</strong> Todo equipo ingresado requiere un anticipo mínimo del 50% del valor del servicio antes de iniciar cualquier proceso técnico. Sin este depósito, no se dará inicio a ningún trabajo.</li>
