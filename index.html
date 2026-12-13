@@ -528,19 +528,19 @@
         }
 
         .vc-hero-content {
-            flex: 1.15;
+            flex: 1.25;
             display: flex;
             flex-direction: column;
             gap: 16px;
-            max-width: 640px;
+            max-width: 740px;
         }
 
         .vc-hero-tag {
             color: #d97706;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 2.2px;
+            letter-spacing: 2.4px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -553,8 +553,8 @@
         .vc-hero-tag::before {
             content: '';
             display: block;
-            width: 7px;
-            height: 7px;
+            width: 8px;
+            height: 8px;
             background-color: #d97706;
             border-radius: 50%;
         }
@@ -566,7 +566,7 @@
         .vc-hero-title {
             font-family: 'Inter', 'Segoe UI', sans-serif;
             font-weight: 900;
-            font-size: clamp(44px, 6.2vw, 78px);
+            font-size: clamp(54px, 7.6vw, 96px);
             color: #0f172a;
             line-height: 0.98;
             letter-spacing: -0.03em;
@@ -1100,14 +1100,18 @@
             .vc-hero {
                 flex-direction: column;
                 text-align: center;
-                padding: 36px 20px 54px 20px;
+                padding: 36px 16px 54px 16px;
                 gap: 32px;
             }
             .vc-hero-content {
                 align-items: center;
+                max-width: 100%;
+                width: 100%;
             }
             .vc-hero-tag {
                 justify-content: center;
+                font-size: 11.5px;
+                letter-spacing: 1.8px;
             }
             .vc-hero-description {
                 text-align: center;
@@ -1121,7 +1125,13 @@
                 padding-top: 0;
             }
             .vc-hero-title {
-                font-size: clamp(38px, 8.5vw, 56px);
+                font-size: clamp(42px, 10.5vw, 60px);
+                line-height: 1.02;
+                width: 100%;
+            }
+            .vc-hero-title br,
+            .vc-hero-title span {
+                white-space: nowrap;
             }
             .vc-hero-img {
                 margin-top: 12px;
