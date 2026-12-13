@@ -91,6 +91,229 @@
         }
 
         /* ======================================================= */
+        /* VENTANA EMERGENTE VIP DE NOVEDADES AL ABRIR LA WEB      */
+        /* ======================================================= */
+        .changelog-backdrop {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 15%, rgba(26, 115, 232, 0.24), transparent 45%),
+                        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
+                        rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .changelog-backdrop.is-open {
+            display: flex;
+        }
+
+        .changelog-modal {
+            width: 100%;
+            max-width: 660px;
+            max-height: 88vh;
+            background: linear-gradient(180deg, rgba(26, 115, 232, 0.05) 0%, transparent 120px), var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(26, 115, 232, 0.24);
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(2, 6, 23, 0.55),
+                        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        [data-theme="dark"] .changelog-modal {
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.13) 0%, transparent 140px), #0d1322;
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            box-shadow: 0 32px 85px rgba(0, 0, 0, 0.8),
+                        0 0 35px -10px rgba(59, 130, 246, 0.35);
+        }
+
+        .changelog-modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1a73e8 0%, #3b82f6 55%, #f59e0b 100%);
+            z-index: 2;
+        }
+
+        .changelog-header {
+            padding: 24px 26px 18px 26px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .changelog-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #155ec0;
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.14), rgba(245, 158, 11, 0.14));
+            border: 1px solid rgba(26, 115, 232, 0.25);
+            padding: 6px 13px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        [data-theme="dark"] .changelog-pill {
+            color: #fbbf24;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(245, 158, 11, 0.16));
+            border: 1px solid rgba(251, 191, 36, 0.32);
+        }
+
+        .changelog-pill::before {
+            content: '✦';
+            color: #d97706;
+            font-size: 11px;
+        }
+
+        [data-theme="dark"] .changelog-pill::before {
+            color: #fbbf24;
+        }
+
+        .changelog-header h2 {
+            font-size: clamp(19px, 2.5vw, 24px);
+            font-weight: 900;
+            color: var(--text-title);
+            line-height: 1.22;
+            letter-spacing: -0.02em;
+            margin-bottom: 7px;
+        }
+
+        .changelog-header p {
+            font-size: 13px;
+            color: var(--texto-gris);
+            line-height: 1.5;
+            margin: 0;
+            text-align: left;
+        }
+
+        .changelog-body {
+            padding: 18px 26px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(26, 115, 232, 0.4) transparent;
+        }
+
+        .changelog-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .changelog-body::-webkit-scrollbar-thumb {
+            background: rgba(26, 115, 232, 0.35);
+            border-radius: 999px;
+        }
+
+        .changelog-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(244, 246, 249, 0.92));
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        [data-theme="dark"] .changelog-item {
+            background: linear-gradient(135deg, rgba(23, 33, 54, 0.85), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .changelog-item:hover {
+            border-color: rgba(26, 115, 232, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .changelog-icon {
+            font-size: 17px;
+            line-height: 1;
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.14), rgba(245, 158, 11, 0.12));
+            border: 1px solid rgba(26, 115, 232, 0.2);
+        }
+
+        [data-theme="dark"] .changelog-icon {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(251, 191, 36, 0.14));
+            border: 1px solid rgba(96, 165, 250, 0.25);
+        }
+
+        .changelog-item strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-title);
+            margin-bottom: 3px;
+            letter-spacing: -0.01em;
+        }
+
+        .changelog-item span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-main);
+            line-height: 1.48;
+            opacity: 0.92;
+        }
+
+        .changelog-footer {
+            padding: 16px 26px 20px 26px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            background: linear-gradient(180deg, transparent, rgba(26, 115, 232, 0.04));
+        }
+
+        [data-theme="dark"] .changelog-footer {
+            background: linear-gradient(180deg, rgba(5, 8, 13, 0.4), rgba(5, 8, 13, 0.85));
+        }
+
+        .btn-accept-changelog {
+            background: linear-gradient(135deg, #1a73e8 0%, #2563eb 65%, #1d4ed8 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            cursor: pointer;
+            box-shadow: 0 12px 26px -6px rgba(26, 115, 232, 0.55);
+        }
+
+        .btn-accept-changelog:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1a73e8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -6px rgba(26, 115, 232, 0.65);
+        }
+
+        /* ======================================================= */
         /* ENCABEZADO ESTILO VOLTCASE                              */
         /* ======================================================= */
         .vc-wrapper {
@@ -1143,6 +1366,55 @@
         }
 
         @media (max-width: 768px) {
+            .changelog-backdrop {
+                padding: 12px;
+                align-items: center;
+            }
+            .changelog-modal {
+                max-width: 100%;
+                max-height: 90vh;
+                border-radius: 20px;
+            }
+            .changelog-header {
+                padding: 18px 16px 14px 16px;
+            }
+            .changelog-header h2 {
+                font-size: 17px;
+            }
+            .changelog-header p {
+                font-size: 12px;
+            }
+            .changelog-body {
+                padding: 12px 16px;
+                gap: 9px;
+            }
+            .changelog-item {
+                padding: 11px 12px;
+                gap: 10px;
+                border-radius: 12px;
+            }
+            .changelog-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+                border-radius: 9px;
+            }
+            .changelog-item strong {
+                font-size: 12px;
+            }
+            .changelog-item span {
+                font-size: 11.5px;
+                line-height: 1.4;
+            }
+            .changelog-footer {
+                padding: 12px 16px 15px 16px;
+            }
+            .btn-accept-changelog {
+                width: 100%;
+                padding: 12px 18px;
+                font-size: 12px;
+                text-align: center;
+            }
             .vc-top-bar {
                 display: none;
             }
@@ -1334,6 +1606,81 @@
     </style>
 </head>
 <body>
+
+    <!-- ======================================================= -->
+    <!-- VENTANA EMERGENTE: MEJORAS REALIZADAS EN LA WEB          -->
+    <!-- ======================================================= -->
+    <div id="changelog-modal-backdrop" class="changelog-backdrop" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title">
+        <div class="changelog-modal">
+            <div class="changelog-header">
+                <span class="changelog-pill">Novedades de la Web · ElectroCell JM ES</span>
+                <h2 id="changelog-modal-title">¡Bienvenido! Estas son las mejoras frente a la versión anterior</h2>
+                <p>Comparamos la versión web anterior (con banner de mantenimiento y bloques azules) con esta nueva edición:</p>
+            </div>
+
+            <div class="changelog-body">
+                <div class="changelog-item">
+                    <span class="changelog-icon">🌓</span>
+                    <div>
+                        <strong>Modo Oscuro y Modo Claro</strong>
+                        <span>Nuevo interruptor de tema con guardado automático de preferencia y diseño adaptable tanto de día como de noche.</span>
+                    </div>
+                </div>
+
+                <div class="changelog-item">
+                    <span class="changelog-icon">🚀</span>
+                    <div>
+                        <strong>Adiós a «Sitio WEB en Mantenimiento» y Rediseño Visual</strong>
+                        <span>Se eliminó el aviso de mantenimiento y el fondo azul plano por una portada moderna con barras informativas, franja de confianza y tarjetas limpias con bordes y sombras.</span>
+                    </div>
+                </div>
+
+                <div class="changelog-item">
+                    <span class="changelog-icon">📑</span>
+                    <div>
+                        <strong>Menú Rápido de los 7 Documentos</strong>
+                        <span>Nuevo botón de menú (tres rayitas) para saltar directo a Registro de Equipos, Garantía, DUI Obligatorio, Compra-Venta, Protocolo de Inicio, Política de Privacidad y Ética Profesional.</span>
+                    </div>
+                </div>
+
+                <div class="changelog-item">
+                    <span class="changelog-icon">🔍</span>
+                    <div>
+                        <strong>Buscador de Palabras Clave</strong>
+                        <span>Nueva lupa interactiva que resalta coincidencias en las políticas y permite navegar entre resultados con anterior/siguiente o limpiarlos al instante.</span>
+                    </div>
+                </div>
+
+                <div class="changelog-item">
+                    <span class="changelog-icon">🔊</span>
+                    <div>
+                        <strong>Lectura en Voz Alta (TTS)</strong>
+                        <span>Botón para escuchar los documentos en español con pausas naturales en puntuación y control para detener la lectura cuando desees.</span>
+                    </div>
+                </div>
+
+                <div class="changelog-item">
+                    <span class="changelog-icon">🖼️</span>
+                    <div>
+                        <strong>Imágenes en Alta Resolución y Diseño Responsivo</strong>
+                        <span>Carga optimizada de imágenes desde Google Drive con respaldo automático y ajustes específicos para celulares y pantallas grandes.</span>
+                    </div>
+                </div>
+
+                <div class="changelog-item">
+                    <span class="changelog-icon">⚖️</span>
+                    <div>
+                        <strong>Políticas Actualizadas y Ventanas Legales a Pantalla Completa</strong>
+                        <span>Se incorporaron las políticas de Privacidad (01/06/2026, act. 01/12/2026) y Ética Profesional (01/12/2026), además de vistas completas para Aviso Legal, Política de Privacidad y Términos y Condiciones del sitio.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="changelog-footer">
+                <button type="button" id="btn-accept-changelog" class="btn-accept-changelog">Aceptar</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ================= ENCABEZADO ESTILO VOLTCASE ================= -->
     <header class="vc-wrapper" id="top">
@@ -1942,10 +2289,45 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- SCRIPTS (TTS + VENTANAS LEGALES + MODO OSCURO)          -->
+    <!-- SCRIPTS (MODAL NOVEDADES + TTS + LEGALES + MODO OSCURO) -->
     <!-- ======================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // =======================================================
+            // VENTANA EMERGENTE DE NOVEDADES (SOLO AL ABRIR SESIÓN)
+            // =======================================================
+            const changelogBackdrop = document.getElementById('changelog-modal-backdrop');
+            const btnAcceptChangelog = document.getElementById('btn-accept-changelog');
+            const CHANGELOG_SESSION_KEY = 'electrocell_changelog_seen_v1';
+
+            function closeChangelogModal() {
+                if (changelogBackdrop) {
+                    changelogBackdrop.classList.remove('is-open');
+                    document.body.style.overflow = '';
+                }
+                try {
+                    sessionStorage.setItem(CHANGELOG_SESSION_KEY, '1');
+                } catch (e) {
+                    // Ignorar si sessionStorage no está disponible
+                }
+            }
+
+            let alreadySeenInSession = false;
+            try {
+                alreadySeenInSession = sessionStorage.getItem(CHANGELOG_SESSION_KEY) === '1';
+            } catch (e) {
+                alreadySeenInSession = false;
+            }
+
+            if (changelogBackdrop && !alreadySeenInSession) {
+                changelogBackdrop.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            if (btnAcceptChangelog) {
+                btnAcceptChangelog.addEventListener('click', closeChangelogModal);
+            }
+
             // =======================================================
             // CARGA EN ALTA RESOLUCIÓN PARA LA IMAGEN DE GOOGLE DRIVE
             // =======================================================
