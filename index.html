@@ -530,7 +530,7 @@
             border-top: 1px solid var(--strip-border);
             border-bottom: 1px solid var(--strip-border);
             padding: 14px 28px;
-            margin-bottom: 36px;
+            margin-bottom: 24px;
         }
 
         .vc-utility-inner {
@@ -556,6 +556,36 @@
             gap: 24px;
             flex-wrap: wrap;
             font-weight: 600;
+        }
+
+        /* Bloque inferior repetido debajo de la franja */
+        .vc-below-strip-bar {
+            max-width: 1400px;
+            margin: 0 auto 36px auto;
+            padding: 20px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .vc-below-strip-bar .vc-hero-description {
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 0;
+            text-align: center;
+            max-width: 680px;
+            width: 100%;
+            font-size: clamp(13px, 1.35vw, 15px);
+            line-height: 1.55;
+        }
+
+        .vc-below-strip-bar .vc-hero-actions {
+            justify-content: center;
+            margin-top: 0;
+            width: 100%;
         }
 
         /* ======================================================= */
@@ -908,6 +938,10 @@
                 border-top: 2px solid #1a73e8;
                 padding-top: 14px;
             }
+            .vc-below-strip-bar .vc-hero-description {
+                border-top: none;
+                padding-top: 0;
+            }
             .vc-hero-title {
                 font-size: clamp(38px, 8.5vw, 56px);
             }
@@ -980,7 +1014,7 @@
             }
             .vc-utility-strip {
                 padding: 16px 16px;
-                margin-bottom: 20px;
+                margin-bottom: 16px;
             }
             .vc-utility-inner {
                 flex-direction: column;
@@ -1003,6 +1037,31 @@
                 justify-content: center;
                 gap: 8px;
                 width: 100%;
+            }
+            .vc-below-strip-bar {
+                padding: 12px 16px;
+                margin-bottom: 22px;
+                gap: 14px;
+            }
+            .vc-below-strip-bar .vc-hero-description {
+                font-size: 12.5px;
+                line-height: 1.5;
+                max-width: 100%;
+                padding: 0 4px;
+            }
+            .vc-below-strip-bar .vc-hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                max-width: 300px;
+                width: 100%;
+            }
+            .vc-below-strip-bar .btn-tts {
+                width: 100%;
+                justify-content: center;
+                padding: 13px 18px;
+                font-size: 11px;
+                text-align: center;
             }
             .cabecera { flex-direction: row; }
 
@@ -1112,7 +1171,7 @@
                     Reparando desde 2019 más del 95% de las Fallas en Dispositivos Móviles
                 </p>
                 <p class="vc-hero-description">
-                    Bienvenido a nuestras condiciones de servicio. Por favor, lee detenidamente nuestras políticas para garantizar un servicio transparente y de calidad.
+                    Con el compromiso de indicarte siempre la verdad sobre tu equipo.
                 </p>
                 
                 <p class="mobile-only-instructor">Términos, Condiciones y Políticas</p>
@@ -1146,6 +1205,22 @@
                 <span>🔒 Privacidad protegida</span>
                 <span>⚡ Atención desde 2019</span>
             </div>
+        </div>
+    </div>
+
+    <!-- Repetido debajo de la franja y ajustado para móvil -->
+    <div class="vc-below-strip-bar">
+        <p class="vc-hero-description">
+            Bienvenido a nuestras condiciones de servicio. Por favor, lee detenidamente nuestras políticas para garantizar un servicio transparente y de calidad.
+        </p>
+
+        <div class="vc-hero-actions">
+            <button id="btn-play-below" class="btn-tts">
+                ▶ Escuchar Documento
+            </button>
+            <button id="btn-stop-below" class="btn-tts stop">
+                ⏹ Detener Lectura
+            </button>
         </div>
     </div>
 
@@ -1680,8 +1755,8 @@
             // =======================================================
             // LÓGICA PARA LECTURA DE TEXTO (TTS)
             // =======================================================
-            const btnPlay = document.getElementById('btn-play');
-            const btnStop = document.getElementById('btn-stop');
+            const playButtons = [document.getElementById('btn-play'), document.getElementById('btn-play-below')].filter(Boolean);
+            const stopButtons = [document.getElementById('btn-stop'), document.getElementById('btn-stop-below')].filter(Boolean);
             const synth = window.speechSynthesis;
             
             let colaDeTextos = [];
@@ -1758,26 +1833,30 @@
             function detenerLectura() {
                 leyendo = false;
                 synth.cancel();
-                btnPlay.style.display = 'inline-flex';
-                btnStop.style.display = 'none';
+                playButtons.forEach(btn => btn.style.display = 'inline-flex');
+                stopButtons.forEach(btn => btn.style.display = 'none');
                 colaDeTextos = [];
             }
 
-            btnPlay.addEventListener('click', () => {
-                synth.cancel();
-                const texto = prepararTexto();
-                if (texto.trim() === "") return;
-                generarColaConPausas(texto);
-                
-                if (colaDeTextos.length > 0) {
-                    leyendo = true;
-                    btnPlay.style.display = 'none';
-                    btnStop.style.display = 'inline-flex';
-                    leerSiguienteFragmento();
-                }
+            playButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    synth.cancel();
+                    const texto = prepararTexto();
+                    if (texto.trim() === "") return;
+                    generarColaConPausas(texto);
+                    
+                    if (colaDeTextos.length > 0) {
+                        leyendo = true;
+                        playButtons.forEach(b => b.style.display = 'none');
+                        stopButtons.forEach(b => b.style.display = 'inline-flex');
+                        leerSiguienteFragmento();
+                    }
+                });
             });
 
-            btnStop.addEventListener('click', detenerLectura);
+            stopButtons.forEach(btn => {
+                btn.addEventListener('click', detenerLectura);
+            });
 
             if (speechSynthesis.onvoiceschanged !== undefined) {
                 speechSynthesis.onvoiceschanged = () => synth.getVoices();
