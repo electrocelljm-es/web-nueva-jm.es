@@ -1629,6 +1629,23 @@
                 padding: 5px 10px;
                 margin-top: 12px;
             }
+
+            /* Enlaces del footer en una sola línea en vista móvil */
+            .footer-general {
+                padding: 20px 10px;
+            }
+            .footer-links {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 6px;
+                width: 100%;
+            }
+            .footer-links a {
+                font-size: clamp(9px, 2.35vw, 11.5px);
+                letter-spacing: -0.01em;
+                white-space: nowrap;
+            }
         }
 
         @media (max-width: 350px) {
