@@ -1630,15 +1630,15 @@
                 margin-top: 12px;
             }
 
-            /* Enlaces del footer en una sola línea en vista móvil */
+            /* Enlaces del footer en una sola línea con separación uniforme en móvil */
             .footer-general {
                 padding: 20px 10px;
             }
             .footer-links {
                 flex-wrap: nowrap;
-                justify-content: space-between;
+                justify-content: center;
                 align-items: center;
-                gap: 6px;
+                gap: clamp(8px, 2.2vw, 14px);
                 width: 100%;
             }
             .footer-links a {
