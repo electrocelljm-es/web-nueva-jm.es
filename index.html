@@ -4,6 +4,9 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
+    <!-- ======================================================= -->
+    <!-- METADATOS Y FUENTES TIPOGRÁFICAS                        -->
+    <!-- ======================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Condiciones y Políticas - ElectroCell JM ES</title>
@@ -12,9 +15,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+    <!-- ======================================================= -->
+    <!-- ESTILOS GLOBALES Y VARIABLES DE TEMA                      -->
+    <!-- ======================================================= -->
     <style>
+        /* ======================================================= */
+        /* VARIABLES DE TEMA CLARO (:root)                         */
+        /* ======================================================= */
         :root {
-            /* Variables Light Mode */
             --azul-fondo: #f4f6f9;
             --azul-oscuro: #00a1ff;
             --amarillo: #ffcc00;
@@ -43,8 +51,10 @@
             --strip-border: #e2e8f0;
         }
 
+        /* ======================================================= */
+        /* VARIABLES DE TEMA OSCURO ([data-theme="dark"])          */
+        /* ======================================================= */
         [data-theme="dark"] {
-            /* Variables Dark Mode */
             --azul-fondo: #070a0f;
             --azul-oscuro: #00a1ff;
             --amarillo: #ffcc00;
@@ -71,6 +81,9 @@
             --strip-border: #1e293b;
         }
 
+        /* ======================================================= */
+        /* RESET BASE Y ESTILOS GENERALES DEL DOCUMENTO            */
+        /* ======================================================= */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -328,7 +341,9 @@
             color: #ffffff;
         }
 
-        /* 1. Barra Superior Celeste Eléctrico Estilo Voltcase */
+        /* ======================================================= */
+        /* BARRA SUPERIOR CELESTE ELÉCTRICO                        */
+        /* ======================================================= */
         .vc-top-bar {
             background-color: #00a1ff;
             color: #ffffff;
@@ -348,7 +363,9 @@
             gap: 6px;
         }
 
-        /* 2. Barra Secundaria Sutil / Destacada */
+        /* ======================================================= */
+        /* BARRA SECUNDARIA DE CONFIANZA Y SERVICIO                */
+        /* ======================================================= */
         .vc-promo-bar {
             background-color: rgba(15, 23, 42, 0.03);
             border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -375,7 +392,9 @@
             gap: 6px;
         }
 
-        /* 3. Barra de Navegación */
+        /* ======================================================= */
+        /* BARRA DE NAVEGACIÓN PRINCIPAL                           */
+        /* ======================================================= */
         .vc-navbar {
             display: flex;
             justify-content: space-between;
@@ -392,7 +411,9 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Contenedor izquierdo: Menú 3 rayitas + Lupa */
+        /* ======================================================= */
+        /* HERRAMIENTAS IZQUIERDAS (MENÚ DE 7 DOCS Y BUSCADOR)      */
+        /* ======================================================= */
         .vc-header-left-tools {
             display: flex;
             align-items: center;
@@ -428,7 +449,9 @@
             color: #ffffff;
         }
 
-        /* Menú desplegable de documentos */
+        /* ======================================================= */
+        /* MENÚ DESPLEGABLE DE DOCUMENTOS                         */
+        /* ======================================================= */
         .vc-doc-dropdown {
             position: absolute;
             top: calc(100% + 10px);
@@ -488,7 +511,9 @@
             color: var(--azul-oscuro);
         }
 
-        /* Barra de búsqueda por palabra clave */
+        /* ======================================================= */
+        /* PANEL BUSCADOR DE PALABRAS CLAVE                        */
+        /* ======================================================= */
         .vc-search-panel {
             display: none;
             max-width: 1400px;
@@ -567,6 +592,9 @@
             color: #ffffff;
         }
 
+        /* ======================================================= */
+        /* LOGOTIPO, ENLACES DE NAVEGACIÓN Y SWITCH DE TEMA        */
+        /* ======================================================= */
         .vc-logo-container {
             display: flex;
             flex-direction: column;
@@ -659,7 +687,9 @@
             width: 100%;
         }
 
-        /* Botón Switch integrado */
+        /* ======================================================= */
+        /* INTERRUPTOR DE MODO OSCURO / MODO CLARO                 */
+        /* ======================================================= */
         .theme-switch {
             position: relative;
             display: inline-block;
@@ -738,7 +768,9 @@
             transform: translateX(-35px);
         }
 
-        /* 4. Sección Hero Principal Estilo Voltcase */
+        /* ======================================================= */
+        /* SECCIÓN HERO PRINCIPAL Y BOTONES DE LECTURA (TTS)       */
+        /* ======================================================= */
         .vc-hero {
             display: flex;
             flex-direction: row;
@@ -845,7 +877,9 @@
             margin-top: 4px;
         }
 
-        /* Botón Principal Estilo Voltcase */
+        /* ======================================================= */
+        /* BOTONES DE SÍNTESIS DE VOZ (TTS)                        */
+        /* ======================================================= */
         .btn-tts {
             background-color: #00a1ff;
             color: #ffffff;
@@ -878,6 +912,9 @@
             background-color: #b91c1c;
         }
 
+        /* ======================================================= */
+        /* IMAGEN PRINCIPAL DEL HERO Y FRANJA DE CONFIANZA         */
+        /* ======================================================= */
         .vc-hero-img {
             flex: 0.85;
             display: flex;
@@ -925,7 +962,6 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
         }
 
-        /* Franja inferior estilo Voltcase */
         .vc-utility-strip {
             background-color: var(--strip-bg);
             border-top: 1px solid var(--strip-border);
@@ -959,7 +995,6 @@
             font-weight: 600;
         }
 
-        /* Bloque inferior repetido debajo de la franja */
         .vc-below-strip-bar {
             max-width: 1400px;
             margin: 0 auto 36px auto;
@@ -990,12 +1025,12 @@
         }
 
         /* ======================================================= */
-        /* BARRA DE LECTURA ANTIGUA (Oculta)                       */
+        /* BARRA DE LECTURA LEGACY (OCULTA)                        */
         /* ======================================================= */
         .tts-bar { display: none; }
 
         /* ======================================================= */
-        /* SECCIONES DE POLÍTICAS ESTILO MODERNO LIMPIO              */
+        /* SECCIONES DE POLÍTICAS Y TARJETAS DE DOCUMENTOS         */
         /* ======================================================= */
         .seccion {
             background-color: var(--bg-card);
@@ -1110,6 +1145,9 @@
             margin-right: auto;
         }
 
+        /* ======================================================= */
+        /* TEXTO CON DEGRADADO Y PIE DE PÁGINA / REDES SOCIALES    */
+        /* ======================================================= */
         .texto-gradiente-contenedor {
             text-align: center;
             margin-top: 24px;
@@ -1225,6 +1263,9 @@
             text-decoration: underline;
         }
 
+        /* ======================================================= */
+        /* VENTANAS LEGALES Y CENTRO DE AYUDA A PANTALLA COMPLETA    */
+        /* ======================================================= */
         .legal-overlay {
             position: fixed;
             top: 0;
@@ -1320,7 +1361,9 @@
 
         .btn-close-legal:hover { background-color: #008ce0; }
 
-        /* RESPONSIVE DESIGN */
+        /* ======================================================= */
+        /* ADAPTACIÓN RESPONSIVA TABLET Y ESCRITORIO (<= 900px)      */
+        /* ======================================================= */
         @media (max-width: 900px) {
             .vc-hero {
                 flex-direction: column;
@@ -1367,6 +1410,9 @@
             }
         }
 
+        /* ======================================================= */
+        /* ADAPTACIÓN RESPONSIVA MÓVIL (<= 768px)                  */
+        /* ======================================================= */
         @media (max-width: 768px) {
             .changelog-backdrop {
                 padding: 20px 18px;
@@ -1511,7 +1557,7 @@
             [data-theme="dark"] .mobile-only-subtitle {
                 color: #ffcc00;
             }
-            /* Evita duplicar "Términos, Condiciones y Políticas" arriba de la imagen en móvil */
+            /* Oculta la etiqueta duplicada sobre la imagen en vista móvil */
             .mobile-only-instructor {
                 display: none !important;
             }
@@ -1586,7 +1632,7 @@
             }
             .cabecera { flex-direction: row; }
 
-            /* Letra más pequeña en vista móvil para reducir líneas manteniendo textos justificados */
+            /* Escala tipográfica compacta en móvil para mantener textos justificados */
             .seccion {
                 padding: 16px 14px;
                 margin-bottom: 18px;
@@ -1632,7 +1678,7 @@
                 margin-top: 12px;
             }
 
-            /* Enlaces del footer compactos, centrados y en una sola línea en cualquier ancho */
+            /* Enlaces del footer en una sola fila centrada y compacta */
             .footer-general {
                 padding: 20px 8px;
             }
@@ -1652,6 +1698,9 @@
             }
         }
 
+        /* ======================================================= */
+        /* ADAPTACIÓN PANTALLAS EXTRA PEQUEÑAS (<= 350px)           */
+        /* ======================================================= */
         @media (max-width: 350px) {
             .cabecera { flex-direction: column-reverse; text-align: center; }
             .empresa-datos { text-align: center; }
@@ -1735,25 +1784,35 @@
         </div>
     </div>
 
-    <!-- ================= ENCABEZADO ESTILO VOLTCASE ================= -->
+    <!-- ======================================================= -->
+    <!-- ENCABEZADO PRINCIPAL, BARRAS, NAVEGACIÓN Y HERO          -->
+    <!-- ======================================================= -->
     <header class="vc-wrapper" id="top">
-        <!-- 1. Barra superior celeste brillante -->
+        <!-- ======================================================= -->
+        <!-- BARRA SUPERIOR CELESTE                                  -->
+        <!-- ======================================================= -->
         <div class="vc-top-bar">
             <span>← ELECTROCELL JM ES</span>
             <span>Términos, Condiciones y Políticas</span>
             <span>¡Dios Mi Mejor Instructor!</span>
         </div>
 
-        <!-- 2. Barra secundaria de confianza y servicio -->
+        <!-- ======================================================= -->
+        <!-- BARRA SECUNDARIA DE CONFIANZA Y SERVICIO                -->
+        <!-- ======================================================= -->
         <div class="vc-promo-bar">
             <span>SERVICIO TÉCNICO DE ALTA CALIDAD</span>
             <span>Reparando desde 2019 más del 95% de las Fallas</span>
             <span>⚡ Dispositivos Móviles</span>
         </div>
 
-        <!-- 3. Barra de Navegación -->
+        <!-- ======================================================= -->
+        <!-- BARRA DE NAVEGACIÓN, MENÚ DE DOCUMENTOS Y SWITCH        -->
+        <!-- ======================================================= -->
         <div class="vc-navbar">
-            <!-- Herramientas a la izquierda arriba: 3 rayitas + lupa -->
+            <!-- ======================================================= -->
+            <!-- BOTONES DE MENÚ DESPLEGABLE (3 RAYITAS) Y BUSCADOR       -->
+            <!-- ======================================================= -->
             <div class="vc-header-left-tools">
                 <button type="button" id="btn-menu-docs" class="vc-icon-btn" aria-label="Menú de documentos" aria-expanded="false" title="Documentos y accesos directos">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1794,7 +1853,9 @@
                 <span onclick="document.querySelectorAll('.seccion')[5]?.scrollIntoView({behavior: 'smooth'})">Políticas</span>
             </div>
 
-            <!-- Switch de Modo Oscuro -->
+            <!-- ======================================================= -->
+            <!-- INTERRUPTOR DE MODO OSCURO / MODO CLARO                 -->
+            <!-- ======================================================= -->
             <label class="theme-switch" for="checkbox">
                 <input type="checkbox" id="checkbox" />
                 <div class="slider round">
@@ -1803,7 +1864,9 @@
             </label>
         </div>
 
-        <!-- Panel de búsqueda de palabras clave -->
+        <!-- ======================================================= -->
+        <!-- PANEL DE BÚSQUEDA DE PALABRAS CLAVE EN DOCUMENTOS        -->
+        <!-- ======================================================= -->
         <div id="vc-search-panel" class="vc-search-panel">
             <div class="vc-search-box">
                 <input type="search" id="vc-search-input" class="vc-search-input" placeholder="Buscar palabra clave (ej. garantía, DUI, anticipo, privacidad...)" autocomplete="off" />
@@ -1814,7 +1877,9 @@
             </div>
         </div>
 
-        <!-- 4. Sección Hero Principal -->
+        <!-- ======================================================= -->
+        <!-- SECCIÓN HERO PRINCIPAL E IMAGEN EN ALTA RESOLUCIÓN        -->
+        <!-- ======================================================= -->
         <div class="vc-hero">
             <div class="vc-hero-content">
                 <p class="vc-hero-tag">MÁS QUE REPARACIONES</p>
@@ -1833,13 +1898,17 @@
             </div>
 
             <div class="vc-hero-img">
-                <!-- Imagen principal en alta resolución desde Google Drive -->
+                <!-- ======================================================= -->
+                <!-- IMAGEN PRINCIPAL EN ALTA RESOLUCIÓN (GOOGLE DRIVE)        -->
+                <!-- ======================================================= -->
                 <img id="hero-drive-img" src="https://drive.google.com/thumbnail?id=1olAbe3-CowyuHh08l6hqMaYFpKYz0CQc&sz=w2000" data-drive-id="1olAbe3-CowyuHh08l6hqMaYFpKYz0CQc" alt="Logo ElectroCell" referrerpolicy="no-referrer" decoding="async" fetchpriority="high">
             </div>
         </div>
     </header>
 
-    <!-- Franja inferior estilo Voltcase -->
+    <!-- ======================================================= -->
+    <!-- FRANJA INFORMATIVA DE CONFIANZA                         -->
+    <!-- ======================================================= -->
     <div class="vc-utility-strip">
         <div class="vc-utility-inner">
             <div>
@@ -1854,7 +1923,9 @@
         </div>
     </div>
 
-    <!-- Repetido debajo de la franja y ajustado para móvil -->
+    <!-- ======================================================= -->
+    <!-- MENSAJE INTRODUCTORIO Y CONTROLES DE LECTURA (TTS)        -->
+    <!-- ======================================================= -->
     <div class="vc-below-strip-bar">
         <p class="vc-hero-description">
             Bienvenido a nuestras condiciones de servicio. Por favor, lee detenidamente nuestras políticas para garantizar un servicio transparente y de calidad.
@@ -1870,7 +1941,9 @@
         </div>
     </div>
 
-    <!-- ================= 1. REGISTRO DE EQUIPOS ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 1: REGISTRO DE EQUIPOS                        -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">REGISTRO DE EQUIPOS</h1>
         
@@ -1880,7 +1953,9 @@
                 <p>+503 70555683</p>
                 <p>electrocelljm.es@gmail.com</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -1906,7 +1981,9 @@
         <div class="fecha-badge">06 de Enero 2025</div>
     </div>
 
-    <!-- ================= 2. GARANTÍA ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 2: GARANTÍA                                   -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">GARANTIA</h1>
         
@@ -1916,7 +1993,9 @@
                 <p>+503 70555683</p>
                 <p>Barrio El Calvario<br>Santa Isabel Ishuatán</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -1933,7 +2012,9 @@
         <div class="fecha-badge">01 Septiembre de 2025</div>
     </div>
 
-    <!-- ================= 3. DUI OBLIGATORIO ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 3: DUI OBLIGATORIO                            -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">DUI OBLIGATORIO</h1>
         
@@ -1943,7 +2024,9 @@
                 <p>+503 70555683</p>
                 <p>Barrio El Calvario,<br>Santa Isabel Ishuatán,<br>Sonsonate, El Salvador</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -1960,7 +2043,9 @@
         <div class="fecha-badge">01 de Diciembre 2025</div>
     </div>
 
-    <!-- ================= 4. COMPRA-VENTA ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 4: COMPRA-VENTA DE TELÉFONOS                  -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">COMPRA-VENTA DE TELÉFONOS</h1>
         
@@ -1970,7 +2055,9 @@
                 <p>+503 70555683</p>
                 <p>www.electrocelljm.es</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -1993,7 +2080,9 @@
         <div class="fecha-badge">01 de Junio de 2026</div>
     </div>
 
-    <!-- ================= 5. PROTOCOLO DE INICIO ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 5: PROTOCOLO DE INICIO                        -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">PROTOCOLO DE INICIO</h1>
         
@@ -2003,7 +2092,9 @@
                 <p>+503 70555683</p>
                 <p>Barrio El Calvario,<br>Santa Isabel Ishuatán</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -2031,7 +2122,9 @@
         <div class="fecha-badge">01 Junio de 2026</div>
     </div>
 
-    <!-- ================= 6. POLÍTICA DE PRIVACIDAD ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 6: POLÍTICA DE PRIVACIDAD                      -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">POLÍTICA DE PRIVACIDAD</h1>
         
@@ -2040,7 +2133,9 @@
                 <p>PUBLICADO</p>
                 <p>LUNES 01/06/2026</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -2071,7 +2166,9 @@
         <div class="fecha-badge">01 de Junio 2026</div>
     </div>
 
-    <!-- ================= 7. ÉTICA PROFESIONAL ================= -->
+    <!-- ======================================================= -->
+    <!-- DOCUMENTO 7: ÉTICA PROFESIONAL                          -->
+    <!-- ======================================================= -->
     <div class="seccion">
         <h1 class="titulo-principal">ÉTICA PROFESIONAL</h1>
         
@@ -2080,7 +2177,9 @@
                 <p>ElectroCell JM ES</p>
                 <p>+503 70555683</p>
             </div>
-            <!-- Imagen cabecera con el enlace ORIGINAL -->
+            <!-- ======================================================= -->
+            <!-- LOGOTIPO DE CABECERA DE SECCIÓN                         -->
+            <!-- ======================================================= -->
             <img src="https://drive.google.com/thumbnail?id=13Js64D9KeQayBOZIXJ53emDXtmOa9L8M&sz=w500" class="logo-imagen" alt="Logo ElectroCell" referrerpolicy="no-referrer">
         </div>
 
@@ -2124,13 +2223,13 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- BLOQUE: REDES SOCIALES Y PIE DE PÁGINA                  -->
+    <!-- REDES SOCIALES Y PIE DE PÁGINA GENERAL                  -->
     <!-- ======================================================= -->
-    
-    <!-- BARRA DE REDES SOCIALES (ABAJO) -->
     <div class="social-bar-container">
         <div class="social-buttons">
-            <!-- Instagram -->
+            <!-- ======================================================= -->
+            <!-- ENLACE A INSTAGRAM                                      -->
+            <!-- ======================================================= -->
             <a href="https://www.instagram.com/electrocelljm.es?igsh=MWk2Mm50dmtxeXpnMQ==" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
                 <svg viewBox="0 0 100 100">
                     <defs>
@@ -2149,7 +2248,9 @@
                 </svg>
             </a>
 
-            <!-- WhatsApp Business (CORREGIDO Y CENTRADO) -->
+            <!-- ======================================================= -->
+            <!-- ENLACE A WHATSAPP BUSINESS                              -->
+            <!-- ======================================================= -->
             <a href="https://wa.me/message/YFZSZUJUEOUZA1" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp Business">
                 <svg viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="50" fill="#25D366" />
@@ -2158,7 +2259,9 @@
                 </svg>
             </a>
 
-            <!-- Facebook -->
+            <!-- ======================================================= -->
+            <!-- ENLACE A FACEBOOK                                       -->
+            <!-- ======================================================= -->
             <a href="https://www.facebook.com/share/1F4n2c2w58/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">
                 <svg viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="50" fill="#1877F2" />
@@ -2166,7 +2269,9 @@
                 </svg>
             </a>
 
-            <!-- TikTok (CORREGIDO Y CENTRADO EXACTO) -->
+            <!-- ======================================================= -->
+            <!-- ENLACE A TIKTOK                                         -->
+            <!-- ======================================================= -->
             <a href="https://www.tiktok.com/@electrocelljm.es?_r=1&_t=ZS-91YkyBotZMg" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok">
                 <svg viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="50" fill="#000000" />
@@ -2174,7 +2279,9 @@
                 </svg>
             </a>
 
-            <!-- YouTube (Logo Vectorial Corregido) -->
+            <!-- ======================================================= -->
+            <!-- ENLACE A YOUTUBE                                        -->
+            <!-- ======================================================= -->
             <a href="https://youtube.com/@electrocelljm-es?si=WLnFJiTCPxZ2Dstt" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube">
                 <svg viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="50" fill="#FF0000" />
@@ -2185,12 +2292,16 @@
         </div>
     </div>
 
-    <!-- PIE DE PÁGINA GENERAL -->
+    <!-- ======================================================= -->
+    <!-- PIE DE PÁGINA CON ENLACES LEGALES Y DE AYUDA            -->
+    <!-- ======================================================= -->
     <footer class="footer-general">
         <p>Copyright © Powered By ElectroCell JM ES 2025</p>
         <p>TODOS LOS DERECHOS RESERVADOS</p>
         
-        <!-- ENLACES DEL FOOTER -->
+        <!-- ======================================================= -->
+        <!-- ENLACES DE NAVEGACIÓN LEGAL Y AYUDA                     -->
+        <!-- ======================================================= -->
         <div class="footer-links">
             <a href="#" class="open-overlay" data-target="overlayAvisoLegal">Aviso Legal</a>
             <a href="#" class="open-overlay" data-target="overlayPoliticaPrivacidad">Política de Privacidad</a>
@@ -2200,7 +2311,7 @@
     </footer>
 
     <!-- ======================================================= -->
-    <!-- OVERLAY 1: AVISO LEGAL (PANTALLA COMPLETA)              -->
+    <!-- VENTANA COMPLETA 1: AVISO LEGAL                         -->
     <!-- ======================================================= -->
     <div class="legal-overlay" id="overlayAvisoLegal">
         <div class="legal-content">
@@ -2234,7 +2345,7 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- OVERLAY 2: POLÍTICA DE PRIVACIDAD (PANTALLA COMPLETA)   -->
+    <!-- VENTANA COMPLETA 2: POLÍTICA DE PRIVACIDAD DEL SITIO WEB  -->
     <!-- ======================================================= -->
     <div class="legal-overlay" id="overlayPoliticaPrivacidad">
         <div class="legal-content">
@@ -2292,7 +2403,7 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- OVERLAY 3: TÉRMINOS Y CONDICIONES (PANTALLA COMPLETA)   -->
+    <!-- VENTANA COMPLETA 3: TÉRMINOS Y CONDICIONES DEL SITIO WEB -->
     <!-- ======================================================= -->
     <div class="legal-overlay" id="overlayTerminosCondiciones">
         <div class="legal-content">
@@ -2343,7 +2454,7 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- OVERLAY 4: AYUDA (PANTALLA COMPLETA)                    -->
+    <!-- VENTANA COMPLETA 4: CENTRO DE AYUDA DEL SITIO WEB       -->
     <!-- ======================================================= -->
     <div class="legal-overlay" id="overlayAyuda">
         <div class="legal-content">
@@ -2388,13 +2499,13 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- SCRIPTS (MODAL NOVEDADES + TTS + LEGALES + MODO OSCURO) -->
+    <!-- SCRIPTS INTERACTIVOS (MODAL, TEMA, BUSCADOR, TTS, LEGALES) -->
     <!-- ======================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // =======================================================
-            // VENTANA EMERGENTE DE NOVEDADES (SOLO AL ABRIR SESIÓN)
-            // =======================================================
+            /* ======================================================= */
+            /* VENTANA EMERGENTE DE NOVEDADES (SOLO AL ABRIR SESIÓN)   */
+            /* ======================================================= */
             const changelogBackdrop = document.getElementById('changelog-modal-backdrop');
             const btnAcceptChangelog = document.getElementById('btn-accept-changelog');
             const CHANGELOG_SESSION_KEY = 'electrocell_changelog_seen_v1';
@@ -2407,7 +2518,7 @@
                 try {
                     sessionStorage.setItem(CHANGELOG_SESSION_KEY, '1');
                 } catch (e) {
-                    // Ignorar si sessionStorage no está disponible.
+                    /* Omitir error si sessionStorage está restringido en el navegador */
                 }
             }
 
@@ -2427,9 +2538,9 @@
                 btnAcceptChangelog.addEventListener('click', closeChangelogModal);
             }
 
-            // =======================================================
-            // CARGA EN ALTA RESOLUCIÓN PARA LA IMAGEN DE GOOGLE DRIVE
-            // =======================================================
+            /* ======================================================= */
+            /* CARGA EN ALTA RESOLUCIÓN PARA LA IMAGEN DE GOOGLE DRIVE  */
+            /* ======================================================= */
             const heroImg = document.getElementById('hero-drive-img');
             if (heroImg) {
                 const fileId = heroImg.getAttribute('data-drive-id');
@@ -2450,9 +2561,9 @@
                 });
             }
 
-            // =======================================================
-            // LÓGICA PARA EL MODO OSCURO / CLARO (SWITCH)
-            // =======================================================
+            /* ======================================================= */
+            /* INTERRUPTOR DE MODO OSCURO / MODO CLARO                 */
+            /* ======================================================= */
             const themeCheckbox = document.getElementById('checkbox');
             const switchText = document.querySelector('.switch-text');
             const currentTheme = localStorage.getItem('theme') || 'light';
@@ -2479,9 +2590,9 @@
                 }
             });
 
-            // =======================================================
-            // MENÚ DESPLEGABLE DE DOCUMENTOS (3 RAYITAS)
-            // =======================================================
+            /* ======================================================= */
+            /* MENÚ DESPLEGABLE DE LOS 7 DOCUMENTOS (BOTÓN 3 RAYITAS)  */
+            /* ======================================================= */
             const btnMenuDocs = document.getElementById('btn-menu-docs');
             const docDropdown = document.getElementById('vc-doc-dropdown');
             const docLinks = document.querySelectorAll('.vc-doc-link');
@@ -2523,9 +2634,9 @@
                 });
             });
 
-            // =======================================================
-            // BUSCADOR DE PALABRAS CLAVE (LUPA)
-            // =======================================================
+            /* ======================================================= */
+            /* BUSCADOR DE PALABRAS CLAVE EN LAS SECCIONES (LUPA)      */
+            /* ======================================================= */
             const btnToggleSearch = document.getElementById('btn-toggle-search');
             const searchPanel = document.getElementById('vc-search-panel');
             const searchInput = document.getElementById('vc-search-input');
@@ -2694,9 +2805,9 @@
                 });
             }
 
-            // =======================================================
-            // LÓGICA PARA LECTURA DE TEXTO (TTS)
-            // =======================================================
+            /* ======================================================= */
+            /* LECTURA DE DOCUMENTOS EN VOZ ALTA (SÍNTESIS DE VOZ TTS)  */
+            /* ======================================================= */
             const playButtons = [document.getElementById('btn-play'), document.getElementById('btn-play-below')].filter(Boolean);
             const stopButtons = [document.getElementById('btn-stop'), document.getElementById('btn-stop-below')].filter(Boolean);
             const synth = window.speechSynthesis;
@@ -2804,9 +2915,9 @@
                 speechSynthesis.onvoiceschanged = () => synth.getVoices();
             }
 
-            // =======================================================
-            // LÓGICA PARA LAS VENTANAS LEGALES A PANTALLA COMPLETA
-            // =======================================================
+            /* ======================================================= */
+            /* NAVEGACIÓN DE VENTANAS LEGALES Y AYUDA CON HISTORIAL     */
+            /* ======================================================= */
             const openBtns = document.querySelectorAll('.open-overlay');
             const closeBtns = document.querySelectorAll('.btn-close-legal');
             const overlays = document.querySelectorAll('.legal-overlay');
