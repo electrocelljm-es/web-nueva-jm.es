@@ -1548,7 +1548,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #00a1ff;outline-offset:3p
                 <div class="media-card">
                     <img class="media-thumb" src="https://drive.google.com/thumbnail?id=1rrwu1yRZSArcAU2TTuX0Ipaup-7gqYOm&sz=w3840" alt="Samsung J7 Star" loading="lazy">
                     <div class="media-info">
-                        <h4>Reemplazo de Pantalla Samsung J7 Star</h4>
+                        <h4>Reemplazo de Pantalla Xiaomi Redmi 10C</h4>
                         <p>Instalación limpia con pruebas de brillo, táctil y sensor de proximidad.</p>
                     </div>
                 </div>
@@ -2652,6 +2652,107 @@ a:focus-visible,button:focus-visible{outline:3px solid #00a1ff;outline-offset:3p
     if(e.key==='Escape'&&[].some.call(document.querySelectorAll('.legal-overlay'),function(o){return o.style.display==='block';}))history.back();
   });
   actualizar();
+})();
+</script>
+<script>
+/* ===== NAVEGACIÓN: conservar sección al refrescar y botón Atrás paso a paso ===== */
+(function(){
+  if(!window.history||!history.pushState||typeof window.switchView!=='function')return;
+  var original=window.switchView, INICIO='view-inicio';
+  var vista=INICIO, nivel=0, listo=false, volviendo=false, pendiente=null;
+  history.scrollRestoration='manual';
+
+  function valida(id){var e=id&&document.getElementById(id);return !!(e&&e.classList.contains('app-view'));}
+  function url(id){return id===INICIO?location.pathname+location.search:'#'+id.replace('view-','');}
+  function clave(){return 'ec_scroll_'+nivel+'_'+vista;}
+  function leer(k){try{return parseInt(sessionStorage.getItem(k),10)||0;}catch(e){return 0;}}
+  function guardar(k,v){try{sessionStorage.setItem(k,String(Math.round(v)));}catch(e){}}
+  function irA(y){window.scrollTo({top:y,behavior:'instant'});}
+  function abrirVentana(id){
+    var o=document.getElementById(id);
+    if(!o||!o.classList.contains('legal-overlay'))return;
+    o.style.display='block';document.body.style.overflow='hidden';
+    o.scrollTop=leer('ec_scroll_'+id);
+  }
+  function agregar(id){
+    nivel++;vista=id;guardar(clave(),0);
+    history.pushState({ecView:id,ecNivel:nivel},'',url(id));
+  }
+
+  /* Cada cambio de sección queda registrado en el historial */
+  window.switchView=function(id){
+    original(id);
+    if(!valida(id))return;
+    if(volviendo){pendiente=id;vista=id;return;}
+    if(id===vista)return;
+    if(id===INICIO){               /* Ir a Inicio limpia el recorrido: Atrás ya sale de la web */
+      vista=INICIO;
+      if(nivel>0){volviendo=true;pendiente=null;history.go(-nivel);}
+      return;
+    }
+    agregar(id);
+  };
+
+  /* Restaurar al refrescar (o al entrar con un enlace directo a una sección) */
+  var estado=history.state, ventana=null;
+  if(estado&&valida(estado.ecView)){
+    vista=estado.ecView;nivel=estado.ecNivel||0;
+    if(estado.modalOpen)ventana=location.hash.slice(1);
+    original(vista);
+  }else{
+    var directa='view-'+location.hash.slice(1);
+    history.replaceState({ecView:INICIO,ecNivel:0},'',url(INICIO));
+    if(valida(directa)&&directa!==INICIO){original(directa);agregar(directa);}
+  }
+  var yInicial=leer(clave());
+  irA(yInicial);
+
+  window.addEventListener('scroll',function(){if(listo&&!volviendo)guardar(clave(),window.scrollY);},{passive:true});
+
+  document.addEventListener('DOMContentLoaded',function(){
+    if(ventana)abrirVentana(ventana);
+
+    document.querySelectorAll('.open-overlay').forEach(function(l){
+      l.addEventListener('click',function(){
+        var id=l.dataset.target;
+        if(!history.state||!history.state.modalOpen)return;
+        nivel++;guardar('ec_scroll_'+id,0);
+        guardar(clave(),window.scrollY);
+        history.replaceState({modalOpen:true,ecView:vista,ecNivel:nivel},'');
+      });
+    });
+    document.querySelectorAll('.legal-overlay').forEach(function(o){
+      o.addEventListener('scroll',function(){guardar('ec_scroll_'+o.id,o.scrollTop);},{passive:true});
+    });
+
+    /* Botón Atrás / Adelante */
+    window.addEventListener('popstate',function(){
+      var s=history.state||{}, id=valida(s.ecView)?s.ecView:INICIO;
+      if(volviendo){
+        volviendo=false;nivel=s.ecNivel||0;
+        var sig=pendiente;pendiente=null;
+        vista=INICIO;
+        if(sig&&sig!==INICIO)agregar(sig);
+        return;
+      }
+      var cambia=id!==vista, eraVentana=s.modalOpen;
+      var yAnterior=window.scrollY;
+      nivel=s.ecNivel||0;vista=id;
+      if(cambia){
+        original(id);
+        var y=leer(clave());
+        irA(y);
+      }else{
+        guardar(clave(),yAnterior);
+      }
+      if(eraVentana)abrirVentana(location.hash.slice(1));
+    });
+  });
+
+  window.addEventListener('load',function(){
+    irA(yInicial);
+    setTimeout(function(){listo=true;},100);
+  });
 })();
 </script>
 </body>
